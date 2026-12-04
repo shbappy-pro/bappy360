@@ -1,0 +1,4 @@
+type: Dashboard
+tools: Figma
+color: #6c8cff
+Inventory, transactions and task management dashboard.

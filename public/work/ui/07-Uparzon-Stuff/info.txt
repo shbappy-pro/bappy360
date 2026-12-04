@@ -1,2 +1,0 @@
-type: Mobile app
-tools: Figma

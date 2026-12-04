@@ -1,2 +1,0 @@
-type: Landing page
-tools: Figma

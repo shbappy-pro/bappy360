@@ -1,0 +1,4 @@
+type: Mobile app
+tools: Figma
+color: #a21caf
+Ludo game app UI with online, friends and computer modes.

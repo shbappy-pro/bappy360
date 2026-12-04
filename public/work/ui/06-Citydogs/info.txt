@@ -1,0 +1,4 @@
+type: Website
+tools: Figma
+color: #f59e0b
+Pet store Shopify theme: home, collection, product and account pages.

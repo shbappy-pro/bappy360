@@ -1,0 +1,4 @@
+type: Mobile app
+tools: Figma
+color: #1d4ed8
+Forex trading app with live charts, quotes and positions.

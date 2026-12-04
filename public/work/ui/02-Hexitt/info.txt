@@ -1,0 +1,4 @@
+type: Website
+tools: Figma
+color: #d8a7a0
+Premium glassware e-commerce with product, collection and mobile views.

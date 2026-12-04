@@ -1,0 +1,4 @@
+type: Website
+tools: Figma
+color: #c8102e
+Shopify store redesign for an Italian coffee brand, desktop and mobile.

@@ -1,0 +1,4 @@
+type: Mobile app
+tools: Figma
+color: #1d6ff2
+E-commerce and rewards app with wallet, top-up and error states.

@@ -927,6 +927,46 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
+    /* ---- UI: show all ---- */
+    .ui-more { display: flex; justify-content: center; margin-top: 32px; }
+    .ui-more .btn svg { width: 16px; height: 16px; transition: transform .4s var(--ease); }
+    .ui-more .btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .ui-more small { opacity: .6; font-weight: 500; margin-left: 2px; }
+    .ui-grid.is-collapsed { position: relative; }
+
+    /* ---- About: collapsible toolkit ---- */
+    .toolbox { margin: 0 0 28px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
+    .toolbox summary { display: flex; align-items: center; gap: 10px; padding: 14px 18px; cursor: pointer; list-style: none; font-weight: 600; font-size: 14.5px; }
+    .toolbox summary::-webkit-details-marker { display: none; }
+    .toolbox summary small { color: var(--muted-fg); font-weight: 500; font-size: 12.5px; }
+    .toolbox summary svg { width: 16px; height: 16px; margin-left: auto; transition: transform .4s var(--ease); color: var(--muted-fg); }
+    .toolbox[open] summary svg { transform: rotate(180deg); }
+    .toolbox .toolset { padding: 4px 18px 18px; }
+
+    /* ---- Motion reels ---- */
+    .reel-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(190px, 1fr); gap: 16px; margin: 0; padding: 0 0 6px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+    @media (min-width: 1100px) { .reel-row { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; } }
+    .reel { position: relative; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; scroll-snap-align: start; background: var(--card); border: 1px solid var(--border); isolation: isolate; transition: transform .6s var(--ease), border-color .35s; }
+    .reel:hover { transform: translateY(-4px); border-color: var(--lime-35); }
+    .reel video, .reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .reel button { all: unset; position: absolute; inset: 0; cursor: pointer; }
+    .reel button:focus-visible { outline: 2px solid var(--lime); outline-offset: -4px; border-radius: 22px; }
+    .reel-cap { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2; font-size: 13px; font-weight: 600; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.5); pointer-events: none; }
+    .reel.is-soon { display: grid; place-items: center; background: radial-gradient(120% 70% at 50% 0%, var(--lime-06), transparent 60%), var(--card); }
+    .reel.is-soon::before { content: ""; position: absolute; inset: -40%; background: conic-gradient(from 0deg, transparent 0 70%, var(--lime-20) 80%, transparent 90%); animation: reel-spin 6s linear infinite; z-index: -1; opacity: .55; }
+    .reel.is-soon::after { content: ""; position: absolute; inset: 1px; border-radius: 21px; background: var(--card); z-index: -1; }
+    .reel-soon { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 18px; }
+    .reel-soon i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--lime-35); color: var(--lime); background: var(--lime-06); }
+    .reel-soon i svg { width: 18px; height: 18px; margin-left: 2px; }
+    .reel-soon b { font-family: var(--font-display); font-size: 16px; font-weight: 500; }
+    .reel-soon span { font-size: 12.5px; color: var(--muted-fg); }
+    .reel-bars { position: absolute; left: 14px; right: 14px; top: 14px; display: flex; gap: 4px; }
+    .reel-bars i { flex: 1; height: 3px; border-radius: 3px; background: var(--border-2); overflow: hidden; }
+    .reel-bars i::after { content: ""; display: block; height: 100%; width: 0; background: var(--lime); animation: reel-bar 3.6s var(--ease) infinite; animation-delay: calc(var(--n) * 1.2s); }
+    @keyframes reel-spin { to { transform: rotate(360deg); } }
+    @keyframes reel-bar { 0% { width: 0; } 33% { width: 100%; } 100% { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { .reel.is-soon::before, .reel-bars i::after { animation: none; } }
+    html:not(.motion) .reel.is-soon::before { animation: none; }
   </style>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -1084,6 +1124,8 @@
               <li><span>03</span>UI/UX and print design</li>
             </ul>
             <!-- EDIT: টুলের তালিকা (রিজিউম থেকে) -->
+            <details class="toolbox">
+              <summary>Full toolkit <small>30+ tools</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
             <dl class="toolset">
               <div><dt>Design</dt><dd><ul class="chips" role="list"><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Canva</li></ul></dd></div>
               <div><dt>Motion and video</dt><dd><ul class="chips" role="list"><li>After Effects</li><li>Media Encoder</li><li>CapCut</li><li>Filmora</li><li>Audacity</li></ul></dd></div>
@@ -1092,6 +1134,7 @@
               <div><dt>Web and code</dt><dd><ul class="chips" role="list"><li>HTML5</li><li>CSS3</li><li>Bootstrap 4</li><li>Python</li></ul></dd></div>
               <div><dt>Stock assets</dt><dd><ul class="chips" role="list"><li>Envato</li><li>Freepik</li><li>Shutterstock</li></ul></dd></div>
             </dl>
+            </details>
             <div class="philosophy">
               <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Design philosophy</p>
               <blockquote>Minimal clarity with a premium interaction rhythm. Every element exists for a reason: reduce friction, increase trust, and let people feel the structure.</blockquote>
@@ -1157,10 +1200,31 @@
         </div>
         <p class="demo-note" id="ui-demo" hidden>Sample projects for the preview. Your real screens appear here once they are uploaded to <code>work/ui/</code>.</p>
         <ul class="ui-grid" id="ui-grid" role="list"></ul>
+        <div class="ui-more" id="ui-more" hidden>
+          <button class="btn btn-ghost" type="button" id="ui-more-btn" aria-expanded="false" aria-controls="ui-grid">
+            <span>Show all projects</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
         <div class="work-more" data-reveal>
           <a class="btn btn-lime" href="https://www.behance.net/shbappy" target="_blank" rel="noopener">More on Behance</a>
           <a class="btn btn-ghost" href="https://dribbble.com/shbappy" target="_blank" rel="noopener">Dribbble</a>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= MOTION ================= -->
+    <!-- রিলগুলো আসে work/social/Motion/ ফোল্ডার থেকে (MP4 + একই নামের JPG কভার)। ভিডিও না থাকলে এখানে "Coming soon" কার্ড দেখায়। -->
+    <section class="section section-motion" id="motion" aria-labelledby="motion-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>Motion design</p>
+            <h2 class="section-title mask" id="motion-title" data-reveal-mask><span>Reels and brand motion</span></h2>
+            <p class="section-intro" data-reveal>Short-form reels, animated posts and product motion made in After Effects for brands I work with.</p>
+          </div>
+        </div>
+        <ul class="reel-row" id="reel-row" role="list"></ul>
       </div>
     </section>
 
@@ -1172,7 +1236,7 @@
           <div>
             <p class="eyebrow" data-reveal>Social media</p>
             <h2 class="section-title mask" id="social-title" data-reveal-mask><span>Social media designs</span></h2>
-            <p class="section-intro" data-reveal><strong class="hl">1,000+</strong> posts, ads and campaigns designed for e-commerce, healthcare, media and lifestyle brands. Filter by industry, or open the full gallery.</p>
+            <p class="section-intro" data-reveal><strong class="hl">1,000+</strong> posts, ads and campaigns designed for e-commerce, healthcare, media and tech brands. A hand-picked selection lives here, with more on <a href="https://www.behance.net/shbappy" target="_blank" rel="noopener">Behance</a> and <a href="https://www.flickr.com/photos/shbappy/" target="_blank" rel="noopener">Flickr</a>.</p>
           </div>
           <a class="btn btn-ghost" href="#gallery" data-reveal>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
@@ -1971,11 +2035,20 @@
       };
 
       const io = motion ? new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
-      let active = 'all', token = 0;
+      let active = 'all', token = 0, expanded = false;
+      // Six strongest projects first (folder order), the rest behind "Show all".
+      const FEATURED = 6;
+      const moreWrap = $('#ui-more'), moreBtn = $('#ui-more-btn');
       const render = (now) => {
-        const list = projects.filter((p) => active === 'all' || p.tslug === active);
+        const full = projects.filter((p) => active === 'all' || p.tslug === active);
+        const list = expanded || full.length <= FEATURED + 1 ? full : full.slice(0, FEATURED);
         const wideFirst = list.length >= 3 && list.length % 2 === 1;
         grid.textContent = '';
+        if (moreWrap) {
+          moreWrap.hidden = full.length <= FEATURED + 1;
+          moreBtn.setAttribute('aria-expanded', String(expanded));
+          $('span', moreBtn).innerHTML = expanded ? 'Show fewer' : 'Show all ' + full.length + ' projects';
+        }
         list.forEach((p, i) => {
           const li = card(p, i, wideFirst && i === 0);
           grid.appendChild(li);
@@ -1983,6 +2056,13 @@
         });
       };
       render(false);
+      moreBtn?.addEventListener('click', () => {
+        const wasExpanded = expanded;
+        expanded = !expanded;
+        render(true);
+        if (wasExpanded) section.scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'start' });
+        else { const nth = $$('.ui-item', grid)[FEATURED]; nth?.querySelector('button')?.focus({ preventScroll: true }); }
+      });
 
       /* Type filter, only when there is more than one type */
       const types = data.types || [];
@@ -2003,6 +2083,7 @@
         btns.forEach((b) => b.addEventListener('click', () => {
           if (b.dataset.f === active) return;
           active = b.dataset.f;
+          expanded = false;
           btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
           moveInd();
           const t = ++token;
@@ -2218,6 +2299,39 @@
       const lbSocial = { base, srcs: (it, w) => sources(it.src, w, it), title: label, meta: sub };
 
       $$('[data-social-total]').forEach((el) => { el.textContent = fmt(items.length); });
+
+      /* Motion reels: videos from work/social/Motion/, with "coming soon" cards until they are uploaded */
+      const reelRow = $('#reel-row');
+      if (reelRow) {
+        const reels = items.filter((it) => it.video).slice(0, 5);
+        const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+        reels.forEach((it, k) => {
+          const li = document.createElement('li');
+          li.className = 'reel';
+          li.style.setProperty('--i', String(k));
+          const v = document.createElement('video');
+          v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
+          if (it.poster) v.poster = base + it.poster;
+          v.src = base + it.src;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', 'Play ' + label(it));
+          b.addEventListener('click', () => openLightbox(reels, k, lbSocial));
+          li.addEventListener('pointerenter', () => v.play().catch(() => {}));
+          li.addEventListener('pointerleave', () => v.pause());
+          const cap = document.createElement('span'); cap.className = 'reel-cap'; cap.textContent = label(it);
+          li.append(v, cap, b);
+          reelRow.appendChild(li);
+        });
+        const soon = Math.max(0, (window.innerWidth >= 1100 ? 5 : 4) - reels.length);
+        for (let k = 0; k < soon && reels.length < 5; k++) {
+          const li = document.createElement('li');
+          li.className = 'reel is-soon';
+          li.setAttribute('aria-label', 'New reel coming soon');
+          li.innerHTML = '<div class="reel-bars" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></div><div class="reel-soon"><i>' + PLAY + '</i><b>New reel</b><span>Dropping soon</span></div>';
+          reelRow.appendChild(li);
+        }
+      }
       $('#soc-demo').hidden = !demo;
       $('#gal-demo').hidden = !demo;
 

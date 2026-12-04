@@ -1,0 +1,4 @@
+type: Website
+tools: Figma
+color: #f0a24a
+Wellness brand site with product and about pages.

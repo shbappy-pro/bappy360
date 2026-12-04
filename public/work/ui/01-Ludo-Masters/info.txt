@@ -1,3 +1,0 @@
-type: Mobile app
-tools: Figma
-Ludo game app UI.

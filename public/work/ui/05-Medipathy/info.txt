@@ -1,0 +1,4 @@
+type: Mobile app
+tools: Figma
+color: #a3166e
+Online pharmacy app with prescription upload and fast delivery.

@@ -1,0 +1,4 @@
+type: Website
+tools: Figma
+color: #9a7b5b
+Fashion store home page explorations and product pages.

@@ -1,0 +1,4 @@
+type: Mobile app
+tools: Figma
+color: #0ea5e9
+Slideshow and photo editing app: visual design and style guide.

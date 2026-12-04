@@ -124,13 +124,13 @@ const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 // "eid-mubarak-campaign.jpg" -> "Eid mubarak campaign". Camera names, counters, "SMD" and a
 // name that only repeats the category ("Ecommerce-SMD-4.jpg" in ecommerce/) give "".
 function titleFrom(name, cat = '') {
-  let t = name.replace(/\.[^.]+$/, '').replace(/^top[-_ ]+|^featured[-_ ]+/i, '');
+  let t = name.replace(/\.[^.]+$/, '').replace(/[-_ ]result$/i, '').replace(/^(top|featured)[-_ ]+(\d+[-_ ]+)?/i, '');
   t = t.replace(/^\d{4}[-_.]?\d{2}[-_.]?\d{2}[-_ ]*/, '').replace(/^\d+[-_ ]+/, '');
   t = t.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
   for (let prev = ''; prev !== t;) { prev = t; t = t.replace(/\s+(\(\d+\)|copy|final|v\d+|\d+)$/i, '').trim(); }
   t = t.replace(/\b(smd|social media (design|post)s?)\b/gi, ' ').replace(/\s+/g, ' ').trim();
   if (cat && squash(t) === squash(cat)) return '';
-  if (!/[a-z].*[a-z].*[a-z]/i.test(t) || /^(img|dsc|pxl|untitled|artboard|copy|final|post|design|screenshot)\b/i.test(t) || /^[a-f0-9 ]{12,}$/i.test(t)) return '';
+  if (!/[a-z].*[a-z].*[a-z]/i.test(t) || /^(img|image|dsc|pxl|untitled|artboard|copy|final|post|design|screenshot|lubdok schedule post)\b/i.test(t) || /^[a-f0-9 ]{12,}$/i.test(t)) return '';
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
@@ -162,7 +162,7 @@ for (const file of files) {
   const name = parts[parts.length - 1];
   const base = file.replace(/\.[^.]+$/, '').toLowerCase();
   const item = { src: '/' + toPosix(path.relative(ROOT, file)), cat, brand, title: titleFrom(name, parts[0]) };
-  if (/^(top|featured)[-_ ]/i.test(name)) item.top = 1;
+  if (/^(top|featured)[-_ ]/i.test(name)) { item.top = 1; const r = name.match(/^(?:top|featured)[-_ ](\d+)/i); item.rank = r ? Number(r[1]) : 999; }
 
   if (VIDEO_EXT.has(ext)) {
     const poster = ['.jpg', '.jpeg', '.png', '.webp'].map((e) => byPath.get(base + e)).find(Boolean);
@@ -188,7 +188,8 @@ const categories = [...counts].sort((a, b) => b[1] - a[1] || natural(a[0], b[0])
 
 // "All" order: featured first, then categories interleaved so the feed stays varied.
 const buckets = categories.map((c) => list.filter((it) => it.cat === c.slug && !it.top));
-const mixed = list.filter((it) => it.top);
+const mixed = list.filter((it) => it.top).sort((a, b) => a.rank - b.rank);
+mixed.forEach((it) => { delete it.rank; });
 for (let i = 0; buckets.some((bk) => i < bk.length); i++) buckets.forEach((bk) => { if (i < bk.length) mixed.push(bk[i]); });
 
 await mkdir(SRC, { recursive: true });
