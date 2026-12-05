@@ -1087,6 +1087,24 @@
     .tt-row li:hover { border-color: color-mix(in srgb, var(--tb-c, var(--lime)) 60%, transparent); transform: translateY(-2px); background: color-mix(in srgb, var(--tb-c, var(--lime)) 8%, var(--bg-2)); }
     .tt-row li:hover .tb { transform: rotate(-8deg) scale(1.08); }
     .tb { transition: transform .4s var(--ease); }
+    /* ---- Core competencies fill the column height on desktop ---- */
+    @media (min-width: 980px) {
+      .about-grid > div:last-child { display: flex; flex-direction: column; }
+      .about-grid > div:last-child .comp-marquee { flex: 1 1 auto; height: auto; min-height: 480px; }
+      .comp-marquee .cm-col { overflow: visible; }
+      .comp-marquee .cm-track { position: absolute; left: 0; right: 0; top: 0; }
+    }
+
+    /* ---- Design philosophy: typed text ---- */
+    .philosophy blockquote .tw-typed { color: inherit; }
+    .philosophy blockquote .tw-rest { color: transparent; }
+    .philosophy blockquote .tw-caret { display: inline-block; width: 2px; height: 1.05em; margin: 0 1px -0.15em; background: var(--lime); vertical-align: baseline; animation: tw-blink 1s steps(2, jump-none) infinite; }
+    @keyframes tw-blink { 50% { opacity: 0; } }
+
+    /* ---- Site-wide ambient layer (hidden while the hero is on screen) ---- */
+    .ambient { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease); }
+    .ambient.is-on { opacity: var(--amb-o, .55); }
+    :root[data-theme="light"] .ambient { --amb-o: .7; }
     /* ---- About: collapsible toolkit ---- */
     .toolbox { margin: 0 0 28px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
     .toolbox summary { display: flex; align-items: center; gap: 10px; padding: 14px 18px; cursor: pointer; list-style: none; font-weight: 600; font-size: 14.5px; }
@@ -1170,6 +1188,7 @@
 </script>
 </head>
 <body>
+  <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -1340,7 +1359,7 @@
             </div>
             <div class="philosophy">
               <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Design philosophy</p>
-              <blockquote>Minimal clarity with a premium interaction rhythm. Every element exists for a reason: reduce friction, increase trust, and let people feel the structure.</blockquote>
+              <blockquote id="philo-q">Minimal clarity with a premium interaction rhythm. Every element exists for a reason: reduce friction, increase trust, and let people feel the structure.</blockquote>
             </div>
           </div>
 
@@ -1427,7 +1446,7 @@
           <div>
             <p class="eyebrow" data-reveal>Motion design</p>
             <h2 class="section-title mask" id="motion-title" data-reveal-mask><span>Reels and brand motion</span></h2>
-            <p class="section-intro" data-reveal>Short-form reels and product promos for Lubdok and the brands it sells. <span class="hover-only">Hover to preview, click to watch the full reel.</span><span class="touch-only">Tap any reel to watch it full screen.</span></p>
+            <p class="section-intro" data-reveal>Short-form reels and product promos for Lubdok and the brands it sells. <span class="hover-only">Each reel previews itself here; click one to watch it in full.</span><span class="touch-only">Tap any reel to watch it full screen.</span></p>
           </div>
           <div class="reel-actions" data-reveal>
           <a class="btn btn-ghost" href="#reels" id="reels-all" hidden>
@@ -2041,6 +2060,73 @@
       setTimeout(() => { const v = $('#hero-visual'); if (!v) return; const a = v.getBoundingClientRect(), b = cv.getBoundingClientRect(); waves.push({ x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2, r: 0, a: 0.8 }); }, 2600);
       start();
     })();
+    /* ---------- Design philosophy: typewriter when it comes into view ---------- */
+    (() => {
+      const q = $('#philo-q');
+      if (!q || !motion) return;
+      const full = q.textContent.trim();
+      q.setAttribute('aria-label', full);
+      const typed = document.createElement('span'), caret = document.createElement('span'), rest = document.createElement('span');
+      typed.className = 'tw-typed'; caret.className = 'tw-caret'; rest.className = 'tw-rest';
+      [typed, caret, rest].forEach((x) => x.setAttribute('aria-hidden', 'true'));
+      rest.textContent = full; q.textContent = ''; q.append(typed, caret, rest);
+      let i = 0, done = false;
+      const step = () => {
+        i++;
+        typed.textContent = full.slice(0, i); rest.textContent = full.slice(i);
+        if (i < full.length) { const ch = full[i - 1]; setTimeout(step, /[.,:]/.test(ch) ? 260 : 24 + Math.random() * 30); }
+        else { done = true; setTimeout(() => caret.remove(), 2400); }
+      };
+      new IntersectionObserver((en, ob) => { if (en[0].isIntersecting && !done && i === 0) { ob.disconnect(); setTimeout(step, 350); } }, { threshold: 0.5 }).observe(q);
+    })();
+
+    /* ---------- Ambient layer: soft drifting points that link to each other and to the cursor ---------- */
+    (() => {
+      const cv = $('#ambient'), heroEl = $('.hero');
+      if (!cv || !motion || !cv.getContext) return;
+      const ctx = cv.getContext('2d');
+      let W = 0, H = 0, pts = [], run = false, heroOn = true;
+      const m = { x: -999, y: -999, on: false };
+      const size = () => {
+        W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
+        const n = Math.round(Math.min(60, Math.max(22, W * H / 26000)));
+        pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22, r: Math.random() * 1.3 + .5 }));
+      };
+      const frame = () => {
+        if (!run) return;
+        const lt = html.dataset.theme === 'light', c = lt ? '111,150,0' : '200,255,0';
+        ctx.clearRect(0, 0, W, H);
+        const LINK = 130, ML = 190;
+        for (const p of pts) {
+          if (m.on) { const dx = m.x - p.x, dy = m.y - p.y, d = Math.hypot(dx, dy); if (d < ML && d > 1) { p.vx += dx / d * .006; p.vy += dy / d * .006; } }
+          p.vx *= .995; p.vy *= .995;
+          const sp = Math.hypot(p.vx, p.vy); if (sp < .08) { p.vx += (Math.random() - .5) * .02; p.vy += (Math.random() - .5) * .02; }
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10; if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
+        }
+        ctx.lineWidth = 1;
+        for (let a = 0; a < pts.length; a++) {
+          const p = pts[a];
+          for (let b = a + 1; b < pts.length; b++) {
+            const q = pts[b], d = Math.hypot(p.x - q.x, p.y - q.y);
+            if (d < LINK) { ctx.strokeStyle = `rgba(${c},${((1 - d / LINK) * .14).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+          }
+          if (m.on) { const d = Math.hypot(p.x - m.x, p.y - m.y); if (d < ML) { ctx.strokeStyle = `rgba(${c},${((1 - d / ML) * .22).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(m.x, m.y); ctx.stroke(); } }
+          ctx.fillStyle = `rgba(${c},.35)`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+        }
+        requestAnimationFrame(frame);
+      };
+      const sync = () => { const want = !heroOn && !document.hidden; cv.classList.toggle('is-on', want); if (want && !run) { run = true; requestAnimationFrame(frame); } if (!want) setTimeout(() => { if (!cv.classList.contains('is-on')) run = false; }, 1300); };
+      size();
+      window.addEventListener('resize', raf(size));
+      if (heroEl) new IntersectionObserver((en) => { heroOn = en[0].intersectionRatio > 0.35; sync(); }, { threshold: [0, 0.35, 0.6] }).observe(heroEl); else heroOn = false;
+      document.addEventListener('visibilitychange', sync);
+      if (fine) {
+        window.addEventListener('pointermove', (e) => { m.x = e.clientX; m.y = e.clientY; m.on = true; }, { passive: true });
+        document.addEventListener('pointerleave', () => { m.on = false; });
+      }
+      sync();
+    })();
     /* ---------- Hero: depth parallax on pointer ---------- */
     const hero = $('.hero'), hv = $('#hero-visual');
     if (hero && hv && motion && fine) {
@@ -2117,13 +2203,12 @@
       if (items.length < 4) return;
       items.forEach((li) => { const tb = $('.tb', li); if (tb) li.style.setProperty('--tb-c', tb.style.getPropertyValue('--c')); });
       const box = document.createElement('div'); box.className = 'tt-marquee'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Main tools');
-      const half = Math.ceil(items.length / 2);
-      [items.slice(0, half), items.slice(half)].forEach((set, r) => {
+      [items].forEach((set, r) => {
         const row = document.createElement('ul'); row.className = 'tt-row' + (r ? ' is-right' : ''); row.setAttribute('role', 'list');
-        row.style.setProperty('--tt-d', (set.length * (r ? 4.6 : 4)) + 's');
+        row.style.setProperty('--tt-d', (set.length * 3.6) + 's');
         set.forEach((li) => row.appendChild(li));
         // two extra copies keep the strip longer than the card on wide screens
-        for (let c = 0; c < 2; c++) set.forEach((li) => { const cl = li.cloneNode(true); cl.setAttribute('aria-hidden', 'true'); row.appendChild(cl); });
+        for (let c = 0; c < 1; c++) set.forEach((li) => { const cl = li.cloneNode(true); cl.setAttribute('aria-hidden', 'true'); row.appendChild(cl); });
         box.appendChild(row);
       });
       list.replaceWith(box);
@@ -2716,6 +2801,13 @@
         const SLIDE = 8;
         const reels = allReels.slice(0, SLIDE);
         const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+        /* Reels act as living thumbnails: the first few seconds loop while a card is on screen. */
+        const SNIP = 3;
+        const reelIO = motion && 'IntersectionObserver' in window ? new IntersectionObserver((en) => en.forEach((e) => {
+          const v = e.target;
+          if (e.isIntersecting && !document.hidden) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+        }), { threshold: 0.35 }) : null;
+        document.addEventListener('visibilitychange', () => { if (document.hidden) $$('.reel video').forEach((v) => v.pause()); });
         const makeReel = (it, k, list) => {
           const li = document.createElement('li');
           li.className = 'reel';
@@ -2728,8 +2820,11 @@
           b.type = 'button';
           b.setAttribute('aria-label', 'Play ' + label(it));
           b.addEventListener('click', () => openLightbox(list, k, lbSocial));
-          li.addEventListener('pointerenter', () => v.play().catch(() => {}));
-          li.addEventListener('pointerleave', () => v.pause());
+          let hover = false;
+          li.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; hover = true; li.classList.add('is-playing'); if (v.paused) v.play().catch(() => {}); });
+          li.addEventListener('pointerleave', () => { hover = false; li.classList.remove('is-playing'); if (v.currentTime > SNIP) v.currentTime = 0; });
+          v.addEventListener('timeupdate', () => { if (!hover && v.currentTime > SNIP) v.currentTime = 0; });
+          if (reelIO) reelIO.observe(v);
           const name = label(it);
           const kind = /promo/i.test(name) ? 'Product promo' : /campaign/i.test(name) ? 'Campaign reel' : 'Brand motion';
           const tpl = document.createElement('div'); tpl.className = 'reel-tpl'; tpl.setAttribute('aria-hidden', 'true');
@@ -2739,8 +2834,6 @@
           tpl.querySelector('b').textContent = name.replace(/\s+(promo|campaign)(\s+\d+)?$/i, '$2');
           const dur = tpl.querySelector('.reel-dur');
           v.addEventListener('loadedmetadata', () => { const t = Math.round(v.duration || 0); if (t > 0) { dur.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); dur.classList.add('is-set'); } });
-          v.addEventListener('play', () => li.classList.add('is-playing'));
-          v.addEventListener('pause', () => li.classList.remove('is-playing'));
           li.append(v, tpl, b);
           return li;
         };
