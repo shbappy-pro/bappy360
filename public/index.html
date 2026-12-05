@@ -1058,6 +1058,23 @@
     .mw-card .mw-arrow { width: 16px; height: 16px; margin-left: auto; opacity: .55; transition: transform .35s var(--ease), opacity .3s; }
     .mw-card:hover .mw-arrow { transform: translate(2px, -2px); opacity: 1; }
     .uv-more { padding-bottom: 60px; }
+    /* ---- Core competencies: two-column vertical loop ---- */
+    .comp-marquee { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; height: clamp(480px, 64vh, 640px); overflow: hidden;
+      -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+    @media (max-width: 560px) { .comp-marquee { grid-template-columns: minmax(0, 1fr); height: 440px; } .comp-marquee .cm-col:nth-child(2) { display: none; } }
+    .cm-col { position: relative; min-width: 0; }
+    .cm-col:nth-child(2) { margin-top: -60px; }
+    .cm-track { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; animation: cm-up var(--cm-d, 30s) linear infinite; will-change: transform; }
+    .cm-col.is-down .cm-track { animation-name: cm-down; }
+    .cm-col:hover .cm-track, .cm-col:focus-within .cm-track { animation-play-state: paused; }
+    @keyframes cm-up { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 6px)); } }
+    @keyframes cm-down { from { transform: translateY(calc(-50% - 6px)); } to { transform: translateY(0); } }
+    .comp-marquee .comp { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px; position: relative; }
+    .comp-marquee .comp::after { content: attr(data-n); position: absolute; top: 18px; right: 18px; font: 500 11px/1 var(--font-mono); letter-spacing: .12em; color: var(--muted-fg); opacity: .7; transition: color .3s, opacity .3s; }
+    .comp-marquee .comp:hover::after { color: var(--accent-text); opacity: 1; }
+    .comp-marquee .comp::before { content: ""; position: absolute; left: 20px; right: 20px; bottom: 0; height: 2px; border-radius: 2px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+    .comp-marquee .comp:hover::before { transform: scaleX(1); }
+    .comp-marquee .comp:hover { transform: none; }
     /* ---- About: collapsible toolkit ---- */
     .toolbox { margin: 0 0 28px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
     .toolbox summary { display: flex; align-items: center; gap: 10px; padding: 14px 18px; cursor: pointer; list-style: none; font-weight: 600; font-size: 14.5px; }
@@ -2059,6 +2076,27 @@
     };
 
     /* ---------- Reveal on scroll ---------- */
+    /* ---------- About: core competencies as a two-column vertical loop ---------- */
+    (() => {
+      const grid = $('.comp-grid');
+      if (!grid || !motion) return;
+      const mk = (tag, cls) => { const e = document.createElement(tag); e.className = cls; return e; };
+      const items = $$('.comp', grid);
+      if (items.length < 4) return;
+      items.forEach((li, k) => { li.removeAttribute('data-reveal'); li.style.removeProperty('--i'); li.dataset.n = String(k + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0'); });
+      const wrap = mk('div', 'comp-marquee'); wrap.setAttribute('data-reveal', '');
+      const mob = window.matchMedia('(max-width: 560px)').matches;
+      const cols = mob ? [items] : [items.filter((_, k) => k % 2 === 0), items.filter((_, k) => k % 2 === 1)];
+      cols.forEach((list, c) => {
+        const col = mk('div', 'cm-col' + (c === 1 ? ' is-down' : ''));
+        const track = mk('ul', 'cm-track'); track.setAttribute('role', 'list');
+        track.style.setProperty('--cm-d', (list.length * (c === 1 ? 7.5 : 6.5)) + 's');
+        list.forEach((li) => track.appendChild(li));
+        list.forEach((li) => { const cl = li.cloneNode(true); cl.setAttribute('aria-hidden', 'true'); track.appendChild(cl); });
+        col.appendChild(track); wrap.appendChild(col);
+      });
+      grid.replaceWith(wrap);
+    })();
     const revealEls = $$('[data-reveal], [data-reveal-mask], .stat-n[data-count]');
     if (motion && 'IntersectionObserver' in window) {
       // A fully clip-path'd image never counts as intersecting, so card images are watched through their card.
