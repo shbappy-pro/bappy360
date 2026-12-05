@@ -13,7 +13,7 @@
 //   work/ui/02-Velvet-Store/cover.jpg                -> optional card image instead of the auto mockup
 //   work/ui/02-Velvet-Store/info.txt                 -> optional type, year, tools, link, color, one-line about
 
-import { readdir, readFile, writeFile, mkdir, open } from 'node:fs/promises';
+import { readdir, readFile, writeFile, mkdir, open, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -119,6 +119,19 @@ async function videoSize(file) {
   }
 }
 
+// Duration in seconds from the movie header (mvhd) of an MP4/MOV.
+async function videoDuration(file) {
+  const b = await readFile(file);
+  const i = b.indexOf('mvhd');
+  if (i < 0) return 0;
+  const v = b[i + 4];
+  if (v === 1) { const ts = b.readUInt32BE(i + 24); return ts ? Number(b.readBigUInt64BE(i + 28)) / ts : 0; }
+  const ts = b.readUInt32BE(i + 16); return ts ? b.readUInt32BE(i + 20) / ts : 0;
+}
+
+// A light .webp poster wins over a .jpg/.png one with the same name.
+const POSTER_EXT = ['.webp', '.jpg', '.jpeg', '.png'];
+
 const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 // "eid-mubarak-campaign.jpg" -> "Eid mubarak campaign". Camera names, counters, "SMD" and a
@@ -146,8 +159,7 @@ for (const file of files) {
   const ext = path.extname(file).toLowerCase();
   if (!VIDEO_EXT.has(ext)) continue;
   const base = file.replace(/\.[^.]+$/, '').toLowerCase();
-  const poster = ['.jpg', '.jpeg', '.png', '.webp'].map((e) => byPath.get(base + e)).find(Boolean);
-  if (poster) posterOf.add(poster);
+  for (const e of POSTER_EXT) { const f = byPath.get(base + e); if (f) posterOf.add(f); }
 }
 
 for (const file of files) {
@@ -165,10 +177,15 @@ for (const file of files) {
   if (/^(top|featured)[-_ ]/i.test(name)) { item.top = 1; const r = name.match(/^(?:top|featured)[-_ ](\d+)/i); item.rank = r ? Number(r[1]) : 999; }
 
   if (VIDEO_EXT.has(ext)) {
-    const poster = ['.jpg', '.jpeg', '.png', '.webp'].map((e) => byPath.get(base + e)).find(Boolean);
+    const poster = POSTER_EXT.map((e) => byPath.get(base + e)).find(Boolean);
     let size = null;
     if (poster) { size = await imageSize(poster).catch(() => null); item.poster = '/' + toPosix(path.relative(ROOT, poster)); }
     size ||= await videoSize(file).catch(() => null);
+    const dur = await videoDuration(file).catch(() => 0);
+    if (dur > 0) item.dur = Math.round(dur);
+    // A short, silent clip in _preview/ (same name) plays as the living thumbnail; the full file opens on click.
+    const preview = path.join(path.dirname(file), '_preview', path.basename(file));
+    if (await stat(preview).then((st) => st.isFile(), () => false)) item.preview = '/' + toPosix(path.relative(ROOT, preview));
     Object.assign(item, size || { w: 1080, h: 1080 }, { video: 1 });
     items.push(item);
   } else if (IMAGE_EXT.has(ext) && !posterOf.has(file)) {
@@ -292,3 +309,71 @@ const screensTotal = projects.reduce((n, p) => n + p.screens.length, 0);
 await mkdir(UI_SRC, { recursive: true });
 await writeFile(UI_OUT, JSON.stringify({ generated: new Date().toISOString(), total: projects.length, screens: screensTotal, types: [...typeCounts.values()].sort((a, b) => b.count - a.count), projects }));
 console.log(`[ui] ${projects.length} projects, ${screensTotal} screens${uiLoose ? `, ${uiLoose} skipped (put screens inside a project folder)` : ''} -> ${toPosix(path.relative(ROOT, UI_OUT))}`);
+
+/* ================= Site: domain, sitemap, structured data, minified HTML ================= */
+// Set SITE_URL in Vercel (Settings > Environment Variables) when a custom domain is added, for example https://bappy360.com.
+const DEFAULT_URL = 'https://bappy-alpha.vercel.app';
+const SITE = (process.env.SITE_URL || DEFAULT_URL).replace(/\/+$/, '');
+const ON_VERCEL = !!process.env.VERCEL;
+const INDEX = path.join(ROOT, 'index.html');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const abs = (p) => SITE + p.split('/').map(encodeURIComponent).join('/');
+const today = new Date().toISOString().slice(0, 10);
+
+// Image sitemap: featured designs and every project's first screens, so Google Images can find the work.
+const sitemapImages = [];
+mixed.filter((it) => !it.video).slice(0, 60).forEach((it) => sitemapImages.push({ loc: abs(it.src), title: it.title || (it.brand ? it.brand + ' social media design' : 'Social media design') }));
+mixed.filter((it) => it.video && it.poster).forEach((it) => sitemapImages.push({ loc: abs(it.poster), title: (it.title || 'Motion reel') + ' (reel)' }));
+projects.forEach((p) => { const first = p.cover || p.screens[0]; if (first) sitemapImages.push({ loc: abs(first.src), title: p.name + ' ' + p.type.toLowerCase() + ' UI design' }); });
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>${SITE}/</loc>
+    <lastmod>${today}</lastmod>
+${sitemapImages.slice(0, 1000).map((im) => `    <image:image><image:loc>${esc(im.loc)}</image:loc><image:title>${esc(im.title)}</image:title></image:image>`).join('\n')}
+  </url>
+  <url>
+    <loc>${SITE}/resume.pdf</loc>
+    <lastmod>${today}</lastmod>
+  </url>
+</urlset>
+`;
+await writeFile(path.join(ROOT, 'sitemap.xml'), sitemap);
+await writeFile(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /_gallery/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`[site] sitemap with ${Math.min(sitemapImages.length, 1000)} images -> sitemap.xml (${SITE})`);
+
+// Structured data for the portfolio itself, written between markers in index.html.
+let html = await readFile(INDEX, 'utf8');
+const work = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': SITE + '/#work',
+  name: 'Portfolio of Sahkil Hossen (SH Bappy)',
+  itemListElement: projects.map((p, i) => {
+    const first = p.cover || p.screens[0];
+    const cw = { '@type': 'CreativeWork', name: p.name, genre: p.type + ' UI/UX design', creator: { '@id': SITE + '/#person' } };
+    if (p.about) cw.description = p.about;
+    if (first) cw.image = abs(first.src);
+    if (p.year) cw.dateCreated = p.year;
+    return { '@type': 'ListItem', position: i + 1, item: cw };
+  }),
+};
+const ldBlock = `<!--build:work-ld--><script type="application/ld+json">${JSON.stringify(work).replace(/</g, '\\u003c')}</script><!--/build:work-ld-->`;
+html = /<!--build:work-ld-->[\s\S]*?<!--\/build:work-ld-->/.test(html)
+  ? html.replace(/<!--build:work-ld-->[\s\S]*?<!--\/build:work-ld-->/, ldBlock)
+  : html.replace('</head>', ldBlock + '\n</head>');
+
+if (ON_VERCEL) {
+  // Only the deployed copy changes: the domain, then lighter markup (comments and spacing removed from HTML and CSS).
+  if (SITE !== DEFAULT_URL) html = html.split(DEFAULT_URL).join(SITE);
+  const before = Buffer.byteLength(html);
+  html = html.split(/(<script\b[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<pre\b[\s\S]*?<\/pre>|<textarea\b[\s\S]*?<\/textarea>)/i).map((part) => {
+    if (/^<style/i.test(part)) {
+      return part.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};,])\s*/g, '$1').replace(/;}/g, '}');
+    }
+    if (/^<(script|pre|textarea)/i.test(part)) return part;
+    return part.replace(/<!--(?!build:|\/build:)[\s\S]*?-->/g, '').replace(/>\s*\n\s*</g, '>\n<').replace(/[ \t]{2,}/g, ' ');
+  }).join('');
+  console.log(`[site] index.html ${Math.round(before / 1024)} KB -> ${Math.round(Buffer.byteLength(html) / 1024)} KB`);
+}
+await writeFile(INDEX, html);
