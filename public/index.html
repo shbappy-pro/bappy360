@@ -369,6 +369,9 @@
       -webkit-mask-image: radial-gradient(ellipse 70% 70% at 60% 45%, #000 20%, transparent 75%);
               mask-image: radial-gradient(ellipse 70% 70% at 60% 45%, #000 20%, transparent 75%);
     }
+    html.js .hero::before { opacity: .35; }
+    .hero-field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 85% 80% at 55% 45%, #000 35%, transparent 85%); mask-image: radial-gradient(ellipse 85% 80% at 55% 45%, #000 35%, transparent 85%); }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; width: 100%; }
     @media (min-width: 980px) { .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; } }
 
@@ -1012,6 +1015,49 @@
     .stat-n { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.04em; }
     .hello { font-family: var(--font-display); letter-spacing: -0.01em; }
     .reel-chip, .reel-dur, .hs-count { font-family: var(--font-mono); }
+    /* ---- Tool expertise card ---- */
+    .tools-card { margin: 0 0 28px; padding: 20px; border-radius: 18px; border: 1px solid var(--lime-35); background: radial-gradient(120% 90% at 0% 0%, var(--lime-06), transparent 60%), var(--card); }
+    .tools-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .tools-eyebrow { margin: 0; display: flex; align-items: center; gap: 10px; font: 600 12px/1 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); }
+    .tools-eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
+    .tools-count { font: 500 12px/1 var(--font-mono); color: var(--muted-fg); padding: 6px 10px; border: 1px solid var(--border); border-radius: 99px; }
+    .tool-top { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .tool-top li { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 10px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--border); font-size: 13.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: border-color .3s, transform .3s var(--ease); }
+    .tool-top li:hover { border-color: var(--lime-35); transform: translateY(-2px); }
+    .tb { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--b); color: var(--c); font: 700 12px/1 var(--font-display); letter-spacing: -.02em; border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+    .tools-card .toolbox { margin: 14px 0 0; border: 0; background: none; border-radius: 0; }
+    .tools-card .toolbox summary { justify-content: center; gap: 8px; padding: 12px; border-radius: 12px; border: 1px dashed var(--border-2); color: var(--accent-text); font-size: 14px; font-weight: 600; transition: border-color .3s, background-color .3s; }
+    .tools-card .toolbox summary:hover { border-color: var(--lime-35); background: var(--lime-06); }
+    .tools-card .toolbox summary svg { margin-left: 0; color: currentColor; }
+    .tools-card .toolbox .tb-close, .tools-card .toolbox[open] .tb-open { display: none; }
+    .tools-card .toolbox[open] .tb-close { display: inline; }
+    .tools-card .toolbox .toolset { padding: 16px 2px 2px; }
+
+    /* ---- More work on other platforms ---- */
+    .more-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 28px; }
+    .more-label { width: 100%; text-align: center; margin-bottom: 2px; font: 500 12px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted-fg); }
+    @media (min-width: 760px) { .more-label { width: auto; margin: 0 6px 0 0; } }
+    .more-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--border-2); background: var(--card); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; transition: border-color .3s, background-color .3s, color .3s, transform .35s var(--ease); }
+    .more-pill > svg:first-child { width: 17px; height: 17px; color: var(--accent-text); }
+    .more-pill .mw-arrow { width: 14px; height: 14px; opacity: .6; transition: transform .35s var(--ease), opacity .3s; }
+    .more-pill:hover { border-color: var(--lime); background: var(--lime-06); transform: translateY(-2px); }
+    .more-pill:hover .mw-arrow { transform: translate(2px, -2px); opacity: 1; }
+    .more-work { margin-top: 48px; padding: clamp(22px, 3vw, 34px); border-radius: 22px; border: 1px solid var(--lime-35); background: radial-gradient(100% 120% at 100% 0%, var(--lime-06), transparent 55%), var(--card); display: grid; gap: 22px; }
+    @media (min-width: 900px) { .more-work { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; } }
+    .mw-eyebrow { margin: 0 0 8px; font: 600 12px/1 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); }
+    .mw-title { margin: 0 0 8px; font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; letter-spacing: -.03em; line-height: 1.2; }
+    .mw-sub { margin: 0; color: var(--muted-fg); font-size: 15px; line-height: 1.6; }
+    .mw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+    .mw-card { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-2); color: var(--ink); text-decoration: none; transition: border-color .3s, transform .35s var(--ease), background-color .3s; }
+    .mw-card:hover { border-color: var(--lime); transform: translateY(-2px); background: var(--lime-06); }
+    .mw-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--lime-06); color: var(--accent-text); border: 1px solid var(--lime-20); }
+    .mw-ico svg { width: 20px; height: 20px; }
+    .mw-txt { display: grid; gap: 2px; min-width: 0; }
+    .mw-txt b { font-size: 15px; font-weight: 600; }
+    .mw-txt small { font-size: 12.5px; color: var(--muted-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mw-card .mw-arrow { width: 16px; height: 16px; margin-left: auto; opacity: .55; transition: transform .35s var(--ease), opacity .3s; }
+    .mw-card:hover .mw-arrow { transform: translate(2px, -2px); opacity: 1; }
+    .uv-more { padding-bottom: 60px; }
     /* ---- About: collapsible toolkit ---- */
     .toolbox { margin: 0 0 28px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
     .toolbox summary { display: flex; align-items: center; gap: 10px; padding: 14px 18px; cursor: pointer; list-style: none; font-weight: 600; font-size: 14.5px; }
@@ -1122,6 +1168,7 @@
   <main id="main">
     <!-- ================= HERO ================= -->
     <section class="hero" id="home" aria-labelledby="hero-title">
+      <canvas class="hero-field" id="hero-field" aria-hidden="true"></canvas>
       <div class="wrap">
         <div class="hero-grid">
           <div>
@@ -1247,8 +1294,11 @@
               <li><span>03</span>UI/UX and print design</li>
             </ul>
             <!-- EDIT: টুলের তালিকা (রিজিউম থেকে) -->
-            <details class="toolbox">
-              <summary>Full toolkit <small>30+ tools</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="tools-card" data-reveal>
+              <div class="tools-head"><p class="tools-eyebrow">Tool expertise</p><span class="tools-count">30+ tools</span></div>
+              <ul class="tool-top" role="list"><li><span class="tb" style="--c:#c8ff00;--b:#1b1f0a" aria-hidden="true">Fg</span>Figma</li><li><span class="tb" style="--c:#9999ff;--b:#00005b" aria-hidden="true">Ae</span>After Effects</li><li><span class="tb" style="--c:#ff9a00;--b:#330000" aria-hidden="true">Ai</span>Illustrator</li><li><span class="tb" style="--c:#31a8ff;--b:#001e36" aria-hidden="true">Ps</span>Photoshop</li><li><span class="tb" style="--c:#ff3366;--b:#49021f" aria-hidden="true">Id</span>InDesign</li><li><span class="tb" style="--c:#ff61f6;--b:#470137" aria-hidden="true">Xd</span>Adobe XD</li><li><span class="tb" style="--c:#ffffff;--b:#111111" aria-hidden="true">Mj</span>Midjourney</li><li><span class="tb" style="--c:#10a37f;--b:#06261d" aria-hidden="true">AI</span>ChatGPT</li></ul>
+              <details class="toolbox">
+                <summary><span class="tb-open">See all 30+ tools</span><span class="tb-close">Show fewer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
             <dl class="toolset">
               <div><dt>Design</dt><dd><ul class="chips" role="list"><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Canva</li></ul></dd></div>
               <div><dt>Motion and video</dt><dd><ul class="chips" role="list"><li>After Effects</li><li>Media Encoder</li><li>CapCut</li><li>Filmora</li><li>Audacity</li></ul></dd></div>
@@ -1257,7 +1307,8 @@
               <div><dt>Web and code</dt><dd><ul class="chips" role="list"><li>HTML5</li><li>CSS3</li><li>Bootstrap 4</li><li>Python</li></ul></dd></div>
               <div><dt>Stock assets</dt><dd><ul class="chips" role="list"><li>Envato</li><li>Freepik</li><li>Shutterstock</li></ul></dd></div>
             </dl>
-            </details>
+              </details>
+            </div>
             <div class="philosophy">
               <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Design philosophy</p>
               <blockquote>Minimal clarity with a premium interaction rhythm. Every element exists for a reason: reduce friction, increase trust, and let people feel the structure.</blockquote>
@@ -1364,6 +1415,7 @@
           <ul class="reel-row" id="reel-row" role="list" aria-label="Motion reels"></ul>
           <div class="reel-progress" aria-hidden="true"><i id="reel-bar"></i></div>
         </div>
+        <div class="more-row" data-reveal><span class="more-label">More motion work on</span><a class="more-pill" href="https://www.behance.net/shbappy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.2c.9-.4 1.5-1.2 1.5-2.4 0-2.2-1.6-2.8-3.5-2.8H1v12.1h5.4c2 0 4-1 4-3.4 0-1.6-.8-2.9-2.2-3.5zM3.4 8h2.3c.9 0 1.6.3 1.6 1.2 0 .9-.6 1.3-1.5 1.3H3.4V8zm2.6 8.1H3.4v-3.3H6c1.1 0 1.8.5 1.8 1.7 0 1.2-.8 1.6-1.8 1.6zM20.9 7.3h-5.6V6h5.6v1.3zM23 13.6c0-2.6-1.5-4.8-4.3-4.8-2.7 0-4.5 2-4.5 4.7 0 2.8 1.7 4.7 4.5 4.7 2.1 0 3.5-1 4.2-3h-2.2c-.2.8-1.2 1.2-1.9 1.2-1.4 0-2.2-.8-2.2-2.2H23v-.6zm-6.4-1c.1-1.1.8-1.8 2-1.8s1.8.7 1.9 1.8h-3.9z"/></svg>Behance<svg class="mw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="more-pill" href="https://dribbble.com/shbappy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M5.2 5.6c3.6 3 6.2 7.6 7.6 13.9M2.8 10.3c5.1.2 10.2-.9 14.2-4.5M8.2 20.7c1.8-4.6 6.1-7 13.1-5.3"/></svg>Dribbble<svg class="mw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
       </div>
     </section>
 
@@ -1392,6 +1444,7 @@
             </a>
           </div>
         </div>
+        <div class="more-row" data-reveal><span class="more-label">1,000+ more designs on</span><a class="more-pill" href="https://www.behance.net/shbappy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.2c.9-.4 1.5-1.2 1.5-2.4 0-2.2-1.6-2.8-3.5-2.8H1v12.1h5.4c2 0 4-1 4-3.4 0-1.6-.8-2.9-2.2-3.5zM3.4 8h2.3c.9 0 1.6.3 1.6 1.2 0 .9-.6 1.3-1.5 1.3H3.4V8zm2.6 8.1H3.4v-3.3H6c1.1 0 1.8.5 1.8 1.7 0 1.2-.8 1.6-1.8 1.6zM20.9 7.3h-5.6V6h5.6v1.3zM23 13.6c0-2.6-1.5-4.8-4.3-4.8-2.7 0-4.5 2-4.5 4.7 0 2.8 1.7 4.7 4.5 4.7 2.1 0 3.5-1 4.2-3h-2.2c-.2.8-1.2 1.2-1.9 1.2-1.4 0-2.2-.8-2.2-2.2H23v-.6zm-6.4-1c.1-1.1.8-1.8 2-1.8s1.8.7 1.9 1.8h-3.9z"/></svg>Behance<svg class="mw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="more-pill" href="https://www.flickr.com/photos/shbappy/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="7" cy="12" r="4.5"/><circle cx="17" cy="12" r="4.5" opacity=".55"/></svg>Flickr<svg class="mw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="more-pill" href="https://www.freepik.com/author/shbappy360" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 16.5v-9h5M9.5 12h4"/></svg>Freepik<svg class="mw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="more-pill" href="https://dribbble.com/shbappy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M5.2 5.6c3.6 3 6.2 7.6 7.6 13.9M2.8 10.3c5.1.2 10.2-.9 14.2-4.5M8.2 20.7c1.8-4.6 6.1-7 13.1-5.3"/></svg>Dribbble<svg class="mw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
         <p class="soc-empty" id="soc-empty" hidden>New designs are being added right now. Meanwhile, see them on <a href="https://www.behance.net/shbappy" target="_blank" rel="noopener">Behance</a>.</p>
       </div>
     </section>
@@ -1696,6 +1749,7 @@
       </div>
     </div>
     <div class="wrap uv-body" id="uv-body"></div>
+    <div class="wrap uv-more"><aside class="more-work" aria-label="More work on other platforms"><div class="mw-head"><p class="mw-eyebrow">Want to see more?</p><h3 class="mw-title">More UI/UX case studies</h3><p class="mw-sub">Full case studies and interface shots on my design profiles.</p></div><div class="mw-grid"><a class="mw-card" href="https://www.behance.net/shbappy" target="_blank" rel="noopener"><span class="mw-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.2c.9-.4 1.5-1.2 1.5-2.4 0-2.2-1.6-2.8-3.5-2.8H1v12.1h5.4c2 0 4-1 4-3.4 0-1.6-.8-2.9-2.2-3.5zM3.4 8h2.3c.9 0 1.6.3 1.6 1.2 0 .9-.6 1.3-1.5 1.3H3.4V8zm2.6 8.1H3.4v-3.3H6c1.1 0 1.8.5 1.8 1.7 0 1.2-.8 1.6-1.8 1.6zM20.9 7.3h-5.6V6h5.6v1.3zM23 13.6c0-2.6-1.5-4.8-4.3-4.8-2.7 0-4.5 2-4.5 4.7 0 2.8 1.7 4.7 4.5 4.7 2.1 0 3.5-1 4.2-3h-2.2c-.2.8-1.2 1.2-1.9 1.2-1.4 0-2.2-.8-2.2-2.2H23v-.6zm-6.4-1c.1-1.1.8-1.8 2-1.8s1.8.7 1.9 1.8h-3.9z"/></svg></span><span class="mw-txt"><b>Behance</b><small>UI/UX case studies</small></span><svg class="mw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="mw-card" href="https://dribbble.com/shbappy" target="_blank" rel="noopener"><span class="mw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M5.2 5.6c3.6 3 6.2 7.6 7.6 13.9M2.8 10.3c5.1.2 10.2-.9 14.2-4.5M8.2 20.7c1.8-4.6 6.1-7 13.1-5.3"/></svg></span><span class="mw-txt"><b>Dribbble</b><small>Interface shots</small></span><svg class="mw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></aside></div>
   </dialog>
 
   <!-- Full social media gallery (opens at #gallery or #gallery/<category>) -->
@@ -1720,6 +1774,7 @@
       <div class="masonry" id="gal-grid"></div>
       <div class="gal-sentinel" id="gal-sentinel" hidden><span class="spinner" aria-hidden="true"></span></div>
       <p class="gal-empty" id="gal-empty" hidden></p>
+      <aside class="more-work" aria-label="More work on other platforms"><div class="mw-head"><p class="mw-eyebrow">Want to see more?</p><h3 class="mw-title">1,000+ more social designs live on my profiles</h3><p class="mw-sub">The full archive of posts, carousels and campaigns, plus marketplace assets.</p></div><div class="mw-grid"><a class="mw-card" href="https://www.behance.net/shbappy" target="_blank" rel="noopener"><span class="mw-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.2c.9-.4 1.5-1.2 1.5-2.4 0-2.2-1.6-2.8-3.5-2.8H1v12.1h5.4c2 0 4-1 4-3.4 0-1.6-.8-2.9-2.2-3.5zM3.4 8h2.3c.9 0 1.6.3 1.6 1.2 0 .9-.6 1.3-1.5 1.3H3.4V8zm2.6 8.1H3.4v-3.3H6c1.1 0 1.8.5 1.8 1.7 0 1.2-.8 1.6-1.8 1.6zM20.9 7.3h-5.6V6h5.6v1.3zM23 13.6c0-2.6-1.5-4.8-4.3-4.8-2.7 0-4.5 2-4.5 4.7 0 2.8 1.7 4.7 4.5 4.7 2.1 0 3.5-1 4.2-3h-2.2c-.2.8-1.2 1.2-1.9 1.2-1.4 0-2.2-.8-2.2-2.2H23v-.6zm-6.4-1c.1-1.1.8-1.8 2-1.8s1.8.7 1.9 1.8h-3.9z"/></svg></span><span class="mw-txt"><b>Behance</b><small>Projects and campaigns</small></span><svg class="mw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="mw-card" href="https://www.flickr.com/photos/shbappy/" target="_blank" rel="noopener"><span class="mw-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="7" cy="12" r="4.5"/><circle cx="17" cy="12" r="4.5" opacity=".55"/></svg></span><span class="mw-txt"><b>Flickr</b><small>Full social media archive</small></span><svg class="mw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="mw-card" href="https://www.freepik.com/author/shbappy360" target="_blank" rel="noopener"><span class="mw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 16.5v-9h5M9.5 12h4"/></svg></span><span class="mw-txt"><b>Freepik</b><small>Templates and assets</small></span><svg class="mw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="mw-card" href="https://dribbble.com/shbappy" target="_blank" rel="noopener"><span class="mw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M5.2 5.6c3.6 3 6.2 7.6 7.6 13.9M2.8 10.3c5.1.2 10.2-.9 14.2-4.5M8.2 20.7c1.8-4.6 6.1-7 13.1-5.3"/></svg></span><span class="mw-txt"><b>Dribbble</b><small>Shots and concepts</small></span><svg class="mw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></aside>
     </div>
   </dialog>
 
@@ -1737,6 +1792,7 @@
     </div>
     <div class="wrap gal-body">
       <ul class="rv-grid" id="rv-grid" role="list" aria-label="All reels"></ul>
+      <aside class="more-work" aria-label="More work on other platforms"><div class="mw-head"><p class="mw-eyebrow">Want to see more?</p><h3 class="mw-title">More motion and brand work</h3><p class="mw-sub">Longer case studies and motion shots.</p></div><div class="mw-grid"><a class="mw-card" href="https://www.behance.net/shbappy" target="_blank" rel="noopener"><span class="mw-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.2c.9-.4 1.5-1.2 1.5-2.4 0-2.2-1.6-2.8-3.5-2.8H1v12.1h5.4c2 0 4-1 4-3.4 0-1.6-.8-2.9-2.2-3.5zM3.4 8h2.3c.9 0 1.6.3 1.6 1.2 0 .9-.6 1.3-1.5 1.3H3.4V8zm2.6 8.1H3.4v-3.3H6c1.1 0 1.8.5 1.8 1.7 0 1.2-.8 1.6-1.8 1.6zM20.9 7.3h-5.6V6h5.6v1.3zM23 13.6c0-2.6-1.5-4.8-4.3-4.8-2.7 0-4.5 2-4.5 4.7 0 2.8 1.7 4.7 4.5 4.7 2.1 0 3.5-1 4.2-3h-2.2c-.2.8-1.2 1.2-1.9 1.2-1.4 0-2.2-.8-2.2-2.2H23v-.6zm-6.4-1c.1-1.1.8-1.8 2-1.8s1.8.7 1.9 1.8h-3.9z"/></svg></span><span class="mw-txt"><b>Behance</b><small>Motion and brand projects</small></span><svg class="mw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="mw-card" href="https://dribbble.com/shbappy" target="_blank" rel="noopener"><span class="mw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M5.2 5.6c3.6 3 6.2 7.6 7.6 13.9M2.8 10.3c5.1.2 10.2-.9 14.2-4.5M8.2 20.7c1.8-4.6 6.1-7 13.1-5.3"/></svg></span><span class="mw-txt"><b>Dribbble</b><small>Motion shots</small></span><svg class="mw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></aside>
     </div>
   </dialog>
 
@@ -1885,6 +1941,77 @@
       }
     }
 
+    /* ---------- Hero: interactive dot field (cursor repels and lights the dots, click sends a ripple) ---------- */
+    (() => {
+      const cv = $('#hero-field'), heroEl = $('.hero');
+      if (!cv || !heroEl || !cv.getContext) return;
+      const ctx = cv.getContext('2d');
+      const GAP = 26, R = 150, DPR = Math.min(window.devicePixelRatio || 1, 2);
+      let W = 0, H = 0, dots = [], running = false, inView = true, t0 = performance.now();
+      const ptr = { x: -9999, y: -9999, tx: -9999, ty: -9999, on: false };
+      const waves = [];
+      const light = () => html.dataset.theme === 'light';
+      const build = () => {
+        const r = heroEl.getBoundingClientRect();
+        W = Math.round(r.width); H = Math.round(r.height);
+        cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        dots = [];
+        const ox = (W % GAP) / 2, oy = (H % GAP) / 2;
+        for (let y = oy; y <= H; y += GAP) for (let x = ox; x <= W; x += GAP) dots.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, e: 0 });
+        if (!motion) draw(performance.now());
+      };
+      const draw = (now) => {
+        const t = (now - t0) / 1000, lt = light();
+        const base = lt ? '0,0,0' : '255,255,255', acc = lt ? '111,150,0' : '200,255,0';
+        ctx.clearRect(0, 0, W, H);
+        ptr.x += (ptr.tx - ptr.x) * 0.18; ptr.y += (ptr.ty - ptr.y) * 0.18;
+        if (ptr.on) { // soft spotlight under the cursor
+          const g = ctx.createRadialGradient(ptr.x, ptr.y, 0, ptr.x, ptr.y, R * 1.6);
+          g.addColorStop(0, `rgba(${acc},${lt ? .10 : .09})`); g.addColorStop(1, `rgba(${acc},0)`);
+          ctx.fillStyle = g; ctx.fillRect(ptr.x - R * 1.6, ptr.y - R * 1.6, R * 3.2, R * 3.2);
+        }
+        for (let i = waves.length - 1; i >= 0; i--) { const w = waves[i]; w.r += 9; w.a *= 0.965; if (w.a < 0.02) waves.splice(i, 1); }
+        for (const d of dots) {
+          let fx = 0, fy = 0, lit = 0;
+          if (ptr.on) {
+            const dx = d.hx - ptr.x, dy = d.hy - ptr.y, dist = Math.hypot(dx, dy);
+            if (dist < R) { const k = 1 - dist / R; const f = k * k * 26; fx += (dx / (dist || 1)) * f; fy += (dy / (dist || 1)) * f; lit = Math.max(lit, k); }
+          }
+          for (const w of waves) {
+            const dx = d.hx - w.x, dy = d.hy - w.y, dist = Math.hypot(dx, dy), band = Math.abs(dist - w.r);
+            if (band < 40) { const k = (1 - band / 40) * w.a; fx += (dx / (dist || 1)) * k * 22; fy += (dy / (dist || 1)) * k * 22; lit = Math.max(lit, k); }
+          }
+          // spring back to rest
+          d.vx += (d.hx + fx - d.x) * 0.12; d.vy += (d.hy + fy - d.y) * 0.12;
+          d.vx *= 0.72; d.vy *= 0.72; d.x += d.vx; d.y += d.vy;
+          d.e += (lit - d.e) * 0.15;
+          const amb = 0.5 + 0.5 * Math.sin(t * 1.1 - (d.hx + d.hy * 0.6) * 0.012); // slow diagonal breathing
+          if (d.e > 0.04) {
+            ctx.fillStyle = `rgba(${acc},${(0.25 + d.e * 0.75).toFixed(3)})`;
+            const s = 1.3 + d.e * 2.2; ctx.beginPath(); ctx.arc(d.x, d.y, s, 0, 6.283); ctx.fill();
+          } else {
+            ctx.fillStyle = `rgba(${base},${(lt ? .10 : .08) + amb * (lt ? .06 : .06)})`;
+            ctx.fillRect(d.x - 0.9, d.y - 0.9, 1.8, 1.8);
+          }
+        }
+        for (const w of waves) { ctx.strokeStyle = `rgba(${acc},${(w.a * 0.35).toFixed(3)})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, 6.283); ctx.stroke(); }
+      };
+      const loop = (now) => { if (!running) return; draw(now); requestAnimationFrame(loop); };
+      const start = () => { if (motion && !running && inView && !document.hidden) { running = true; requestAnimationFrame(loop); } };
+      const stop = () => { running = false; };
+      build();
+      window.addEventListener('resize', raf(build));
+      if (!motion) return;
+      new IntersectionObserver((en) => { inView = en[0].isIntersecting; inView ? start() : stop(); }).observe(heroEl);
+      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+      const local = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      heroEl.addEventListener('pointermove', (e) => { const [x, y] = local(e); if (!ptr.on) { ptr.x = x; ptr.y = y; } ptr.tx = x; ptr.ty = y; ptr.on = e.pointerType === 'mouse'; });
+      heroEl.addEventListener('pointerleave', () => { ptr.on = false; ptr.tx = ptr.ty = -9999; });
+      heroEl.addEventListener('pointerdown', (e) => { if (e.target.closest('a, button')) return; const [x, y] = local(e); waves.push({ x, y, r: 0, a: 1 }); if (waves.length > 4) waves.shift(); });
+      // one gentle ripple from the portrait once the hero has loaded, so people notice it is alive
+      setTimeout(() => { const v = $('#hero-visual'); if (!v) return; const a = v.getBoundingClientRect(), b = cv.getBoundingClientRect(); waves.push({ x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2, r: 0, a: 0.8 }); }, 2600);
+      start();
+    })();
     /* ---------- Hero: depth parallax on pointer ---------- */
     const hero = $('.hero'), hv = $('#hero-visual');
     if (hero && hv && motion && fine) {
