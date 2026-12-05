@@ -1075,6 +1075,18 @@
     .comp-marquee .comp::before { content: ""; position: absolute; left: 20px; right: 20px; bottom: 0; height: 2px; border-radius: 2px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
     .comp-marquee .comp:hover::before { transform: scaleX(1); }
     .comp-marquee .comp:hover { transform: none; }
+    /* ---- Tool expertise: two sliding rows ---- */
+    .tt-marquee { display: grid; gap: 8px; margin: 0 -20px; padding: 2px 0; overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+    .tt-row { display: flex; width: max-content; gap: 8px; margin: 0; padding: 0 4px; list-style: none; animation: tt-left var(--tt-d, 28s) linear infinite; }
+    .tt-row.is-right { animation-name: tt-right; }
+    .tt-marquee:hover .tt-row { animation-play-state: paused; }
+    @keyframes tt-left { to { transform: translateX(calc(-50% - 4px)); } }
+    @keyframes tt-right { from { transform: translateX(calc(-50% - 4px)); } to { transform: translateX(0); } }
+    .tt-row li { display: flex; align-items: center; gap: 10px; flex: none; padding: 8px 14px 8px 8px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--border); font-size: 13.5px; font-weight: 500; white-space: nowrap; transition: border-color .3s, transform .35s var(--ease), background-color .3s; }
+    .tt-row li:hover { border-color: color-mix(in srgb, var(--tb-c, var(--lime)) 60%, transparent); transform: translateY(-2px); background: color-mix(in srgb, var(--tb-c, var(--lime)) 8%, var(--bg-2)); }
+    .tt-row li:hover .tb { transform: rotate(-8deg) scale(1.08); }
+    .tb { transition: transform .4s var(--ease); }
     /* ---- About: collapsible toolkit ---- */
     .toolbox { margin: 0 0 28px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
     .toolbox summary { display: flex; align-items: center; gap: 10px; padding: 14px 18px; cursor: pointer; list-style: none; font-weight: 600; font-size: 14.5px; }
@@ -1313,7 +1325,7 @@
             <!-- EDIT: টুলের তালিকা (রিজিউম থেকে) -->
             <div class="tools-card" data-reveal>
               <div class="tools-head"><p class="tools-eyebrow">Tool expertise</p><span class="tools-count">30+ tools</span></div>
-              <ul class="tool-top" role="list"><li><span class="tb" style="--c:#c8ff00;--b:#1b1f0a" aria-hidden="true">Fg</span>Figma</li><li><span class="tb" style="--c:#9999ff;--b:#00005b" aria-hidden="true">Ae</span>After Effects</li><li><span class="tb" style="--c:#ff9a00;--b:#330000" aria-hidden="true">Ai</span>Illustrator</li><li><span class="tb" style="--c:#31a8ff;--b:#001e36" aria-hidden="true">Ps</span>Photoshop</li><li><span class="tb" style="--c:#ff3366;--b:#49021f" aria-hidden="true">Id</span>InDesign</li><li><span class="tb" style="--c:#ff61f6;--b:#470137" aria-hidden="true">Xd</span>Adobe XD</li><li><span class="tb" style="--c:#ffffff;--b:#111111" aria-hidden="true">Mj</span>Midjourney</li><li><span class="tb" style="--c:#10a37f;--b:#06261d" aria-hidden="true">AI</span>ChatGPT</li></ul>
+              <ul class="tool-top" role="list" aria-label="Main tools"><li><span class="tb" style="--c:#c8ff00;--b:#1b1f0a" aria-hidden="true">Fg</span>Figma</li><li><span class="tb" style="--c:#ff9a00;--b:#330000" aria-hidden="true">Ai</span>Illustrator</li><li><span class="tb" style="--c:#31a8ff;--b:#001e36" aria-hidden="true">Ps</span>Photoshop</li><li><span class="tb" style="--c:#ff3366;--b:#49021f" aria-hidden="true">Id</span>InDesign</li><li><span class="tb" style="--c:#ff61f6;--b:#470137" aria-hidden="true">Xd</span>Adobe XD</li><li><span class="tb" style="--c:#2fd3d9;--b:#082a30" aria-hidden="true">Cv</span>Canva</li><li><span class="tb" style="--c:#19c37d;--b:#06261d" aria-hidden="true">Gp</span>ChatGPT</li><li><span class="tb" style="--c:#e08a64;--b:#2a1710" aria-hidden="true">Cl</span>Claude</li><li><span class="tb" style="--c:#8ab4f8;--b:#0e1a33" aria-hidden="true">Ge</span>Gemini</li><li><span class="tb" style="--c:#ffffff;--b:#141414" aria-hidden="true">Mj</span>Midjourney</li><li><span class="tb" style="--c:#ff7a4d;--b:#2b1008" aria-hidden="true">Ff</span>Adobe Firefly</li><li><span class="tb" style="--c:#b7a6ff;--b:#1a1433" aria-hidden="true">FA</span>Figma AI</li></ul>
               <details class="toolbox">
                 <summary><span class="tb-open">See all 30+ tools</span><span class="tb-close">Show fewer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
             <dl class="toolset">
@@ -2096,6 +2108,25 @@
         col.appendChild(track); wrap.appendChild(col);
       });
       grid.replaceWith(wrap);
+    })();
+    /* ---------- About: main tools slide in two rows (opposite directions) ---------- */
+    (() => {
+      const list = $('.tool-top');
+      if (!list || !motion) return;
+      const items = $$('li', list);
+      if (items.length < 4) return;
+      items.forEach((li) => { const tb = $('.tb', li); if (tb) li.style.setProperty('--tb-c', tb.style.getPropertyValue('--c')); });
+      const box = document.createElement('div'); box.className = 'tt-marquee'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Main tools');
+      const half = Math.ceil(items.length / 2);
+      [items.slice(0, half), items.slice(half)].forEach((set, r) => {
+        const row = document.createElement('ul'); row.className = 'tt-row' + (r ? ' is-right' : ''); row.setAttribute('role', 'list');
+        row.style.setProperty('--tt-d', (set.length * (r ? 4.6 : 4)) + 's');
+        set.forEach((li) => row.appendChild(li));
+        // two extra copies keep the strip longer than the card on wide screens
+        for (let c = 0; c < 2; c++) set.forEach((li) => { const cl = li.cloneNode(true); cl.setAttribute('aria-hidden', 'true'); row.appendChild(cl); });
+        box.appendChild(row);
+      });
+      list.replaceWith(box);
     })();
     const revealEls = $$('[data-reveal], [data-reveal-mask], .stat-n[data-count]');
     if (motion && 'IntersectionObserver' in window) {
