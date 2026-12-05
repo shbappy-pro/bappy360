@@ -959,12 +959,39 @@
     .reel-progress i { display: block; height: 100%; width: 0; background: var(--lime); border-radius: 2px; transition: width .25s linear; }
     .section-motion .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
     @media (max-width: 720px) { .reel-nav { display: none; } }
+    .reel-actions { display: flex; align-items: center; gap: 12px; }
+    .reel-actions .btn[hidden] { display: none; }
+    .rv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 44vw), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+    @media (max-width: 480px) { .rv-grid { gap: 10px; } .rv-grid .reel-foot b { font-size: 14px; } .rv-grid .reel-play { width: 46px; height: 46px; margin: -23px 0 0 -23px; } }
+    .reel.is-more { display: grid; background: radial-gradient(120% 70% at 50% 100%, var(--lime-06), transparent 60%), var(--card); }
+    .reel.is-more a { display: grid; place-content: center; justify-items: center; gap: 10px; color: var(--fg); text-decoration: none; text-align: center; padding: 18px; }
+    .reel.is-more b { font-family: var(--font-display); font-size: 44px; font-weight: 500; line-height: 1; color: var(--lime); }
+    .reel.is-more span { font-size: 14px; font-weight: 600; }
+    .reel.is-more i { display: grid; place-items: center; width: 46px; height: 46px; margin-top: 6px; border-radius: 50%; border: 1px solid var(--lime-35); color: var(--lime); transition: background .3s, color .3s; }
+    .reel.is-more i svg { width: 18px; height: 18px; }
+    .reel.is-more:hover i { background: var(--lime); color: #0b0b0b; }
     .reel { position: relative; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; scroll-snap-align: start; background: var(--card); border: 1px solid var(--border); isolation: isolate; transition: transform .6s var(--ease), border-color .35s; }
     .reel:hover { transform: translateY(-4px); border-color: var(--lime-35); }
     .reel video, .reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .reel button { all: unset; position: absolute; inset: 0; cursor: pointer; }
     .reel button:focus-visible { outline: 2px solid var(--lime); outline-offset: -4px; border-radius: 22px; }
-    .reel-cap { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2; font-size: 13px; font-weight: 600; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.5); pointer-events: none; }
+    /* auto thumbnail template laid over every reel */
+    .reel-tpl { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; color: #fff; }
+    .reel-tpl::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, transparent 22%, transparent 48%, rgba(0,0,0,.82) 100%); transition: opacity .4s; }
+    .reel-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .reel-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 99px; background: rgba(12,12,12,.55); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .reel-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(200,255,0,.18); }
+    .reel-dur { padding: 5px 9px; border-radius: 99px; background: rgba(12,12,12,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .3s; }
+    .reel-dur.is-set { opacity: 1; }
+    .reel-play { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: transform .45s var(--ease), opacity .35s, background .3s; }
+    .reel-play svg { width: 20px; height: 20px; margin-left: 3px; }
+    .reel:hover .reel-play { background: var(--lime); border-color: var(--lime); color: #0b0b0b; transform: scale(1.08); }
+    .reel.is-playing .reel-play { opacity: 0; transform: scale(.8); }
+    .reel.is-playing .reel-tpl::before { opacity: .55; }
+    .reel-foot b { display: block; font-family: var(--font-display); font-size: 17px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; text-shadow: 0 1px 10px rgba(0,0,0,.4); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .reel-foot em { font-style: normal; }
+    @media (max-width: 480px) { .rv-grid .reel-foot em { display: none; } }
+    .reel-foot span { display: block; margin-top: 6px; font-size: 11.5px; color: rgba(255,255,255,.72); letter-spacing: .02em; }
     .reel.is-soon { display: grid; place-items: center; background: radial-gradient(120% 70% at 50% 0%, var(--lime-06), transparent 60%), var(--card); }
     .reel.is-soon::before { content: ""; position: absolute; inset: -40%; background: conic-gradient(from 0deg, transparent 0 70%, var(--lime-20) 80%, transparent 90%); animation: reel-spin 6s linear infinite; z-index: -1; opacity: .55; }
     .reel.is-soon::after { content: ""; position: absolute; inset: 1px; border-radius: 21px; background: var(--card); z-index: -1; }
@@ -1236,9 +1263,15 @@
             <h2 class="section-title mask" id="motion-title" data-reveal-mask><span>Reels and brand motion</span></h2>
             <p class="section-intro" data-reveal>Short-form reels and product promos for Lubdok and the brands it sells. Hover to preview, click to watch the full reel.</p>
           </div>
-          <div class="reel-nav" data-reveal>
+          <div class="reel-actions" data-reveal>
+          <a class="btn btn-ghost" href="#reels" id="reels-all" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            <span>All reels</span>
+          </a>
+          <div class="reel-nav">
             <button type="button" id="reel-prev" aria-label="Previous reels" aria-controls="reel-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
             <button type="button" id="reel-next" aria-label="Next reels" aria-controls="reel-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
           </div>
         </div>
         <div class="reel-slider">
@@ -1599,6 +1632,23 @@
       <div class="masonry" id="gal-grid"></div>
       <div class="gal-sentinel" id="gal-sentinel" hidden><span class="spinner" aria-hidden="true"></span></div>
       <p class="gal-empty" id="gal-empty" hidden></p>
+    </div>
+  </dialog>
+
+  <!-- Reels gallery (opens at #reels) -->
+  <dialog class="gallery" id="reels-view" aria-labelledby="rv-title">
+    <div class="gal-bar">
+      <div class="wrap">
+        <div class="gal-row">
+          <button class="icon-btn" type="button" data-rv-close aria-label="Close reels gallery">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </button>
+          <div class="gal-head"><h2 id="rv-title">Reels and brand motion</h2><p id="rv-count"></p></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap gal-body">
+      <ul class="rv-grid" id="rv-grid" role="list" aria-label="All reels"></ul>
     </div>
   </dialog>
 
@@ -2323,9 +2373,11 @@
       /* Motion reels: videos from work/social/Motion/, with "coming soon" cards until they are uploaded */
       const reelRow = $('#reel-row');
       if (reelRow) {
-        const reels = items.filter((it) => it.video).slice(0, 8);
+        const allReels = items.filter((it) => it.video);
+        const SLIDE = 8;
+        const reels = allReels.slice(0, SLIDE);
         const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
-        reels.forEach((it, k) => {
+        const makeReel = (it, k, list) => {
           const li = document.createElement('li');
           li.className = 'reel';
           li.style.setProperty('--i', String(k));
@@ -2336,13 +2388,55 @@
           const b = document.createElement('button');
           b.type = 'button';
           b.setAttribute('aria-label', 'Play ' + label(it));
-          b.addEventListener('click', () => openLightbox(reels, k, lbSocial));
+          b.addEventListener('click', () => openLightbox(list, k, lbSocial));
           li.addEventListener('pointerenter', () => v.play().catch(() => {}));
           li.addEventListener('pointerleave', () => v.pause());
-          const cap = document.createElement('span'); cap.className = 'reel-cap'; cap.textContent = label(it);
-          li.append(v, cap, b);
+          const name = label(it);
+          const kind = /promo/i.test(name) ? 'Product promo' : /campaign/i.test(name) ? 'Campaign reel' : 'Brand motion';
+          const tpl = document.createElement('div'); tpl.className = 'reel-tpl'; tpl.setAttribute('aria-hidden', 'true');
+          tpl.innerHTML = '<div class="reel-top"><span class="reel-chip">Reel ' + String(k + 1).padStart(2, '0') + '</span><span class="reel-dur"></span></div>'
+            + '<span class="reel-play">' + PLAY + '</span>'
+            + '<div class="reel-foot"><b></b><span>' + kind + '<em> · After Effects</em></span></div>';
+          tpl.querySelector('b').textContent = name.replace(/\s+(promo|campaign)(\s+\d+)?$/i, '$2');
+          const dur = tpl.querySelector('.reel-dur');
+          v.addEventListener('loadedmetadata', () => { const t = Math.round(v.duration || 0); if (t > 0) { dur.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); dur.classList.add('is-set'); } });
+          v.addEventListener('play', () => li.classList.add('is-playing'));
+          v.addEventListener('pause', () => li.classList.remove('is-playing'));
+          li.append(v, tpl, b);
+          return li;
+        };
+        reels.forEach((it, k) => reelRow.appendChild(makeReel(it, k, allReels)));
+        if (allReels.length > SLIDE) {
+          const li = document.createElement('li');
+          li.className = 'reel is-more';
+          li.innerHTML = '<a href="#reels"><b>+' + (allReels.length - SLIDE) + '</b><span>See all ' + allReels.length + ' reels</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>';
           reelRow.appendChild(li);
+        }
+        /* Reels gallery: every reel in one grid, opens at #reels */
+        const rv = $('#reels-view'), rvGrid = $('#rv-grid'), allBtn = $('#reels-all');
+        if (allBtn) { allBtn.hidden = allReels.length === 0; $('span', allBtn).textContent = 'All reels (' + allReels.length + ')'; }
+        $('#rv-count').textContent = allReels.length + ' reel' + (allReels.length === 1 ? '' : 's') + ' · hover to preview, click to watch';
+        let rvBuilt = false, rvFromPage = false;
+        const rvRoute = () => {
+          if (location.hash === '#reels') {
+            if (!rvBuilt) { rvBuilt = true; allReels.forEach((it, k) => rvGrid.appendChild(makeReel(it, k, allReels))); }
+            if (!rv.open) rv.showModal();
+          } else if (rv.open) {
+            rv.close();
+          }
+        };
+        const rvClose = () => {
+          if (rvFromPage) { rvFromPage = false; history.back(); }
+          else { history.replaceState(null, '', location.pathname + location.search); rv.close(); }
+        };
+        rv.addEventListener('close', () => rvGrid.querySelectorAll('video').forEach((v) => v.pause()));
+        window.addEventListener('hashchange', (e) => {
+          if (/#reels$/.test(e.newURL) && !/#reels$/.test(e.oldURL)) rvFromPage = true;
+          rvRoute();
         });
+        $('[data-rv-close]', rv).addEventListener('click', rvClose);
+        rv.addEventListener('cancel', (e) => { e.preventDefault(); if (!lb.open) rvClose(); });
+        rvRoute();
         const soon = Math.max(0, 4 - reels.length);
         /* Slider: arrows, drag to scroll, progress bar */
         const prev = $('#reel-prev'), next = $('#reel-next'), bar = $('#reel-bar');
