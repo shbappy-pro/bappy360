@@ -1643,7 +1643,7 @@
 
           <aside class="resume-card" aria-label="Resume summary" data-reveal>
             <div class="rc-top">
-              <div class="media"><picture><source srcset="/headshot.webp" type="image/webp"><img src="/headshot.png" alt="" width="144" height="144" loading="lazy" decoding="async" onerror="imgFail(this)"></picture></div>
+              <div class="media"><picture><source srcset="/headshot.webp" type="image/webp"><img src="/headshot.png" alt="SH Bappy (Sahkil Hossen)" width="144" height="144" loading="lazy" decoding="async" onerror="imgFail(this)"></picture></div>
               <div>
                 <h3>Sahkil Hossen</h3>
                 <p>Motion &amp; Graphics Designer</p>
@@ -2421,6 +2421,8 @@
         loadInto(img, srcs(s, w));
         return img;
       };
+      // Descriptive alt text for project images (also what Google Images indexes).
+      const altOf = (p, s) => p.name + ' ' + (p.type || 'UI') + ' UI design' + (s && s.title ? ', ' + s.title + ' screen' : '') + (s && s.d === 'm' ? ' (mobile)' : '') + ' by SH Bappy';
       const phone = (s, w, alt) => { const f = mk('div', 'phone'); f.appendChild(pic(s, w, alt)); return f; };
       const browser = (cls, s, w, label, alt) => {
         const f = mk(cls === 'browser' ? 'div' : 'figure', cls);
@@ -2438,17 +2440,17 @@
         const mob = mobileOf(p), web = webOf(p);
         if (p.cover) {
           st.classList.add('st-cover');
-          st.appendChild(pic(p.cover, 1080));
+          st.appendChild(pic(p.cover, 1080, altOf(p)));
         } else if (web.length) {
           st.classList.add(mob.length ? 'st-mixed' : 'st-web');
-          st.appendChild(browser('browser', web[0], 1080));
-          if (mob.length) st.appendChild(phone(mob[0], 640));
+          st.appendChild(browser('browser', web[0], 1080, undefined, altOf(p, web[0])));
+          if (mob.length) st.appendChild(phone(mob[0], 640, altOf(p, mob[0])));
         } else {
           st.classList.add('st-mobile');
           const n = Math.min(mob.length, wide ? 5 : 3);
           const slots = Array.from({ length: n }, (_, k) => k - (n - 1) / 2).sort((a, b) => Math.abs(a) - Math.abs(b) || b - a);
           mob.slice(0, n).forEach((s, k) => {
-            const o = slots[k], a = Math.abs(o), f = phone(s, 640);
+            const o = slots[k], a = Math.abs(o), f = phone(s, 640, altOf(p, s));
             f.style.setProperty('--o', String(o));
             f.style.setProperty('--sc', String(1 - a * 0.09));
             f.style.setProperty('--y', a * 4 + '%');
@@ -2628,13 +2630,13 @@
         if (p.link) { vLink.href = p.link; vLink.textContent = linkLabel(p.link); }
         vBody.textContent = '';
         if (p.about) { const intro = mk('div', 'uv-intro'); intro.appendChild(mk('p', '', p.about)); vBody.appendChild(intro); }
-        if (p.cover) { const c = mk('div', 'uv-cover'); c.appendChild(pic(p.cover, 1920, p.name)); vBody.appendChild(c); }
+        if (p.cover) { const c = mk('div', 'uv-cover'); c.appendChild(pic(p.cover, 1920, altOf(p))); vBody.appendChild(c); }
         const both = mob.length && web.length;
         if (web.length) {
           if (both) vBody.appendChild(heading('Desktop', web.length));
           const wrap = mk('div', 'uv-web');
           const w = vBody.clientWidth * (window.devicePixelRatio || 1) > 1150 ? 1920 : 1080;
-          web.forEach((s) => wrap.appendChild(browser('uv-browser', s, w, s.title || p.name, p.name + (s.title ? ', ' + s.title : '') + ' screen')));
+          web.forEach((s) => wrap.appendChild(browser('uv-browser', s, w, s.title || p.name, altOf(p, s))));
           vBody.appendChild(wrap);
         }
         if (mob.length) {
@@ -2645,7 +2647,7 @@
             const b = mk('button', 'uv-phone');
             b.type = 'button';
             b.setAttribute('aria-label', 'Open ' + (s.title || 'screen ' + (k + 1)) + ' larger');
-            b.appendChild(phone(s, 640, ''));
+            b.appendChild(phone(s, 640, altOf(p, s)));
             if (s.title) b.appendChild(mk('span', '', s.title));
             b.addEventListener('click', () => openLightbox(mob, k, lv));
             wrap.appendChild(b);
@@ -2955,7 +2957,8 @@
         const thumb = sources(it.poster || (it.video ? '' : it.src), 640, it);
         if (thumb.length) {
           const img = document.createElement('img');
-          img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = it.w; img.height = it.h;
+          img.alt = label(it) + (it.brand && !label(it).includes(it.brand) ? ' for ' + it.brand : '') + (it.video ? ' (motion reel)' : '') + ' by SH Bappy';
+          img.loading = 'lazy'; img.decoding = 'async'; img.width = it.w; img.height = it.h;
           img.onload = () => b.classList.add('is-loaded');
           b.appendChild(img);
           loadInto(img, thumb, () => b.classList.add('is-broken'));
