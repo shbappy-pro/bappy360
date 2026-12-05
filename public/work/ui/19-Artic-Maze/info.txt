@@ -1,0 +1,5 @@
+type: Website
+tools: Figma
+color: #8a8a8a
+order: 3
+E-commerce design agency site for Shopify brands, in two homepage directions.

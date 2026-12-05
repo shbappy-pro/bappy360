@@ -2,3 +2,4 @@ type: Landing page
 tools: Figma
 color: #eab308
 Ten landing pages for beauty, CBD, legal, real estate, healthcare and SaaS brands.
+order: 13

@@ -1,0 +1,5 @@
+type: Landing page
+tools: Figma
+color: #e3262b
+order: 14
+Luxury car rental landing page with fleet browsing and FAQ.

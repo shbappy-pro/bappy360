@@ -2,3 +2,4 @@ type: Mobile app
 tools: Figma
 color: #16a34a
 Grocery delivery app, from onboarding to checkout and order tracking.
+order: 18

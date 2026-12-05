@@ -124,7 +124,7 @@ const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 // "eid-mubarak-campaign.jpg" -> "Eid mubarak campaign". Camera names, counters, "SMD" and a
 // name that only repeats the category ("Ecommerce-SMD-4.jpg" in ecommerce/) give "".
 function titleFrom(name, cat = '') {
-  let t = name.replace(/\.[^.]+$/, '').replace(/[-_ ]result$/i, '').replace(/^(top|featured)[-_ ]+(\d+[-_ ]+)?/i, '');
+  let t = name.replace(/(\.(jpe?g|png|webp|gif|avif|mp4|mov|webm))+$/i, '').replace(/[-_ ]result$/i, '').replace(/^(top|featured)[-_ ]+(\d+[-_ ]+)?/i, '');
   t = t.replace(/^\d{4}[-_.]?\d{2}[-_.]?\d{2}[-_ ]*/, '').replace(/^\d+[-_ ]+/, '');
   t = t.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
   for (let prev = ''; prev !== t;) { prev = t; t = t.replace(/\s+(\(\d+\)|copy|final|v\d+|\d+)$/i, '').trim(); }
@@ -172,6 +172,8 @@ for (const file of files) {
     Object.assign(item, size || { w: 1080, h: 1080 }, { video: 1 });
     items.push(item);
   } else if (IMAGE_EXT.has(ext) && !posterOf.has(file)) {
+    // A lighter .webp copy with the same name wins over a heavy PNG/JPG original.
+    if (ext !== '.webp' && byPath.has(base + '.webp')) continue;
     const size = await imageSize(file).catch(() => null);
     if (!size || !size.w || !size.h) { skipped++; continue; }
     Object.assign(item, size);
@@ -201,7 +203,7 @@ const UI_SRC = path.join(ROOT, 'work', 'ui');
 const UI_OUT = path.join(UI_SRC, 'manifest.json');
 const MOBILE_HINT = /(^|[^a-z])(mobile|ios|android|phone|iphone)([^a-z]|$)/i;
 const WEB_HINT = /(^|[^a-z])(desktop|web|website|landing|dashboard|tablet|macbook)([^a-z]|$)/i;
-const INFO_KEYS = new Set(['name', 'title', 'type', 'year', 'tools', 'link', 'color', 'device', 'client']);
+const INFO_KEYS = new Set(['name', 'title', 'type', 'year', 'tools', 'link', 'color', 'device', 'client', 'order']);
 const slugify = (s) => s.toLowerCase().replace(/^\d+[-_ .]+/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'project';
 
 // info.txt: "key: value" lines (type, year, tools, link, color, device, client, name); any other line is the one-line about.
@@ -245,8 +247,11 @@ for (const entry of uiEntries) {
   const forced = /^m/i.test(info.device || '') ? 'm' : /^(w|d)/i.test(info.device || '') ? 'w' : '';
   const screens = [];
   let cover = null;
-  for (const file of (await walk(dir)).sort((a, b) => natural(a, b))) {
+  const dirFiles = (await walk(dir)).sort((a, b) => natural(a, b));
+  const lower = new Set(dirFiles.map((f) => f.toLowerCase()));
+  for (const file of dirFiles) {
     if (!IMAGE_EXT.has(path.extname(file).toLowerCase())) continue;
+    if (path.extname(file).toLowerCase() !== '.webp' && lower.has(file.replace(/\.[^.]+$/, '').toLowerCase() + '.webp')) continue;
     const size = await imageSize(file).catch(() => null);
     if (!size || !size.w || !size.h) continue;
     const src = '/' + toPosix(path.relative(ROOT, file));
@@ -273,8 +278,12 @@ for (const entry of uiEntries) {
   if (info.client) p.client = info.client.slice(0, 60);
   if (info.about) p.about = info.about.slice(0, 240);
   if (cover) p.cover = cover;
+  p._order = /^\d+$/.test(info.order || '') ? Number(info.order) : 1000 + projects.length;
   projects.push(p);
 }
+// info.txt "order: N" sets the position on the site; projects without it keep folder order after the rest.
+projects.sort((a, b) => a._order - b._order);
+projects.forEach((p) => { delete p._order; });
 try { uiLoose = (await readdir(UI_SRC, { withFileTypes: true })).filter((e) => e.isFile() && IMAGE_EXT.has(path.extname(e.name).toLowerCase())).length; } catch { /* none */ }
 
 const typeCounts = new Map();

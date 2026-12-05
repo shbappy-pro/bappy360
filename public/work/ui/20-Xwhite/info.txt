@@ -1,0 +1,5 @@
+type: Website
+tools: Figma
+color: #e9438a
+order: 5
+Teeth-whitening Shopify store: product grid, bundles and social proof, in two versions.

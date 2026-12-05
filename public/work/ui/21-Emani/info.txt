@@ -1,0 +1,5 @@
+type: Website
+tools: Figma
+color: #c79a74
+order: 7
+Clean-beauty skincare store with home and collection pages.

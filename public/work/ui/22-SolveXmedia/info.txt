@@ -1,0 +1,5 @@
+type: Landing page
+tools: Figma
+color: #14c4c4
+order: 9
+Lead-generation agency site and funnel landing page with a neon teal theme.
