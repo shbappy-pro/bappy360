@@ -975,19 +975,6 @@
     html.motion .rot-w.is-out { opacity: 1; transform: translateY(-105%); filter: none; }
 
     .portrait .media { -webkit-mask-image: linear-gradient(#000 58%, transparent 97%); mask-image: linear-gradient(#000 58%, transparent 97%); }
-    .vf { position: absolute; inset: 9% 10% 4%; pointer-events: none; }
-    .vf i { position: absolute; width: 26px; height: 26px; border: 2px solid var(--lime); opacity: .85; }
-    .vf i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
-    .vf i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
-    .vf i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
-    .vf i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
-    .vf-rec, .vf-tc { position: absolute; top: 12px; font: 600 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); opacity: .8; }
-    .vf-rec { left: 38px; display: flex; align-items: center; gap: 6px; }
-    .vf-rec::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 8px #ff3b3b; }
-    html.motion .vf-rec::before { animation: rec 1.4s steps(2, jump-none) infinite; }
-    @keyframes rec { 50% { opacity: .15; } }
-    .vf-tc { right: 38px; font-variant-numeric: tabular-nums; }
-    @media (max-width: 560px) { .vf i { width: 18px; height: 18px; } .vf-rec { font-size: 9px; top: 9px; left: 26px; } .vf-tc { display: none; } }
 
     .showreel { all: unset; box-sizing: border-box; position: absolute; z-index: 4; left: -2%; bottom: 6%; width: 124px; height: 124px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
     .showreel[hidden] { display: none; }
@@ -1177,9 +1164,6 @@
               <div class="orbit o2"></div>
               <div class="orbit o3"></div>
               <div class="hv-mark"><svg aria-hidden="true" style="color:var(--lime)"><use href="#logo"/></svg></div>
-            </div>
-            <div class="hv-layer" style="transform:translate(calc(var(--px) * 6px), calc(var(--py) * 4px))" aria-hidden="true">
-              <div class="vf"><i></i><i></i><i></i><i></i><span class="vf-rec">Rec</span><span class="vf-tc" id="vf-tc">00:00:00:00</span></div>
             </div>
             <div class="hv-layer" style="transform:translate(calc(var(--px) * 10px), calc(var(--py) * 6px))">
               <div class="portrait">
@@ -1894,14 +1878,6 @@
         setTimeout(run, 2200);
         document.addEventListener('visibilitychange', () => (document.hidden ? stop() : run()));
       }
-    }
-
-    /* ---------- Hero: viewfinder timecode (runs only while the hero is on screen) ---------- */
-    const tc = $('#vf-tc');
-    if (tc && motion) {
-      const t0 = performance.now(); let tcTimer = null;
-      const tick = () => { const f = Math.floor((performance.now() - t0) / 40), p = (n) => String(n).padStart(2, '0'); tc.textContent = p(Math.floor(f / 90000) % 24) + ':' + p(Math.floor(f / 1500) % 60) + ':' + p(Math.floor(f / 25) % 60) + ':' + p(f % 25); };
-      new IntersectionObserver((en) => { const on = en[0].isIntersecting && !document.hidden; if (on && !tcTimer) tcTimer = setInterval(tick, 40); if (!on && tcTimer) { clearInterval(tcTimer); tcTimer = null; } }).observe(tc);
     }
 
     /* ---------- Hero: depth parallax on pointer ---------- */
