@@ -2383,6 +2383,9 @@
 
       const items = data.items, cats = data.categories || [];
       const catName = Object.fromEntries(cats.map((c) => [c.slug, c.name]));
+      // Reels live in the Motion section and its own gallery, so the design grids show stills only.
+      const designs = items.filter((it) => !it.video);
+      const designCats = cats.map((c) => ({ ...c, count: designs.filter((it) => it.cat === c.slug).length })).filter((c) => c.count > 0);
       // Untitled designs ("Ecommerce-SMD-4.jpg") are named after their category instead.
       const label = (it) => it.title || (catName[it.cat] || 'Social media') + ' design';
       const sub = (it) => [it.title ? catName[it.cat] : '', it.brand].filter(Boolean).join(' / ');
@@ -2390,7 +2393,7 @@
       const sources = (p, w, it) => srcsFor(base, p, w, it.demo);
       const lbSocial = { base, srcs: (it, w) => sources(it.src, w, it), title: label, meta: sub };
 
-      $$('[data-social-total]').forEach((el) => { el.textContent = fmt(items.length); });
+      $$('[data-social-total]').forEach((el) => { el.textContent = fmt(designs.length); });
 
       /* Motion reels: videos from work/social/Motion/, with "coming soon" cards until they are uploaded */
       const reelRow = $('#reel-row');
@@ -2538,7 +2541,7 @@
         return b;
       };
 
-      const listFor = (cat, q) => items.filter((it) => (cat === 'all' || it.cat === cat) && (!q || hay(it).includes(q)));
+      const listFor = (cat, q) => designs.filter((it) => (cat === 'all' || it.cat === cat) && (!q || hay(it).includes(q)));
       const renderChips = (wrap, active, onPick) => {
         wrap.textContent = '';
         const mk = (slug, name, count) => {
@@ -2549,13 +2552,13 @@
           b.addEventListener('click', () => onPick(slug));
           wrap.appendChild(b);
         };
-        mk('all', 'All', items.length);
-        cats.forEach((c) => mk(c.slug, c.name, c.count));
+        mk('all', 'All', designs.length);
+        designCats.forEach((c) => mk(c.slug, c.name, c.count));
       };
 
       /* Home preview */
       const chipsHome = $('#soc-chips'), wrapHome = $('#soc-preview-wrap'), btnAll = $('#soc-all');
-      if (!items.length) {
+      if (!designs.length) {
         chipsHome.hidden = true; wrapHome.hidden = true; $('#soc-empty').hidden = false;
       } else {
         const homeMas = new Masonry(preview, 210);
@@ -2599,7 +2602,7 @@
         galCount.textContent = fmt(gList.length) + (gList.length === 1 ? ' design' : ' designs') + (gCat !== 'all' ? ' in ' + catName[gCat] : '') + (gQ ? ' matching "' + gQ + '"' : '');
         galEmpty.hidden = gList.length > 0;
         if (!gList.length) {
-          galEmpty.textContent = items.length ? 'No designs match that search. ' : 'New designs are being added right now.';
+          galEmpty.textContent = designs.length ? 'No designs match that search. ' : 'New designs are being added right now.';
           if (gQ) {
             const clear = document.createElement('button'); clear.type = 'button'; clear.textContent = 'Clear search';
             clear.addEventListener('click', () => { galQ.value = ''; gQ = ''; renderGallery(); });
@@ -2617,7 +2620,7 @@
       const route = () => {
         const m = location.hash.match(/^#gallery(?:\/([\w-]+))?$/);
         if (m) {
-          const c = m[1] && catName[m[1]] ? m[1] : 'all';
+          const c = m[1] && designCats.some((x) => x.slug === m[1]) ? m[1] : 'all';
           if (!gal.open) gal.showModal();
           if (c !== gCat || !rendered) { gCat = c; renderGallery(); }
           galMas.reflow();
