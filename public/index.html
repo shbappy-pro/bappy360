@@ -503,7 +503,7 @@
        Sections
        ========================================================= */
     .section { position: relative; padding-block: clamp(80px, 11vw, 140px); }
-    .section-alt { background: var(--bg-2); border-block: 1px solid var(--border); }
+    .section-alt { background: color-mix(in srgb, var(--bg-2) 72%, transparent); border-block: 1px solid var(--border); }
     .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-bottom: clamp(40px, 5vw, 64px); }
     .section-title { margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; font-weight: 500; letter-spacing: -0.025em; text-wrap: balance; }
     .section-intro { max-width: 52ch; margin: 16px 0 0; font-size: 16.5px; line-height: 1.8; color: var(--muted-fg); }
@@ -1102,9 +1102,9 @@
     @keyframes tw-blink { 50% { opacity: 0; } }
 
     /* ---- Site-wide ambient layer (hidden while the hero is on screen) ---- */
-    .ambient { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease); }
-    .ambient.is-on { opacity: var(--amb-o, .55); }
-    :root[data-theme="light"] .ambient { --amb-o: .7; }
+    .ambient { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease); }
+    .ambient.is-on { opacity: var(--amb-o, .62); }
+    :root[data-theme="light"] .ambient { --amb-o: .78; }
     /* ---- About: collapsible toolkit ---- */
     .toolbox { margin: 0 0 28px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
     .toolbox summary { display: flex; align-items: center; gap: 10px; padding: 14px 18px; cursor: pointer; list-style: none; font-weight: 600; font-size: 14.5px; }
@@ -2109,10 +2109,10 @@
           const p = pts[a];
           for (let b = a + 1; b < pts.length; b++) {
             const q = pts[b], d = Math.hypot(p.x - q.x, p.y - q.y);
-            if (d < LINK) { ctx.strokeStyle = `rgba(${c},${((1 - d / LINK) * .14).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+            if (d < LINK) { ctx.strokeStyle = `rgba(${c},${((1 - d / LINK) * .17).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
           }
-          if (m.on) { const d = Math.hypot(p.x - m.x, p.y - m.y); if (d < ML) { ctx.strokeStyle = `rgba(${c},${((1 - d / ML) * .22).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(m.x, m.y); ctx.stroke(); } }
-          ctx.fillStyle = `rgba(${c},.35)`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+          if (m.on) { const d = Math.hypot(p.x - m.x, p.y - m.y); if (d < ML) { ctx.strokeStyle = `rgba(${c},${((1 - d / ML) * .26).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(m.x, m.y); ctx.stroke(); } }
+          ctx.fillStyle = `rgba(${c},.4)`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
         }
         requestAnimationFrame(frame);
       };
