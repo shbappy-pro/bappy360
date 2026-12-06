@@ -2183,11 +2183,148 @@
       }
     }
 
+    /* ---------- Hero: "liquid lens" (WebGL2). Slow, domain-warped contour lines with film grain and a soft lime aurora;
+       a glass lens follows the cursor, magnifying and splitting the lines into colour. Click sends a ripple.
+       Falls back to the 2D contour lines below if WebGL2 is missing. ---------- */
+    (() => {
+      const cv = $('#hero-field'), heroEl = $('.hero');
+      if (!cv || !heroEl) return;
+      let gl = null;
+      try { gl = cv.getContext('webgl2', { premultipliedAlpha: true, antialias: false, alpha: true, powerPreference: 'low-power' }); } catch { gl = null; }
+      if (!gl) return;
+      const VS = `#version 300 es
+in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
+      const FS = `#version 300 es
+precision highp float;
+uniform vec2 uRes; uniform float uT, uDpr, uLens, uR, uLight, uIn; uniform vec2 uM; uniform vec4 uW[3];
+out vec4 o;
+vec4 perm(vec4 x){ return mod(((x * 34.0) + 1.0) * x, 289.0); }
+float snoise(vec3 v){
+  const vec2 C = vec2(1.0/6.0, 1.0/3.0); const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+  vec3 i = floor(v + dot(v, C.yyy)); vec3 x0 = v - i + dot(i, C.xxx);
+  vec3 g = step(x0.yzx, x0.xyz); vec3 l = 1.0 - g; vec3 i1 = min(g.xyz, l.zxy); vec3 i2 = max(g.xyz, l.zxy);
+  vec3 x1 = x0 - i1 + C.xxx; vec3 x2 = x0 - i2 + C.yyy; vec3 x3 = x0 - D.yyy;
+  i = mod(i, 289.0);
+  vec4 p = perm(perm(perm(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+  vec3 ns = 0.142857142857 * D.wyz - D.xzx; vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+  vec4 x_ = floor(j * ns.z); vec4 y_ = floor(j - 7.0 * x_); vec4 x = x_ * ns.x + ns.yyyy; vec4 y = y_ * ns.x + ns.yyyy; vec4 h = 1.0 - abs(x) - abs(y);
+  vec4 b0 = vec4(x.xy, y.xy); vec4 b1 = vec4(x.zw, y.zw); vec4 s0 = floor(b0) * 2.0 + 1.0; vec4 s1 = floor(b1) * 2.0 + 1.0; vec4 sh = -step(h, vec4(0.0));
+  vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy; vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+  vec3 p0 = vec3(a0.xy, h.x); vec3 p1 = vec3(a0.zw, h.y); vec3 p2 = vec3(a1.xy, h.z); vec3 p3 = vec3(a1.zw, h.w);
+  vec4 norm = inversesqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3))); p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+  vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0); m = m * m;
+  return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+}
+float field(vec2 p){
+  vec2 q = p * 0.0019; float t = uT;
+  vec2 w = vec2(snoise(vec3(q * 0.8, t * 0.025)), snoise(vec3(q * 0.8 + 5.2, t * 0.025 + 3.1)));
+  q += w * 0.42;
+  float f = snoise(vec3(q, t * 0.04)) * 0.78 + snoise(vec3(q * 2.2 + 9.0, t * 0.055)) * 0.22;
+  for (int i = 0; i < 3; i++) { vec4 r = uW[i]; if (r.w <= 0.0) continue; float age = uT - r.z; float d = length(p - r.xy) - age * 240.0; f += r.w * exp(-age * 0.9) * 0.22 * exp(-d * d / 2200.0); }
+  return f;
+}
+float iso(float f, out float hot){ float L = f * 6.5; float k = floor(L + 0.5); hot = step(0.5, 1.0 - abs(mod(k, 3.0) - 1.0)); float d = abs(L - k); float aa = fwidth(L); return 1.0 - smoothstep(0.0, aa * 1.25, d); }
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+void main(){
+  vec2 p = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
+  vec3 ink = mix(vec3(1.0), vec3(0.0), uLight), lime = mix(vec3(0.784, 1.0, 0.0), vec3(0.435, 0.588, 0.0), uLight);
+  vec2 d = p - uM; float r = length(d); float R = uR; float k = clamp(r / R, 0.0, 1.0); vec2 dir = r > 0.0 ? d / r : vec2(0.0);
+  float inL = uLens * (1.0 - smoothstep(R - 1.2, R + 1.2, r));
+  vec3 col = vec3(0.0); float a = 0.0; float hot;
+  if (inL > 0.001) {
+    vec2 sp = uM + d * (0.52 + 0.38 * k * k);
+    float h1, h2, h3;
+    float lr = iso(field(sp + dir * 5.0 * k), h1), lg = iso(field(sp), h2), lb = iso(field(sp - dir * 5.0 * k), h3);
+    vec3 c = vec3(lr, lg, lb);
+    vec3 tint = mix(ink * 0.55, lime, h2);
+    col = c * tint * 0.85 + lime * 0.035; a = max(max(c.r, c.g), c.b) * 0.85 + 0.035;
+    // inner edge shade and rim light
+    float edge = smoothstep(0.72, 1.0, k); a += edge * 0.10 * (1.0 - uLight) ; 
+    float rim = exp(-pow((r - R + 1.0) / 1.3, 2.0)); float spec = 0.35 + 0.65 * max(0.0, dot(dir, normalize(vec2(-0.55, -0.85))));
+    col += ink * rim * 0.55 * spec; a += rim * 0.55 * spec;
+    float glint = exp(-pow(length(d / R - vec2(-0.42, -0.5)) / 0.16, 2.0)); col += ink * glint * 0.10; a += glint * 0.10;
+    col *= inL; a *= inL;
+  }
+  float out_ = 1.0 - inL;
+  if (out_ > 0.001) {
+    float f = field(p); float l = iso(f, hot);
+    float near = uLens * exp(-max(r - R, 0.0) / 90.0);
+    float la = mix(mix(0.034, 0.05, uLight), mix(0.12, 0.17, uLight), hot) + near * 0.10;
+    vec3 lc = mix(ink, lime, max(hot, near * 0.7));
+    col += lc * l * la * out_; a += l * la * out_;
+    float halo = uLens * exp(-pow(max(r - R, 0.0) / 46.0, 1.4)) * 0.05; col += lime * halo * out_; a += halo * out_;
+  }
+  // slow lime aurora behind everything
+  vec2 b1 = uRes * vec2(0.72 + 0.08 * sin(uT * 0.07), 0.42 + 0.10 * cos(uT * 0.05));
+  vec2 b2 = uRes * vec2(0.30 + 0.10 * cos(uT * 0.06), 0.75 + 0.06 * sin(uT * 0.08));
+  float au = exp(-dot(p - b1, p - b1) / (uRes.x * uRes.x * 0.06)) * 0.06 + exp(-dot(p - b2, p - b2) / (uRes.x * uRes.x * 0.05)) * 0.035;
+  au *= (1.0 - uLight * 0.5); col += lime * au; a += au;
+  // fine film grain
+  float gr = (hash(floor(p * uDpr) + fract(uT * 7.0) * 100.0) - 0.5) * 0.035 * (1.0 - uLight * 0.6); col += ink * max(gr, 0.0); a += abs(gr) * 0.5;
+  o = vec4(col, clamp(a, 0.0, 1.0)) * uIn;
+}`;
+      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+      let prog;
+      try {
+        prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+      } catch (err) { console.warn('hero shader', err); return; }
+      cv.dataset.gl = '1';
+      gl.useProgram(prog);
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const U = {}; ['uRes', 'uT', 'uDpr', 'uLens', 'uR', 'uLight', 'uIn', 'uM', 'uW'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
+      const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+      let W = 0, H = 0, running = false, inView = true, last = 0, fade = 0;
+      const t0 = performance.now();
+      const lens = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, a: 0, user: 0, R: 150 };
+      const waves = [];
+      const size = () => {
+        const r = heroEl.getBoundingClientRect(); W = Math.round(r.width); H = Math.round(r.height);
+        cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); gl.viewport(0, 0, cv.width, cv.height);
+        lens.R = W < 700 ? 96 : W < 1100 ? 124 : 150;
+        if (!lens.x) { lens.x = lens.tx = W * 0.62; lens.y = lens.ty = H * 0.42; }
+      };
+      const idlePath = (t) => { const v = $('#hero-visual'); let cx = W * 0.62, cy = H * 0.45; if (v) { const a = v.getBoundingClientRect(), b = cv.getBoundingClientRect(); cx = a.left - b.left + a.width * 0.1; cy = a.top - b.top + a.height * 0.55; } return [cx + Math.sin(t * 0.23) * W * 0.12, cy + Math.sin(t * 0.31 + 1) * H * 0.14]; };
+      const frame = (now) => {
+        const t = (now - t0) / 1000;
+        if (performance.now() - lens.user > 2600) { const [x, y] = idlePath(t); lens.tx = x; lens.ty = y; }
+        // spring toward the target: a liquid, slightly elastic follow
+        lens.vx = (lens.vx + (lens.tx - lens.x) * 0.045) * 0.78; lens.vy = (lens.vy + (lens.ty - lens.y) * 0.045) * 0.78;
+        lens.x += lens.vx; lens.y += lens.vy;
+        lens.a += ((t > 1.1 ? 1 : 0) - lens.a) * 0.04; fade += (1 - fade) * 0.05;
+        const speed = Math.min(1, Math.hypot(lens.vx, lens.vy) / 40);
+        const flat = [];
+        for (let i = 0; i < 3; i++) { const w = waves[i]; flat.push(w ? w.x : 0, w ? w.y : 0, w ? w.t : 0, w ? 1 : 0); }
+        while (waves.length && t - waves[0].t > 5) waves.shift();
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(U.uRes, W, H); gl.uniform1f(U.uT, t); gl.uniform1f(U.uDpr, DPR);
+        gl.uniform1f(U.uLens, lens.a); gl.uniform1f(U.uR, lens.R * (1 + speed * 0.08)); gl.uniform1f(U.uLight, html.dataset.theme === 'light' ? 1 : 0);
+        gl.uniform1f(U.uIn, motion ? fade : 1); gl.uniform2f(U.uM, lens.x, lens.y); gl.uniform4fv(U.uW, flat);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        return t;
+      };
+      const loop = (now) => { if (!running) return; if (now - last > 30) { last = now; frame(now); } requestAnimationFrame(loop); };
+      const start = () => { if (motion && !running && inView && !document.hidden) { running = true; requestAnimationFrame(loop); } };
+      const stop = () => { running = false; };
+      size();
+      window.addEventListener('resize', raf(() => { size(); if (!running) { lens.a = 1; fade = 1; frame(performance.now() + 4000); } }));
+      cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stop(); });
+      if (!motion) { lens.a = 1; fade = 1; frame(t0 + 5000); return; }
+      new IntersectionObserver((en) => { inView = en[0].isIntersecting; inView ? start() : stop(); }).observe(heroEl);
+      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+      const local = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      heroEl.addEventListener('pointermove', (e) => { const [x, y] = local(e); lens.tx = x; lens.ty = y; lens.user = performance.now(); });
+      heroEl.addEventListener('pointerdown', (e) => { if (e.target.closest('a, button')) return; const [x, y] = local(e); waves.push({ x, y, t: (performance.now() - t0) / 1000 }); if (waves.length > 3) waves.shift(); });
+      start();
+    })();
+
     /* ---------- Hero: calm topographic contour lines (they drift slowly, swell around the cursor, a click sends a soft ripple) ---------- */
     (() => {
       const cv = $('#hero-field'), heroEl = $('.hero');
-      if (!cv || !heroEl || !cv.getContext) return;
+      if (!cv || !heroEl || !cv.getContext || cv.dataset.gl) return;
       const ctx = cv.getContext('2d');
+      if (!ctx) return;
       const DPR = Math.min(window.devicePixelRatio || 1, 2);
       // 3D simplex noise (Stefan Gustavson), compact
       const perm = new Uint8Array(512), grad3 = [1,1,0,-1,1,0,1,-1,0,-1,-1,0,1,0,1,-1,0,1,1,0,-1,-1,0,-1,0,1,1,0,-1,1,0,1,-1,0,-1,-1];
