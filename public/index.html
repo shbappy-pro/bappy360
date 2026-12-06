@@ -730,7 +730,7 @@
     @media (min-width: 720px) { html.js #rp-edu .edu-list { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 560px) { .rs-tabs button { flex-direction: column; gap: 3px; font-size: 13.5px; min-height: 56px; border-radius: 22px; } .rs-tabs { border-radius: 28px; } .rs-ind { border-radius: 22px; } }
     /* on phones the summary card (download, links) comes first instead of after seven jobs */
-    @media (max-width: 979px) { .resume-card { position: static; order: -1; } }
+    @media (max-width: 979px) { .resume-grid .resume-card { position: static; top: auto; order: -1; } }
     /* tighter rhythm inside the tabs, same content */
     html.js .rs-panel .tl-card { padding: 18px 22px; }
     html.js .rs-panel .tl-item + .tl-item { margin-top: 12px; }
