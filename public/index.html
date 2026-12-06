@@ -712,6 +712,31 @@
        ========================================================= */
     .resume-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
     @media (min-width: 980px) { .resume-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 48px; } }
+    /* Resume tabs: experience and education/credentials share one space instead of stacking */
+    .rs-tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; margin: 0 0 24px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); }
+    .rs-tabs button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 14px; border: 0; border-radius: 999px; background: none; color: var(--muted-fg); font: 600 15px/1.2 var(--font-display); cursor: pointer; transition: color .3s; }
+    .rs-tabs button small { font: 500 11.5px var(--font-mono); padding: 3px 8px; border-radius: 99px; background: var(--muted); color: var(--muted-fg); transition: background .3s, color .3s; }
+    .rs-tabs button[aria-selected="true"] { color: var(--on-lime); }
+    .rs-tabs button[aria-selected="true"] small { background: rgba(16, 16, 16, .16); color: var(--on-lime); }
+    .rs-tabs button:not([aria-selected="true"]):hover { color: var(--ink); }
+    .rs-tabs button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+    .rs-ind { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 7px); border-radius: 999px; background: var(--grad); transition: transform .5s var(--ease); }
+    .rs-tabs[data-active="edu"] .rs-ind { transform: translateX(calc(100% + 4px)); }
+    html:not(.js) .rs-tabs { display: none; }
+    html.js .rs-panel[hidden] { display: none; }
+    html.motion .rs-panel.is-entering { animation: rs-in .5s var(--ease) both; }
+    @keyframes rs-in { from { opacity: 0; transform: translateY(12px); } }
+    html.js #rp-edu .edu-title { margin-top: 0; }
+    @media (min-width: 720px) { html.js #rp-edu .edu-list { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .rs-tabs button { flex-direction: column; gap: 3px; font-size: 13.5px; min-height: 56px; border-radius: 22px; } .rs-tabs { border-radius: 28px; } .rs-ind { border-radius: 22px; } }
+    /* on phones the summary card (download, links) comes first instead of after seven jobs */
+    @media (max-width: 979px) { .resume-card { position: static; order: -1; } }
+    /* tighter rhythm inside the tabs, same content */
+    html.js .rs-panel .tl-card { padding: 18px 22px; }
+    html.js .rs-panel .tl-item + .tl-item { margin-top: 12px; }
+    html.js .rs-panel .tl-desc { margin-top: 6px; }
+    html.js .rs-panel .when { margin-bottom: 6px; }
+    html.js .rs-panel .tl-item::before { top: 22px; }
     .timeline { position: relative; margin: 0; padding: 0 0 0 34px; list-style: none; }
     .timeline::before, .timeline::after { content: ""; position: absolute; left: 7px; top: 28px; bottom: 28px; width: 2px; border-radius: 2px; }
     .timeline::before { background: var(--lime-10); }
@@ -807,20 +832,50 @@
     /* =========================================================
        Footer
        ========================================================= */
-    .site-footer { padding-block: 64px calc(32px + var(--dock-space)); border-top: 1px solid var(--border); background: var(--bg-2); }
+    .site-footer { position: relative; overflow: hidden; padding-block: clamp(72px, 9vw, 120px) calc(28px + var(--dock-space)); border-top: 1px solid var(--border); background: var(--bg-2); }
+    .site-footer::before { content: ""; position: absolute; left: 50%; top: -260px; width: min(1100px, 120vw); height: 520px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(200, 255, 0, .10), transparent 70%); pointer-events: none; }
+    .ft-cta { position: relative; display: grid; justify-items: start; gap: 22px; padding-bottom: clamp(48px, 6vw, 72px); border-bottom: 1px solid var(--border); }
+    .ft-status { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 7px 14px 7px 12px; border-radius: 99px; border: 1px solid var(--border-2); background: rgba(255, 255, 255, .03); font-size: 13.5px; color: var(--muted-fg); }
+    .ft-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 6.4vw, 88px); line-height: 1.02; letter-spacing: -0.045em; }
+    .ft-grad { background: var(--grad-text, var(--grad)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600; }
+    .ft-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+    .ft-mail { position: relative; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 10px 0 22px; border-radius: 99px; border: 1px solid var(--border-2); background: var(--card); color: var(--ink); font: 500 16px var(--font-body, inherit); cursor: copy; transition: border-color .3s, transform .3s var(--ease); }
+    .ft-mail:hover { border-color: var(--lime-20); transform: translateY(-2px); }
+    .ft-mail:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .ft-mail-ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--lime-10); color: var(--accent-text); }
+    .ft-mail-ico svg { width: 16px; height: 16px; }
+    .ft-mail-done { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: var(--grad); color: var(--on-lime); font-weight: 600; opacity: 0; transform: scale(.96); transition: opacity .25s, transform .3s var(--ease); pointer-events: none; }
+    .ft-mail.is-copied .ft-mail-done { opacity: 1; transform: none; }
+    .ft-call { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 6px; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--lime-20); text-underline-offset: 6px; transition: color .3s, text-decoration-color .3s; }
+    .ft-call svg { width: 15px; height: 15px; color: var(--accent-text); transition: transform .3s var(--ease); }
+    .ft-call:hover { color: var(--accent-text); text-decoration-color: currentColor; }
+    .ft-call:hover svg { transform: translate(2px, -2px); }
+    .ft-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 32px; padding-block: clamp(40px, 5vw, 64px); }
+    .ft-about p { margin: 14px 0 0; max-width: 34ch; font-size: 14.5px; line-height: 1.65; color: var(--muted-fg); }
+    .ft-about .ft-time { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); }
+    .ft-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px var(--lime-10); }
+    .ft-h { margin: 0 0 14px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-fg); }
+    .ft-col ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+    .ft-col a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--ink); font-size: 15px; text-decoration: none; transition: color .25s, transform .3s var(--ease); }
+    .ft-col a svg { width: 12px; height: 12px; opacity: .45; transition: opacity .25s, transform .3s var(--ease); }
+    .ft-col a:hover { color: var(--accent-text); transform: translateX(3px); }
+    .ft-col a:hover svg { opacity: 1; transform: translate(2px, -2px); }
+    .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 19px; text-decoration: none; }
+    .footer-brand svg { width: 28px; height: 28px; }
     .footer-big {
-      display: block; margin: 0 0 40px; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.04em; line-height: .9;
+      display: block; margin: 0 0 28px; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.04em; line-height: .9;
       font-size: clamp(64px, 15vw, 220px); text-decoration: none; color: transparent; -webkit-text-stroke: 1px var(--border-2);
       background: var(--grad); -webkit-background-clip: text; background-clip: text; background-size: 0% 100%; background-repeat: no-repeat;
       transition: background-size 1s var(--ease), -webkit-text-stroke-color .6s;
     }
-    .footer-big:hover { background-size: 100% 100%; -webkit-text-stroke-color: transparent; }
-    .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted-fg); }
-    .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 17px; }
-    .footer-brand svg { width: 26px; height: 26px; }
-    .footer-row nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-    .footer-row nav a { text-decoration: none; }
-    .footer-row nav a:hover { color: var(--accent-text); }
+    .footer-big:hover, .footer-big.is-lit { background-size: 100% 100%; -webkit-text-stroke-color: transparent; }
+    .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 22px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted-fg); }
+    .ft-top { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--border-2); color: var(--ink); text-decoration: none; transition: border-color .3s, color .3s; }
+    .ft-top svg { width: 15px; height: 15px; transition: transform .3s var(--ease); }
+    .ft-top:hover { border-color: var(--lime-20); color: var(--accent-text); }
+    .ft-top:hover svg { transform: translateY(-3px); }
+    @media (max-width: 900px) { .ft-grid { grid-template-columns: 1fr 1fr; } .ft-about { grid-column: 1 / -1; } }
+    @media (max-width: 560px) { .ft-actions { width: 100%; } .ft-actions .btn, .ft-mail { width: 100%; justify-content: center; } .ft-mail { padding-left: 16px; font-size: 15px; } .ft-grid { gap: 28px 20px; } .footer-row { justify-content: center; text-align: center; } }
 
 
     /* =========================================================
@@ -999,8 +1054,7 @@
     @media (pointer: coarse) {
       .chip-btn, .filters button { min-height: 44px; }
       .icon-btn { width: 44px; height: 44px; }
-      .footer-row nav { gap: 0 18px; }
-      .footer-row nav a { display: inline-flex; align-items: center; min-height: 44px; }
+      .ft-col a { min-height: 44px; }
       .rc-links a { min-height: 40px; display: inline-flex; align-items: center; }
     }
     /* =========================================================
@@ -1553,6 +1607,12 @@
 
         <div class="resume-grid">
           <div>
+            <div class="rs-tabs" role="tablist" aria-label="Resume sections" data-reveal>
+              <button type="button" role="tab" id="rt-exp" aria-controls="rp-exp" aria-selected="true">Experience <small>7 roles</small></button>
+              <button type="button" role="tab" id="rt-edu" aria-controls="rp-edu" aria-selected="false" tabindex="-1">Education &amp; credentials <small>2 + 8</small></button>
+              <span class="rs-ind" aria-hidden="true"></span>
+            </div>
+            <div class="rs-panel" id="rp-exp" role="tabpanel" aria-labelledby="rt-exp">
             <!-- EDIT: নতুন চাকরি সবার উপরে একটা <li class="tl-item"> হিসেবে যোগ করুন -->
             <ol class="timeline" id="timeline" role="list">
               <li class="tl-item" data-reveal>
@@ -1612,7 +1672,9 @@
                 </div>
               </li>
             </ol>
+            </div>
 
+            <div class="rs-panel" id="rp-edu" role="tabpanel" aria-labelledby="rt-edu">
             <h3 class="edu-title" data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>Education</h3>
             <div class="edu-list">
               <div class="tl-card" data-reveal>
@@ -1652,6 +1714,7 @@
                   <li><b>Hindi</b><span>Spoken</span></li>
                 </ul>
               </div>
+            </div>
             </div>
           </div>
 
@@ -1766,18 +1829,55 @@
 
   <footer class="site-footer">
     <div class="wrap">
+      <!-- Footer call to action: the last thing people see, so it asks for the next step -->
+      <div class="ft-cta" data-reveal>
+        <p class="ft-status"><span class="pulse" aria-hidden="true"></span>Available for freelance projects</p>
+        <h2 class="ft-title">Have a project in mind?<br><span class="ft-grad">Let&rsquo;s make it clear.</span></h2>
+        <div class="ft-actions">
+          <a class="btn btn-lime" href="#contact">Start a project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <button class="ft-mail" type="button" id="ft-copy" data-email="shbappy.pro@gmail.com" aria-label="Copy email address shbappy.pro@gmail.com">
+            <span class="ft-mail-text">shbappy.pro@gmail.com</span>
+            <span class="ft-mail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span>
+            <span class="ft-mail-done" aria-hidden="true">Copied</span>
+          </button>
+          <a class="ft-call" href="https://calendly.com/shbappy-pro/30min" target="_blank" rel="noopener">Book a 30-min call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+        <span class="visually-hidden" id="ft-copy-status" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="ft-grid">
+        <div class="ft-about">
+          <a class="footer-brand" href="#home" aria-label="bappy360, back to top"><svg aria-hidden="true" style="color:var(--lime)"><use href="#logo"/></svg>bappy360</a>
+          <p>Motion and graphics designer in Dhaka. Branding, typography, social media and UI/UX for brands worldwide.</p>
+          <p class="ft-time"><span class="ft-dot" aria-hidden="true"></span>Dhaka, Bangladesh <span aria-hidden="true">·</span> <time id="ft-clock">GMT+6</time></p>
+        </div>
+        <nav class="ft-col" aria-label="Footer">
+          <p class="ft-h">Navigate</p>
+          <ul role="list"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#work">UI/UX</a></li><li><a href="#motion">Motion</a></li><li><a href="#social">Social</a></li><li><a href="#resume">Resume</a></li><li><a href="#contact">Contact</a></li></ul>
+        </nav>
+        <nav class="ft-col" aria-label="Social">
+          <p class="ft-h">Elsewhere</p>
+          <ul role="list"><li><a href="https://www.behance.net/shbappy" target="_blank" rel="noopener">Behance<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://dribbble.com/shbappy" target="_blank" rel="noopener">Dribbble<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://www.linkedin.com/in/shbappy/" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://graphicriver.net/user/bappy360" target="_blank" rel="noopener">GraphicRiver<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://www.freepik.com/author/shbappy360" target="_blank" rel="noopener">Freepik<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://www.flickr.com/photos/shbappy/" target="_blank" rel="noopener">Flickr<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li></ul>
+        </nav>
+        <div class="ft-col">
+          <p class="ft-h">Contact</p>
+          <ul role="list">
+            <li><a href="mailto:shbappy.pro@gmail.com">shbappy.pro@gmail.com</a></li>
+            <li><a href="tel:+8801749522332">+880 1749-522332</a></li>
+            <li><a href="/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          </ul>
+        </div>
+      </div>
+
       <a class="footer-big" href="#home" aria-label="bappy360, back to top">bappy360</a>
       <div class="footer-row">
-        <span class="footer-brand"><svg aria-hidden="true" style="color:var(--lime)"><use href="#logo"/></svg>bappy360</span>
-        <nav aria-label="Social">
-          <a href="https://www.behance.net/shbappy" target="_blank" rel="noopener">Behance</a>
-          <a href="https://dribbble.com/shbappy" target="_blank" rel="noopener">Dribbble</a>
-          <a href="https://www.linkedin.com/in/shbappy/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://graphicriver.net/user/bappy360" target="_blank" rel="noopener">GraphicRiver</a>
-          <a href="https://www.freepik.com/author/shbappy360" target="_blank" rel="noopener">Freepik</a>
-          <a href="https://www.flickr.com/photos/shbappy/" target="_blank" rel="noopener">Flickr</a>
-        </nav>
-        <span>© <span id="year">2026</span> bappy360. All rights reserved.</span>
+        <span>&copy; <span id="year">2026</span> bappy360. All rights reserved.</span>
+        <span>Designed and built by SH Bappy</span>
+        <a class="ft-top" href="#home">Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </a>
       </div>
     </div>
   </footer>
@@ -1915,6 +2015,27 @@
     const yearEl = $('#year');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+    /* ---------- Footer: copy email, live Dhaka time, wordmark lights up when reached ---------- */
+    (() => {
+      const btn = $('#ft-copy'), st = $('#ft-copy-status');
+      if (btn) btn.addEventListener('click', async () => {
+        const mail = btn.dataset.email;
+        let ok = false;
+        try { await navigator.clipboard.writeText(mail); ok = true; } catch { /* clipboard blocked */ }
+        if (!ok) { location.href = 'mailto:' + mail; return; }
+        btn.classList.add('is-copied'); if (st) st.textContent = 'Email address copied';
+        setTimeout(() => { btn.classList.remove('is-copied'); if (st) st.textContent = ''; }, 1800);
+      });
+      const clock = $('#ft-clock');
+      if (clock) {
+        const fmtT = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Dhaka' });
+        const tick = () => { clock.textContent = fmtT.format(new Date()) + ' local time'; };
+        tick(); setInterval(tick, 30000);
+      }
+      const big = $('.footer-big');
+      if (big && motion) new IntersectionObserver((en) => { big.classList.toggle('is-lit', en[0].isIntersecting); }, { threshold: 0.6 }).observe(big);
+    })();
+
     /* ---------- Theme (dark by default, the brand's home) ---------- */
     const themeBtn = $('#theme-btn');
     const themeMeta = $('meta[name="theme-color"]');
@@ -2000,6 +2121,36 @@
     window.addEventListener('scroll', raf(onScroll), { passive: true });
     window.addEventListener('resize', raf(onScroll));
     onScroll();
+
+    /* ---------- Resume tabs ---------- */
+    (() => {
+      const bar = $('.rs-tabs');
+      if (!bar) return;
+      const tabs = $$('[role="tab"]', bar);
+      const show = (tab, focus) => {
+        tabs.forEach((t) => {
+          const on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+          t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+          if (on && panel.hidden) { panel.hidden = false; panel.classList.remove('is-entering'); void panel.offsetWidth; panel.classList.add('is-entering'); }
+          else if (!on) panel.hidden = true;
+        });
+        bar.dataset.active = tab.id === 'rt-edu' ? 'edu' : 'exp';
+        if (focus) tab.focus();
+        const r = bar.getBoundingClientRect();
+        if (r.top < 0) window.scrollTo({ top: window.scrollY + r.top - 96, behavior: motion ? 'smooth' : 'auto' });
+        onScroll();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => show(t));
+        t.addEventListener('keydown', (e) => {
+          const k = { ArrowRight: 1, ArrowLeft: -1, Home: -9, End: 9 }[e.key];
+          if (k === undefined) return;
+          e.preventDefault(); show(tabs[Math.max(0, Math.min(tabs.length - 1, k === 9 ? tabs.length - 1 : k === -9 ? 0 : i + k))], true);
+        });
+      });
+      $('#rp-edu').hidden = true;
+      bar.dataset.active = 'exp';
+    })();
 
     /* ---------- Hero: rotating word + underline ---------- */
     const rot = $('#rot'), bar = $('#rot-bar');
@@ -2098,8 +2249,8 @@
           }
           const stroke = (list, style) => { if (!list.length) return; ctx.strokeStyle = style; ctx.beginPath(); for (const s of list) for (let k = 0; k < s.length; k += 2) { ctx.moveTo(s[k][0], s[k][1]); ctx.lineTo(s[k + 1][0], s[k + 1][1]); } ctx.stroke(); };
           const breathe = 0.5 + 0.5 * Math.sin(t * 0.6 + L);
-          stroke(far, hot ? `rgba(${acc},${(lt ? 0.20 : 0.16) + breathe * 0.06})` : `rgba(${base},${lt ? 0.06 : 0.045})`);
-          stroke(near, hot ? `rgba(${acc},${0.5 * ptr.a + 0.2})` : `rgba(${acc},${(0.22 * ptr.a + 0.05).toFixed(3)})`);
+          stroke(far, hot ? `rgba(${acc},${(lt ? 0.15 : 0.11) + breathe * 0.04})` : `rgba(${base},${lt ? 0.045 : 0.032})`);
+          stroke(near, hot ? `rgba(${acc},${0.36 * ptr.a + 0.14})` : `rgba(${acc},${(0.15 * ptr.a + 0.035).toFixed(3)})`);
         }
       };
       // ~30 fps is plenty for slow motion and keeps laptops cool
