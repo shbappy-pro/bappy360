@@ -288,7 +288,7 @@
     .dock-pill {
       display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 999px;
       background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--shadow);
-      backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     }
     .dock-logo { gap: 10px; padding: 8px 18px 8px 10px; text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 16px; letter-spacing: -.01em; }
     .dock-logo svg { width: 28px; height: 28px; transition: transform .6s var(--ease); }
@@ -336,7 +336,7 @@
     .sheet {
       position: fixed; left: 12px; right: 12px; bottom: calc(max(18px, env(safe-area-inset-bottom)) + 70px); z-index: 89;
       padding: 10px; border-radius: 24px; background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--shadow);
-      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       opacity: 0; visibility: hidden; transform: translateY(16px) scale(.98); transform-origin: bottom center;
       transition: opacity .3s, transform .45s var(--ease), visibility 0s .45s;
     }
@@ -524,6 +524,8 @@
     html.motion .marquee-track { animation: marquee 40s linear infinite; }
     .marquee:hover .marquee-track { animation-play-state: paused; }
     @keyframes marquee { to { transform: translateX(-50%); } }
+    /* looping animations stop while their section is off screen */
+    .anim-off, .anim-off * { animation-play-state: paused !important; }
     html:not(.motion) .marquee ul[aria-hidden="true"] { display: none; }
     html:not(.motion) .marquee-track { width: 100%; }
     html:not(.motion) .marquee ul { flex-wrap: wrap; justify-content: center; }
@@ -1025,7 +1027,7 @@
     .tile-meta span { font-size: 11.5px; color: #c8ff00; }
     .tile:hover .tile-meta, .tile:focus-visible .tile-meta { opacity: 1; transform: none; }
     @media (hover: none) { .tile-meta { display: none; } }
-    .tile-play { position: absolute; top: 10px; right: 10px; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(16, 16, 16, .7); color: #c8ff00; backdrop-filter: blur(6px); }
+    .tile-play { position: absolute; top: 10px; right: 10px; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(16, 16, 16, .8); color: #c8ff00; }
     .tile-play svg { width: 12px; height: 12px; margin-left: 2px; }
     html.motion .tile-new { animation: tile-in .7s var(--ease) both; animation-delay: calc(var(--k, 0) * 35ms); }
     @keyframes tile-in { from { opacity: 0; transform: translateY(18px); } }
@@ -1321,11 +1323,11 @@
     .reel-tpl { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; color: #fff; }
     .reel-tpl::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, transparent 22%, transparent 48%, rgba(0,0,0,.82) 100%); transition: opacity .4s; }
     .reel-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .reel-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 99px; background: rgba(12,12,12,.55); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .reel-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 99px; background: rgba(12,12,12,.72); border: 1px solid rgba(255,255,255,.14); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .reel-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(200,255,0,.18); }
-    .reel-dur { padding: 5px 9px; border-radius: 99px; background: rgba(12,12,12,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .3s; }
+    .reel-dur { padding: 5px 9px; border-radius: 99px; background: rgba(12,12,12,.72); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .3s; }
     .reel-dur.is-set { opacity: 1; }
-    .reel-play { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: transform .45s var(--ease), opacity .35s, background .3s; }
+    .reel-play { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; display: grid; place-items: center; border-radius: 50%; background: rgba(20,20,20,.42); border: 1px solid rgba(255,255,255,.35); transition: transform .45s var(--ease), opacity .35s, background .3s; }
     .reel-play svg { width: 20px; height: 20px; margin-left: 3px; }
     .reel:hover .reel-play { background: var(--lime); border-color: var(--lime); color: #0b0b0b; transform: scale(1.08); }
     .reel.is-playing .reel-play { opacity: 0; transform: scale(.8); }
@@ -2364,6 +2366,12 @@
       });
     })();
 
+    /* ---------- Pause looping CSS animations in sections that are off screen ---------- */
+    if (motion && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((en) => en.forEach((e) => e.target.classList.toggle('anim-off', !e.isIntersecting)), { rootMargin: '120px 0px' });
+      $$('section, .marquee, .site-footer').forEach((el) => io.observe(el));
+    }
+
     /* ---------- Resume tabs ---------- */
     (() => {
       const bar = $('.rs-tabs');
@@ -2420,8 +2428,10 @@
         };
         const run = () => { if (!timer) timer = setInterval(next, 2800); };
         const stop = () => { clearInterval(timer); timer = null; };
-        setTimeout(run, 2200);
-        document.addEventListener('visibilitychange', () => (document.hidden ? stop() : run()));
+        let heroVis = true;
+        setTimeout(() => { if (heroVis) run(); }, 2200);
+        document.addEventListener('visibilitychange', () => (document.hidden || !heroVis ? stop() : run()));
+        const hEl = $('.hero'); if (hEl) new IntersectionObserver((en) => { heroVis = en[0].isIntersecting; heroVis && !document.hidden ? run() : stop(); }).observe(hEl);
       }
     }
 
@@ -2459,9 +2469,9 @@ float snoise(vec3 v){
 }
 float field(vec2 p){
   vec2 q = p * 0.0019; float t = uT;
-  vec2 w = vec2(snoise(vec3(q * 0.8, t * 0.025)), snoise(vec3(q * 0.8 + 5.2, t * 0.025 + 3.1)));
-  q += w * 0.42;
-  float f = snoise(vec3(q, t * 0.04)) * 0.78 + snoise(vec3(q * 2.2 + 9.0, t * 0.055)) * 0.22;
+  float wn = snoise(vec3(q * 0.8, t * 0.025));
+  q += vec2(cos(wn * 3.1), sin(wn * 3.1)) * wn * 0.5;
+  float f = snoise(vec3(q, t * 0.04));
   for (int i = 0; i < 3; i++) { vec4 r = uW[i]; if (r.w <= 0.0) continue; float age = uT - r.z; float d = length(p - r.xy) - age * 240.0; f += r.w * exp(-age * 0.9) * 0.22 * exp(-d * d / 2200.0); }
   return f;
 }
@@ -2516,7 +2526,10 @@ void main(){
       const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       const U = {}; ['uRes', 'uT', 'uDpr', 'uLens', 'uR', 'uLight', 'uIn', 'uM', 'uW'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
-      const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+      // Render scale: the lines are soft, so the canvas can be drawn below screen resolution and scaled up.
+      // Lower on phones and modest laptops; lowered further on the fly if frames come in slow.
+      const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer: coarse)').matches || (navigator.connection && navigator.connection.saveData);
+      let DPR = Math.min(window.devicePixelRatio || 1, 1) * (weak ? 0.6 : 0.8);
       let W = 0, H = 0, running = false, inView = true, last = 0, fade = 0;
       const t0 = performance.now();
       const lens = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, a: 0, user: 0, R: 150 };
@@ -2546,8 +2559,19 @@ void main(){
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         return t;
       };
-      const loop = (now) => { if (!running) return; if (now - last > 30) { last = now; frame(now); } requestAnimationFrame(loop); };
-      const start = () => { if (motion && !running && inView && !document.hidden) { running = true; requestAnimationFrame(loop); } };
+      let slow = 0, prevNow = 0, step = 33;
+      const loop = (now) => {
+        if (!running) return;
+        const idle = performance.now() - lens.user > 4000 && !waves.length;
+        step = idle ? 50 : 33; // 20 fps while nobody is touching it, 30 fps while they are
+        if (now - last > step - 2) {
+          if (prevNow) { const dt = now - prevNow; slow = dt > step * 1.6 ? slow + 1 : Math.max(0, slow - 1); }
+          prevNow = now; last = now; frame(now);
+          if (slow > 20 && DPR > 0.45) { DPR = Math.max(0.45, DPR * 0.8); size(); slow = 0; }
+        }
+        requestAnimationFrame(loop);
+      };
+      const start = () => { if (motion && !running && inView && !document.hidden) { running = true; prevNow = 0; requestAnimationFrame(loop); } };
       const stop = () => { running = false; };
       size();
       window.addEventListener('resize', raf(() => { size(); if (!running) { lens.a = 1; fade = 1; frame(performance.now() + 4000); } }));
@@ -2674,15 +2698,24 @@ void main(){
       const cv = $('#ambient'), heroEl = $('.hero');
       if (!cv || !motion || !cv.getContext) return;
       const ctx = cv.getContext('2d');
-      let W = 0, H = 0, pts = [], run = false, heroOn = true;
+      const AS = 0.6; let W = 0, H = 0, pts = [], run = false, heroOn = true;
       const m = { x: -999, y: -999, on: false };
       const size = () => {
-        W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
-        const n = Math.round(Math.min(60, Math.max(22, W * H / 26000)));
+        W = window.innerWidth; H = window.innerHeight; cv.width = Math.round(W * AS); cv.height = Math.round(H * AS); ctx.setTransform(AS, 0, 0, AS, 0, 0); // drawn at reduced resolution, stretched by CSS
+        const n = Math.round(Math.min(42, Math.max(18, W * H / 34000)));
         pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22, r: Math.random() * 1.3 + .5 }));
       };
-      const frame = () => {
+      let lastF = 0, active = performance.now(), asleep = false;
+      // it only moves while the visitor is doing something (scroll, mouse); a still page costs nothing
+      const wake = () => { active = performance.now(); if (asleep && run) { asleep = false; requestAnimationFrame(frame); } };
+      window.addEventListener('scroll', wake, { passive: true });
+      window.addEventListener('pointermove', wake, { passive: true });
+      const frame = (now) => {
         if (!run) return;
+        if (now - active > 3500) { asleep = true; return; }
+        requestAnimationFrame(frame);
+        if (now - lastF < 40) return; // ~24 fps is plenty for slow drift
+        lastF = now;
         const lt = html.dataset.theme === 'light', c = lt ? '111,150,0' : '200,255,0';
         ctx.clearRect(0, 0, W, H);
         const LINK = 130, ML = 190;
@@ -2693,17 +2726,24 @@ void main(){
           p.x += p.vx; p.y += p.vy;
           if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10; if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
         }
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 1 / AS;
+        // lines are grouped into 4 opacity steps, so the whole web is drawn with a handful of strokes
+        const L2 = LINK * LINK, M2 = ML * ML, buckets = [new Path2D(), new Path2D(), new Path2D(), new Path2D()], mb = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
+        const dots = new Path2D();
         for (let a = 0; a < pts.length; a++) {
           const p = pts[a];
           for (let b = a + 1; b < pts.length; b++) {
-            const q = pts[b], d = Math.hypot(p.x - q.x, p.y - q.y);
-            if (d < LINK) { ctx.strokeStyle = `rgba(${c},${((1 - d / LINK) * .17).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+            const q = pts[b], dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy;
+            if (d2 < L2) { const k = Math.min(3, Math.floor((d2 / L2) * 4)); buckets[k].moveTo(p.x, p.y); buckets[k].lineTo(q.x, q.y); }
           }
-          if (m.on) { const d = Math.hypot(p.x - m.x, p.y - m.y); if (d < ML) { ctx.strokeStyle = `rgba(${c},${((1 - d / ML) * .26).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(m.x, m.y); ctx.stroke(); } }
-          ctx.fillStyle = `rgba(${c},.4)`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+          if (m.on) { const dx = p.x - m.x, dy = p.y - m.y, d2 = dx * dx + dy * dy; if (d2 < M2) { const k = Math.min(3, Math.floor((d2 / M2) * 4)); mb[k].moveTo(p.x, p.y); mb[k].lineTo(m.x, m.y); } }
+          dots.moveTo(p.x + p.r, p.y); dots.arc(p.x, p.y, p.r, 0, 6.283);
         }
-        requestAnimationFrame(frame);
+        for (let k = 0; k < 4; k++) {
+          ctx.strokeStyle = `rgba(${c},${(0.17 * (1 - (k + 0.5) / 4)).toFixed(3)})`; ctx.stroke(buckets[k]);
+          if (m.on) { ctx.strokeStyle = `rgba(${c},${(0.26 * (1 - (k + 0.5) / 4)).toFixed(3)})`; ctx.stroke(mb[k]); }
+        }
+        ctx.fillStyle = `rgba(${c},.4)`; ctx.fill(dots);
       };
       const sync = () => { const want = !heroOn && !document.hidden; cv.classList.toggle('is-on', want); if (want && !run) { run = true; requestAnimationFrame(frame); } if (!want) setTimeout(() => { if (!cv.classList.contains('is-on')) run = false; }, 1300); };
       size();
@@ -2736,14 +2776,15 @@ void main(){
         mx = e.clientX; my = e.clientY;
         html.classList.add('cursor-on');
         dot.style.transform = `translate(${mx}px, ${my}px)`;
+        if (!ringOn) { ringOn = true; requestAnimationFrame(loop); }
       });
       html.addEventListener('mouseleave', () => html.classList.remove('cursor-on'));
+      let ringOn = false;
       const loop = () => {
         rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
         ring.style.transform = `translate(${rx.toFixed(1)}px, ${ry.toFixed(1)}px)`;
-        requestAnimationFrame(loop);
+        if (Math.abs(mx - rx) + Math.abs(my - ry) > 0.3) requestAnimationFrame(loop); else ringOn = false; // sleeps when the mouse is still
       };
-      loop();
       document.addEventListener('pointerover', (e) => {
         html.classList.toggle('cursor-hover', !!e.target.closest('a, button, [role="button"], input, select, textarea, .card'));
       });
