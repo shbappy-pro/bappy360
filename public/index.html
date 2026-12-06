@@ -2857,11 +2857,9 @@ void main(){
         name: String(data.get('name') || ''), email: String(data.get('email') || ''), project_type: String(data.get('project_type') || ''), message: String(data.get('message') || ''),
         page: location.href.split('#')[0],
       };
-      const useW3F = key && !key.startsWith('YOUR_');
-      const url = useW3F ? 'https://api.web3forms.com/submit' : 'https://formsubmit.co/ajax/' + EMAIL;
-      const body = useW3F
-        ? { access_key: key, subject: data.get('subject'), from_name: data.get('from_name'), replyto: payload.email, ...payload }
-        : { ...payload, _replyto: payload.email, _subject: 'New project inquiry from ' + payload.name + ' (bappy360)', _template: 'table', _captcha: 'false' };
+      // Delivered by Web3Forms (access key above) straight to the inbox.
+      const url = 'https://api.web3forms.com/submit';
+      const body = { access_key: key, subject: 'New project inquiry from ' + payload.name + ' (bappy360)', from_name: 'bappy360 portfolio', replyto: payload.email, ...payload };
 
       // Fast and smooth: the visitor sees "sent" right away while delivery finishes in the background.
       // The request uses keepalive, so it completes even if they leave the page. Only a real refusal brings the form back.
