@@ -2850,24 +2850,38 @@ void main(){
       const data = new FormData(form);
       if (data.get('botcheck')) return;
       const key = String(data.get('access_key') || '');
-      if (!key || key.startsWith('YOUR_')) {
-        const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nProject type: ${data.get('project_type')}\n\n${data.get('message')}`;
-        window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Project inquiry from ' + data.get('name'))}&body=${encodeURIComponent(body)}`;
-        setStatus('Your email app is opening with the message ready to send.', 'ok');
-        return;
-      }
       const btn = $('button[type="submit"]', form);
       btn.disabled = true;
       btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>Sending';
       setStatus('');
+      // The message is delivered straight to the inbox from here; the visitor's own mail app never opens.
+      // Web3Forms is used when an access key is filled in above, otherwise FormSubmit (no key needed).
+      const payload = {
+        name: data.get('name'), email: data.get('email'), project_type: data.get('project_type'), message: data.get('message'),
+        page: location.href.split('#')[0],
+      };
       try {
-        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || !json.success) throw new Error(json.message || 'Request failed');
+        let res, json;
+        if (key && !key.startsWith('YOUR_')) {
+          res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: key, subject: data.get('subject'), from_name: data.get('from_name'), replyto: payload.email, ...payload }) });
+          json = await res.json().catch(() => ({}));
+          if (!res.ok || !json.success) throw new Error(json.message || 'Request failed');
+        } else {
+          res = await fetch('https://formsubmit.co/ajax/' + EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ ...payload, _replyto: payload.email, _subject: 'New project inquiry from ' + payload.name + ' (bappy360)', _template: 'table', _captcha: 'false' }) });
+          json = await res.json().catch(() => ({}));
+          if (/activat/i.test(json.message || '')) { setStatus('Form is being activated. Check the inbox of ' + EMAIL + ' and click Activate Form.', 'err'); return; }
+          if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || 'Request failed');
+        }
         form.reset();
-        setStatus("Message sent. I'll reply by email soon.", 'ok');
+        setStatus("Thanks! Your message is on its way. I'll reply by email soon.", 'ok');
       } catch (err) {
-        setStatus(`Message didn't send. Email me at ${EMAIL}.`, 'err');
+        status.className = 'form-status err';
+        status.innerHTML = '';
+        const sp = document.createElement('span');
+        sp.append("Message didn't send. Please email me at ");
+        const a = document.createElement('a'); a.href = 'mailto:' + EMAIL; a.textContent = EMAIL; sp.append(a, '.');
+        status.append(sp);
       } finally {
         btn.disabled = false;
         btn.textContent = 'Send message';
