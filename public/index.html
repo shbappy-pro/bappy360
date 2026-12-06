@@ -829,6 +829,79 @@
     .connect a svg { width: 19px; height: 19px; color: var(--accent-text); }
     .connect a:hover { background: var(--lime-10); color: var(--ink); transform: translateY(-3px); }
 
+
+    /* =========================================================
+       How it works: four steps on a rail that fills as you scroll
+       ========================================================= */
+    .ps-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 99px; border: 1px solid var(--lime-35); color: var(--accent-text); font-weight: 600; text-decoration: none; background: var(--lime-10); transition: background .3s, color .3s, transform .3s var(--ease); }
+    .ps-cta svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+    .ps-cta:hover { background: var(--grad); color: var(--on-lime); border-color: transparent; }
+    .ps-cta:hover svg { transform: translateX(3px); }
+    .ps-wrap { position: relative; }
+    .ps-track { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+    .ps-rail { position: absolute; left: 12.5%; right: 12.5%; top: 11px; height: 2px; border-radius: 2px; background: var(--lime-10); }
+    .ps-rail span { position: absolute; inset: 0; border-radius: inherit; background: var(--grad); transform-origin: left; transform: scaleX(var(--pp, 0)); box-shadow: 0 0 14px rgba(200, 255, 0, .45); }
+    html:not(.motion) .ps-rail span { transform: none; }
+    .ps-step { position: relative; display: grid; justify-items: center; gap: 22px; }
+    .ps-node { position: relative; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); border: 2px solid var(--lime-35); transition: border-color .4s, box-shadow .4s; }
+    .ps-node span { width: 8px; height: 8px; border-radius: 50%; background: var(--lime-35); transition: background .4s, transform .4s var(--ease); }
+    .ps-step.is-on .ps-node, html:not(.motion) .ps-node { border-color: var(--lime); box-shadow: 0 0 0 6px var(--lime-10), 0 0 18px rgba(200, 255, 0, .45); }
+    .ps-step.is-on .ps-node span, html:not(.motion) .ps-node span { background: var(--lime); transform: scale(1.15); }
+    .ps-card { position: relative; overflow: hidden; width: 100%; height: 100%; padding: 26px 24px 24px; border-radius: 22px; background: var(--card); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; transition: border-color .4s, transform .5s var(--ease), box-shadow .5s; isolation: isolate; }
+    .ps-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 80% at 50% -10%, rgba(200, 255, 0, .12), transparent 60%); opacity: 0; transition: opacity .5s; }
+    .ps-step.is-on .ps-card::before { opacity: 1; }
+    .ps-card:hover { transform: translateY(-6px); border-color: var(--lime-35); box-shadow: 0 22px 48px rgba(0, 0, 0, .35); }
+    .ps-big { font-family: var(--font-display); font-weight: 600; font-size: 64px; line-height: 1; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1px var(--border-2); background: var(--grad); -webkit-background-clip: text; background-clip: text; background-size: 100% 0%; background-position: bottom; background-repeat: no-repeat; transition: background-size .8s var(--ease), -webkit-text-stroke-color .5s; pointer-events: none; }
+    .ps-card:hover .ps-big, .ps-step.is-on .ps-big { background-size: 100% 100%; -webkit-text-stroke-color: transparent; }
+    .ps-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+    .ps-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--lime-10); color: var(--accent-text); border: 1px solid var(--lime-20); }
+    .ps-ico svg { width: 22px; height: 22px; }
+    .ps-tag { margin: 0 0 -4px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
+    .ps-card h3 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+    .ps-card > p:not(.ps-out):not(.ps-tag) { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--muted-fg); }
+    .ps-out { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: auto 0 0; padding-top: 16px; border-top: 1px dashed var(--border-2); font-size: 14px; font-weight: 600; color: var(--ink); }
+    .ps-out span { padding: 3px 9px; border-radius: 99px; background: var(--lime-10); color: var(--accent-text); font: 500 10.5px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+    @media (max-width: 1080px) { .ps-track { grid-template-columns: 1fr 1fr; row-gap: 28px; } .ps-rail { display: none; } }
+    @media (max-width: 640px) {
+      .ps-track { grid-template-columns: 1fr; gap: 16px; padding-left: 38px; }
+      .ps-rail { display: block; left: 11px; right: auto; top: 12px; bottom: 12px; width: 2px; height: auto; }
+      .ps-rail span { transform-origin: top; transform: scaleY(var(--pp, 0)); }
+      .ps-step { justify-items: stretch; }
+      .ps-node { position: absolute; left: -38px; top: 26px; }
+      .ps-big { font-size: 56px; }
+    }
+
+    /* =========================================================
+       FAQ: sticky intro on the left, accordion on the right
+       ========================================================= */
+    .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
+    @media (min-width: 980px) { .faq-grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 64px; } .faq-side { position: sticky; top: 96px; } }
+    .faq-side .section-intro { margin-bottom: 28px; }
+    .faq-ask { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px 16px; padding: 18px; border-radius: 22px; background: var(--card); border: 1px solid var(--border); }
+    .faq-ask img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: top; background: var(--lime-10); border: 2px solid var(--lime-35); }
+    .faq-ask-t { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+    .faq-ask-s { margin: 2px 0 0; font-size: 14px; color: var(--muted-fg); }
+    .faq-ask .btn { grid-column: 1 / -1; justify-content: center; }
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item { border-radius: 20px; background: var(--card); border: 1px solid var(--border); transition: border-color .35s, background .35s; overflow: hidden; }
+    .faq-item:hover { border-color: var(--border-2); }
+    .faq-item[open] { border-color: var(--lime-35); background: linear-gradient(180deg, rgba(200, 255, 0, .05), transparent 70%), var(--card); }
+    .faq-item summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 22px 24px; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; border-radius: 20px; }
+    .faq-n { min-width: 36px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; color: var(--muted-fg); transition: color .3s; }
+    .faq-item[open] .faq-n { color: var(--accent-text); }
+    .faq-q { font-family: var(--font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; }
+    .faq-ico { position: relative; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-2); transition: background .35s, border-color .35s, transform .5s var(--ease); }
+    .faq-ico::before, .faq-ico::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: 2px; background: currentColor; transition: transform .45s var(--ease); }
+    .faq-ico::after { transform: rotate(90deg); }
+    .faq-item[open] .faq-ico { background: var(--grad); border-color: transparent; color: var(--on-lime); transform: rotate(180deg); }
+    .faq-item[open] .faq-ico::after { transform: rotate(0deg); }
+    .faq-item summary:hover .faq-ico { border-color: var(--lime-35); }
+    .faq-a { overflow: hidden; }
+    .faq-a p { margin: 0; padding: 0 64px 24px 76px; max-width: calc(62ch + 140px); font-size: 15.5px; line-height: 1.75; color: var(--muted-fg); }
+    @media (max-width: 560px) { .faq-item summary { grid-template-columns: 1fr auto; padding: 18px; gap: 6px 12px; } .faq-n { grid-column: 1 / -1; } .faq-q { font-size: 16.5px; } .faq-a p { padding: 0 18px 20px; } }
+
     /* =========================================================
        Footer
        ========================================================= */
@@ -1759,6 +1832,131 @@
     </section>
 
     <!-- ================= CONTACT ================= -->
+
+    <!-- How it works -->
+    <section class="section section-process" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>How it works</p>
+            <h2 class="section-title mask" id="process-title" data-reveal-mask><span>From first brief to <em class="hl-word">final files</em></span></h2>
+            <p class="section-intro" data-reveal>Four clear steps, so you always know what happens next and what you get at the end of each one.</p>
+          </div>
+          <a class="ps-cta" href="#contact" data-reveal>Start with step 01
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="ps-wrap">
+          <div class="ps-rail" aria-hidden="true"><span></span></div>
+          <ol class="ps-track" id="ps-track" role="list">
+            <li class="ps-step" data-reveal style="--i:0">
+              <span class="ps-node" aria-hidden="true"><span></span></span>
+              <article class="ps-card">
+                <div class="ps-top">
+                  <span class="ps-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                  <span class="ps-big" aria-hidden="true">01</span>
+                </div>
+                <p class="ps-tag">Call or brief</p>
+                <h3>Discover</h3>
+                <p>We talk through your goals, audience and deadline on a short call or through the brief form. Then I send a clear scope, so we both know what is being made.</p>
+                <p class="ps-out"><span>You get</span>Scope and timeline</p>
+              </article>
+            </li>
+            <li class="ps-step" data-reveal style="--i:1">
+              <span class="ps-node" aria-hidden="true"><span></span></span>
+              <article class="ps-card">
+                <div class="ps-top">
+                  <span class="ps-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+                  <span class="ps-big" aria-hidden="true">02</span>
+                </div>
+                <p class="ps-tag">Research</p>
+                <h3>Direction</h3>
+                <p>I study your market and references, then share a moodboard with one or two creative directions. You pick the one that feels right.</p>
+                <p class="ps-out"><span>You get</span>Moodboard and direction</p>
+              </article>
+            </li>
+            <li class="ps-step" data-reveal style="--i:2">
+              <span class="ps-node" aria-hidden="true"><span></span></span>
+              <article class="ps-card">
+                <div class="ps-top">
+                  <span class="ps-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></span>
+                  <span class="ps-big" aria-hidden="true">03</span>
+                </div>
+                <p class="ps-tag">Make</p>
+                <h3>Design and motion</h3>
+                <p>I design the screens, posts or brand system, and animate them where motion helps. You review each round and I refine.</p>
+                <p class="ps-out"><span>You get</span>Designs to review</p>
+              </article>
+            </li>
+            <li class="ps-step" data-reveal style="--i:3">
+              <span class="ps-node" aria-hidden="true"><span></span></span>
+              <article class="ps-card">
+                <div class="ps-top">
+                  <span class="ps-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
+                  <span class="ps-big" aria-hidden="true">04</span>
+                </div>
+                <p class="ps-tag">Handoff</p>
+                <h3>Deliver</h3>
+                <p>Final files are exported for web, social and print, with the source files and a clean handoff for your developers or team.</p>
+                <p class="ps-out"><span>You get</span>Source and export files</p>
+              </article>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="faq-side">
+          <p class="eyebrow" data-reveal>FAQ</p>
+          <h2 class="section-title mask" id="faq-title" data-reveal-mask><span>Questions, <em class="hl-word">answered</em></span></h2>
+          <p class="section-intro" data-reveal>The things people usually ask before we start. Anything else, just ask.</p>
+          <div class="faq-ask" data-reveal>
+            <picture><source srcset="/headshot.webp" type="image/webp"><img src="/headshot.png" alt="" width="56" height="56" loading="lazy" decoding="async"></picture>
+            <div>
+              <p class="faq-ask-t">Still have a question?</p>
+              <p class="faq-ask-s">Send a message and I&rsquo;ll get back to you.</p>
+            </div>
+            <a class="btn btn-lime" href="#contact">Ask me
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="faq-list">
+            <details class="faq-item" name="faq" open data-reveal style="--i:0">
+              <summary><span class="faq-n">Q.01</span><span class="faq-q">What kind of projects do you take on?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+              <div class="faq-a"><p>Brand identity, social media design, motion graphics and reels, UI/UX for websites and apps, and print. Many clients combine them, for example a brand system that also needs social templates and animated posts.</p></div>
+            </details>
+            <details class="faq-item" name="faq" data-reveal style="--i:1">
+              <summary><span class="faq-n">Q.02</span><span class="faq-q">How do we get started?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+              <div class="faq-a"><p>Send a short brief through the contact form or book a 30-minute call. Tell me what you need, who it is for and when you need it. I reply with questions or a clear scope.</p></div>
+            </details>
+            <details class="faq-item" name="faq" data-reveal style="--i:2">
+              <summary><span class="faq-n">Q.03</span><span class="faq-q">How long does a project take?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+              <div class="faq-a"><p>It depends on the scope. A set of social posts is much quicker than a full brand identity or a multi-screen product. We agree on the timeline before work starts, so you know the dates up front.</p></div>
+            </details>
+            <details class="faq-item" name="faq" data-reveal style="--i:3">
+              <summary><span class="faq-n">Q.04</span><span class="faq-q">How much does it cost?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+              <div class="faq-a"><p>Every project is quoted on its own after I understand the brief, so you only pay for what you actually need. Share your budget range in the form and I will suggest the best way to work within it.</p></div>
+            </details>
+            <details class="faq-item" name="faq" data-reveal style="--i:4">
+              <summary><span class="faq-n">Q.05</span><span class="faq-q">Do you work with clients outside Bangladesh?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+              <div class="faq-a"><p>Yes. I am based in Dhaka (GMT+6) and work with clients worldwide. Most communication happens by email, calls and shared Figma files.</p></div>
+            </details>
+            <details class="faq-item" name="faq" data-reveal style="--i:5">
+              <summary><span class="faq-n">Q.06</span><span class="faq-q">How do reviews and changes work?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+              <div class="faq-a"><p>You see the work at every step, from direction to final design. Each round of feedback is collected in one place, and I refine the design until it is ready to deliver.</p></div>
+            </details>
+            <details class="faq-item" name="faq" data-reveal style="--i:6">
+              <summary><span class="faq-n">Q.07</span><span class="faq-q">What files will I receive?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+              <div class="faq-a"><p>Source files (such as Figma, Illustrator, Photoshop or After Effects) plus exports ready for web, social and print. For UI work I prepare a clean handoff for your developers.</p></div>
+            </details>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="section-head">
@@ -2121,6 +2319,48 @@
     window.addEventListener('scroll', raf(onScroll), { passive: true });
     window.addEventListener('resize', raf(onScroll));
     onScroll();
+
+    /* ---------- How it works: rail fills and steps light up as the section scrolls past ---------- */
+    (() => {
+      const wrap = $('.ps-wrap'); if (!wrap) return;
+      const steps = $$('.ps-step', wrap); const rail = $('.ps-rail', wrap);
+      const upd = () => {
+        const r = wrap.getBoundingClientRect(), vh = window.innerHeight;
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const vertical = window.innerWidth <= 640;
+        const p = vertical ? clamp((vh * 0.65 - r.top) / r.height, 0, 1) : clamp((vh * 0.8 - r.top) / (vh * 0.55), 0, 1);
+        rail.style.setProperty('--pp', p.toFixed(3));
+        steps.forEach((st, i) => {
+          const on = vertical ? st.getBoundingClientRect().top + 30 < vh * 0.65 : p >= (steps.length > 1 ? i / (steps.length - 1) : 0) - 0.001;
+          st.classList.toggle('is-on', motion ? on : true);
+        });
+      };
+      window.addEventListener('scroll', raf(upd), { passive: true });
+      window.addEventListener('resize', raf(upd));
+      upd();
+    })();
+
+    /* ---------- FAQ: smooth open and close, one answer at a time ---------- */
+    (() => {
+      const items = $$('.faq-item');
+      items.forEach((d) => {
+        const sum = $('summary', d), body = $('.faq-a', d);
+        sum.addEventListener('click', (e) => {
+          if (!motion || !body.animate) return;
+          e.preventDefault();
+          const closing = d.open;
+          if (!closing) items.forEach((o) => { if (o !== d && o.open) { const ob = $('.faq-a', o); const h = ob.offsetHeight; ob.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = () => { o.open = false; }; } });
+          if (closing) {
+            const h = body.offsetHeight;
+            body.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = () => { d.open = false; };
+            d.classList.remove('is-opening');
+          } else {
+            d.open = true; const h = body.offsetHeight;
+            body.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
+          }
+        });
+      });
+    })();
 
     /* ---------- Resume tabs ---------- */
     (() => {
