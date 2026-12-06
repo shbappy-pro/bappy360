@@ -398,7 +398,7 @@
       -webkit-mask-image: radial-gradient(ellipse 70% 70% at 60% 45%, #000 20%, transparent 75%);
               mask-image: radial-gradient(ellipse 70% 70% at 60% 45%, #000 20%, transparent 75%);
     }
-    html.js .hero::before { opacity: .35; }
+    html.js .hero::before { opacity: .12; }
     .hero-field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none;
       -webkit-mask-image: radial-gradient(ellipse 85% 80% at 55% 45%, #000 35%, transparent 85%); mask-image: radial-gradient(ellipse 85% 80% at 55% 45%, #000 35%, transparent 85%); }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; width: 100%; }
@@ -901,6 +901,19 @@
     @keyframes tile-in { from { opacity: 0; transform: translateY(18px); } }
 
     .soc-preview { position: relative; max-height: 920px; overflow: hidden; border-radius: 16px; }
+    html.motion #soc-preview .mcol { will-change: transform; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+    /* hover one design and the rest of the collage steps back */
+    @media (hover: hover) {
+      #soc-preview .tile img { transition: opacity .6s, transform 1s var(--ease), filter .45s; }
+      #soc-preview:hover .tile:not(:hover) img { filter: brightness(.55) saturate(.7); }
+      #soc-preview .tile:hover img { transform: scale(1.03); }
+    }
+    .tile-out { animation: tile-out .45s ease both; }
+    @keyframes tile-out { to { opacity: 0; transform: scale(.97); filter: blur(4px); } }
+    .tile-swap { animation: tile-swap .9s var(--ease) both; }
+    .tile-swap::after { animation: swap-ring 1.6s ease both; }
+    @keyframes tile-swap { from { opacity: 0; transform: scale(1.03); filter: blur(6px); } }
+    @keyframes swap-ring { 0%, 30% { box-shadow: inset 0 0 0 2px rgba(200,255,0,.7); } 100% { box-shadow: inset 0 0 0 1px var(--border); } }
     .soc-fade { position: absolute; inset: auto 0 0 0; z-index: 2; display: flex; justify-content: center; align-items: flex-end; height: 240px; padding-bottom: 28px; background: linear-gradient(transparent, var(--bg) 78%); pointer-events: none; }
     .soc-fade .btn { pointer-events: auto; }
     .soc-preview.is-short { max-height: none; }
@@ -2019,62 +2032,78 @@
       }
     }
 
-    /* ---------- Hero: interactive dot field (cursor repels and lights the dots, click sends a ripple) ---------- */
+    /* ---------- Hero: calm topographic contour lines (they drift slowly, swell around the cursor, a click sends a soft ripple) ---------- */
     (() => {
       const cv = $('#hero-field'), heroEl = $('.hero');
       if (!cv || !heroEl || !cv.getContext) return;
       const ctx = cv.getContext('2d');
-      const GAP = 26, R = 150, DPR = Math.min(window.devicePixelRatio || 1, 2);
-      let W = 0, H = 0, dots = [], running = false, inView = true, t0 = performance.now();
-      const ptr = { x: -9999, y: -9999, tx: -9999, ty: -9999, on: false };
+      const DPR = Math.min(window.devicePixelRatio || 1, 2);
+      // 3D simplex noise (Stefan Gustavson), compact
+      const perm = new Uint8Array(512), grad3 = [1,1,0,-1,1,0,1,-1,0,-1,-1,0,1,0,1,-1,0,1,1,0,-1,-1,0,-1,0,1,1,0,-1,1,0,1,-1,0,-1,-1];
+      { const p = new Uint8Array(256); for (let i = 0; i < 256; i++) p[i] = i; let s = 7; for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) perm[i] = p[i & 255]; }
+      const F3 = 1 / 3, G3 = 1 / 6;
+      const noise = (x, y, z) => {
+        const s = (x + y + z) * F3, i = Math.floor(x + s), j = Math.floor(y + s), k = Math.floor(z + s), t = (i + j + k) * G3;
+        const x0 = x - i + t, y0 = y - j + t, z0 = z - k + t;
+        let i1, j1, k1, i2, j2, k2;
+        if (x0 >= y0) { if (y0 >= z0) { i1 = 1; j1 = 0; k1 = 0; i2 = 1; j2 = 1; k2 = 0; } else if (x0 >= z0) { i1 = 1; j1 = 0; k1 = 0; i2 = 1; j2 = 0; k2 = 1; } else { i1 = 0; j1 = 0; k1 = 1; i2 = 1; j2 = 0; k2 = 1; } }
+        else { if (y0 < z0) { i1 = 0; j1 = 0; k1 = 1; i2 = 0; j2 = 1; k2 = 1; } else if (x0 < z0) { i1 = 0; j1 = 1; k1 = 0; i2 = 0; j2 = 1; k2 = 1; } else { i1 = 0; j1 = 1; k1 = 0; i2 = 1; j2 = 1; k2 = 0; } }
+        const c = [[x0, y0, z0, 0, 0, 0], [x0 - i1 + G3, y0 - j1 + G3, z0 - k1 + G3, i1, j1, k1], [x0 - i2 + 2 * G3, y0 - j2 + 2 * G3, z0 - k2 + 2 * G3, i2, j2, k2], [x0 - 1 + 3 * G3, y0 - 1 + 3 * G3, z0 - 1 + 3 * G3, 1, 1, 1]];
+        const ii = i & 255, jj = j & 255, kk = k & 255; let n = 0;
+        for (const [a, b, d, oi, oj, ok] of c) { let q = 0.6 - a * a - b * b - d * d; if (q > 0) { const g = (perm[ii + oi + perm[jj + oj + perm[kk + ok]]] % 12) * 3; q *= q; n += q * q * (grad3[g] * a + grad3[g + 1] * b + grad3[g + 2] * d); } }
+        return 32 * n;
+      };
+      const CELL = 14, LEVELS = 8;
+      let W = 0, H = 0, cols = 0, rows = 0, field = new Float32Array(0), running = false, inView = true, last = 0, t0 = performance.now();
+      const ptr = { x: -9999, y: -9999, tx: -9999, ty: -9999, a: 0, on: false };
       const waves = [];
       const light = () => html.dataset.theme === 'light';
       const build = () => {
         const r = heroEl.getBoundingClientRect();
         W = Math.round(r.width); H = Math.round(r.height);
         cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        dots = [];
-        const ox = (W % GAP) / 2, oy = (H % GAP) / 2;
-        for (let y = oy; y <= H; y += GAP) for (let x = ox; x <= W; x += GAP) dots.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, e: 0 });
-        if (!motion) draw(performance.now());
+        cols = Math.ceil(W / CELL) + 1; rows = Math.ceil(H / CELL) + 1; field = new Float32Array(cols * rows);
+        draw(performance.now());
+      };
+      const sample = (t) => {
+        const sc = 0.0021, z = t * 0.045;
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+          const x = c * CELL, y = r * CELL;
+          let v = noise(x * sc, y * sc, z) * 0.8 + noise(x * sc * 2.1 + 9, y * sc * 2.1, z * 1.3) * 0.2;
+          if (ptr.a > 0.01) { const dx = x - ptr.x, dy = y - ptr.y; v += ptr.a * 0.55 * Math.exp(-(dx * dx + dy * dy) / 26000); }
+          for (const w of waves) { const d = Math.hypot(x - w.x, y - w.y) - w.r; v += w.a * 0.22 * Math.exp(-(d * d) / 1400); }
+          field[r * cols + c] = v;
+        }
       };
       const draw = (now) => {
         const t = (now - t0) / 1000, lt = light();
-        const base = lt ? '0,0,0' : '255,255,255', acc = lt ? '111,150,0' : '200,255,0';
+        ptr.x += (ptr.tx - ptr.x) * 0.08; ptr.y += (ptr.ty - ptr.y) * 0.08; ptr.a += ((ptr.on ? 1 : 0) - ptr.a) * 0.05;
+        for (let i = waves.length - 1; i >= 0; i--) { const w = waves[i]; w.r += 4.2; w.a *= 0.975; if (w.a < 0.02) waves.splice(i, 1); }
+        sample(t);
         ctx.clearRect(0, 0, W, H);
-        ptr.x += (ptr.tx - ptr.x) * 0.18; ptr.y += (ptr.ty - ptr.y) * 0.18;
-        if (ptr.on) { // soft spotlight under the cursor
-          const g = ctx.createRadialGradient(ptr.x, ptr.y, 0, ptr.x, ptr.y, R * 1.6);
-          g.addColorStop(0, `rgba(${acc},${lt ? .10 : .09})`); g.addColorStop(1, `rgba(${acc},0)`);
-          ctx.fillStyle = g; ctx.fillRect(ptr.x - R * 1.6, ptr.y - R * 1.6, R * 3.2, R * 3.2);
+        ctx.lineWidth = 1; ctx.lineCap = 'round';
+        const base = lt ? '0,0,0' : '255,255,255', acc = lt ? '111,150,0' : '200,255,0';
+        for (let L = 0; L < LEVELS; L++) {
+          const iso = -0.8 + (L + 0.5) * (1.6 / LEVELS), hot = L === 3 || L === 5;
+          const near = [], far = [];
+          for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols - 1; c++) {
+            const a = field[r * cols + c], b = field[r * cols + c + 1], d = field[(r + 1) * cols + c], e = field[(r + 1) * cols + c + 1];
+            const idx = (a > iso ? 8 : 0) | (b > iso ? 4 : 0) | (e > iso ? 2 : 0) | (d > iso ? 1 : 0);
+            if (idx === 0 || idx === 15) continue;
+            const x = c * CELL, y = r * CELL, lerp = (p, q) => (iso - p) / (q - p || 1e-6);
+            const T = [x + CELL * lerp(a, b), y], R = [x + CELL, y + CELL * lerp(b, e)], B = [x + CELL * lerp(d, e), y + CELL], Lf = [x, y + CELL * lerp(a, d)];
+            const segs = { 1: [Lf, B], 2: [B, R], 3: [Lf, R], 4: [T, R], 5: [Lf, T, B, R], 6: [T, B], 7: [Lf, T], 8: [Lf, T], 9: [T, B], 10: [T, R, Lf, B], 11: [T, R], 12: [Lf, R], 13: [B, R], 14: [Lf, B] }[idx];
+            const dx = x - ptr.x, dy = y - ptr.y, close = ptr.a > 0.05 && dx * dx + dy * dy < 48000;
+            (close ? near : far).push(segs);
+          }
+          const stroke = (list, style) => { if (!list.length) return; ctx.strokeStyle = style; ctx.beginPath(); for (const s of list) for (let k = 0; k < s.length; k += 2) { ctx.moveTo(s[k][0], s[k][1]); ctx.lineTo(s[k + 1][0], s[k + 1][1]); } ctx.stroke(); };
+          const breathe = 0.5 + 0.5 * Math.sin(t * 0.6 + L);
+          stroke(far, hot ? `rgba(${acc},${(lt ? 0.20 : 0.16) + breathe * 0.06})` : `rgba(${base},${lt ? 0.06 : 0.045})`);
+          stroke(near, hot ? `rgba(${acc},${0.5 * ptr.a + 0.2})` : `rgba(${acc},${(0.22 * ptr.a + 0.05).toFixed(3)})`);
         }
-        for (let i = waves.length - 1; i >= 0; i--) { const w = waves[i]; w.r += 9; w.a *= 0.965; if (w.a < 0.02) waves.splice(i, 1); }
-        for (const d of dots) {
-          let fx = 0, fy = 0, lit = 0;
-          if (ptr.on) {
-            const dx = d.hx - ptr.x, dy = d.hy - ptr.y, dist = Math.hypot(dx, dy);
-            if (dist < R) { const k = 1 - dist / R; const f = k * k * 26; fx += (dx / (dist || 1)) * f; fy += (dy / (dist || 1)) * f; lit = Math.max(lit, k); }
-          }
-          for (const w of waves) {
-            const dx = d.hx - w.x, dy = d.hy - w.y, dist = Math.hypot(dx, dy), band = Math.abs(dist - w.r);
-            if (band < 40) { const k = (1 - band / 40) * w.a; fx += (dx / (dist || 1)) * k * 22; fy += (dy / (dist || 1)) * k * 22; lit = Math.max(lit, k); }
-          }
-          // spring back to rest
-          d.vx += (d.hx + fx - d.x) * 0.12; d.vy += (d.hy + fy - d.y) * 0.12;
-          d.vx *= 0.72; d.vy *= 0.72; d.x += d.vx; d.y += d.vy;
-          d.e += (lit - d.e) * 0.15;
-          const amb = 0.5 + 0.5 * Math.sin(t * 1.1 - (d.hx + d.hy * 0.6) * 0.012); // slow diagonal breathing
-          if (d.e > 0.04) {
-            ctx.fillStyle = `rgba(${acc},${(0.25 + d.e * 0.75).toFixed(3)})`;
-            const s = 1.3 + d.e * 2.2; ctx.beginPath(); ctx.arc(d.x, d.y, s, 0, 6.283); ctx.fill();
-          } else {
-            ctx.fillStyle = `rgba(${base},${(lt ? .10 : .08) + amb * (lt ? .06 : .06)})`;
-            ctx.fillRect(d.x - 0.9, d.y - 0.9, 1.8, 1.8);
-          }
-        }
-        for (const w of waves) { ctx.strokeStyle = `rgba(${acc},${(w.a * 0.35).toFixed(3)})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, 6.283); ctx.stroke(); }
       };
-      const loop = (now) => { if (!running) return; draw(now); requestAnimationFrame(loop); };
+      // ~30 fps is plenty for slow motion and keeps laptops cool
+      const loop = (now) => { if (!running) return; if (now - last > 32) { last = now; draw(now); } requestAnimationFrame(loop); };
       const start = () => { if (motion && !running && inView && !document.hidden) { running = true; requestAnimationFrame(loop); } };
       const stop = () => { running = false; };
       build();
@@ -2083,11 +2112,11 @@
       new IntersectionObserver((en) => { inView = en[0].isIntersecting; inView ? start() : stop(); }).observe(heroEl);
       document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
       const local = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-      heroEl.addEventListener('pointermove', (e) => { const [x, y] = local(e); if (!ptr.on) { ptr.x = x; ptr.y = y; } ptr.tx = x; ptr.ty = y; ptr.on = e.pointerType === 'mouse'; });
-      heroEl.addEventListener('pointerleave', () => { ptr.on = false; ptr.tx = ptr.ty = -9999; });
-      heroEl.addEventListener('pointerdown', (e) => { if (e.target.closest('a, button')) return; const [x, y] = local(e); waves.push({ x, y, r: 0, a: 1 }); if (waves.length > 4) waves.shift(); });
-      // one gentle ripple from the portrait once the hero has loaded, so people notice it is alive
-      setTimeout(() => { const v = $('#hero-visual'); if (!v) return; const a = v.getBoundingClientRect(), b = cv.getBoundingClientRect(); waves.push({ x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2, r: 0, a: 0.8 }); }, 2600);
+      heroEl.addEventListener('pointermove', (e) => { const [x, y] = local(e); if (ptr.a < 0.02) { ptr.x = x; ptr.y = y; } ptr.tx = x; ptr.ty = y; ptr.on = e.pointerType === 'mouse'; });
+      heroEl.addEventListener('pointerleave', () => { ptr.on = false; });
+      heroEl.addEventListener('pointerdown', (e) => { if (e.target.closest('a, button')) return; const [x, y] = local(e); waves.push({ x, y, r: 0, a: 1 }); if (waves.length > 3) waves.shift(); });
+      // one soft ripple from the portrait after load, so people notice the lines are alive
+      setTimeout(() => { const v = $('#hero-visual'); if (!v) return; const a = v.getBoundingClientRect(), b = cv.getBoundingClientRect(); waves.push({ x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2, r: 0, a: 0.9 }); }, 2200);
       start();
     })();
     /* ---------- Design philosophy: typewriter when it comes into view ---------- */
@@ -2980,6 +3009,7 @@
         b.appendChild(meta);
         if (it.video) b.insertAdjacentHTML('beforeend', '<span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span>');
         b.addEventListener('click', () => openLightbox(list, i, lbSocial));
+        b._it = it;
         return b;
       };
 
@@ -3005,8 +3035,10 @@
       } else {
         const homeMas = new Masonry(preview, 210);
         let homeCat = 'all';
+        let homeList = [];
         const renderHome = () => {
           const list = listFor(homeCat, '');
+          homeList = list;
           homeMas.clear();
           list.slice(0, 14).forEach((it, i) => homeMas.add(makeTile(it, i, list, i), it.h / it.w));
           wrapHome.classList.toggle('is-short', list.length <= 6);
@@ -3017,6 +3049,46 @@
           renderChips(chipsHome, homeCat, (slug) => { homeCat = slug; renderHome(); });
         };
         renderHome();
+
+        /* Living collage: the columns drift at different speeds while scrolling, and every few seconds
+           one design softly swaps for another of the same shape. Pauses on hover, off for reduced motion. */
+        if (motion) {
+          let seen = false, hover = false, timer = 0;
+          const drift = raf(() => {
+            const r = wrapHome.getBoundingClientRect(), vh = window.innerHeight;
+            if (r.bottom < 0 || r.top > vh) return;
+            const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+            const amp = window.innerWidth < 700 ? 18 : 42;
+            homeMas.cols && homeMas.cols.forEach((c, k) => { c.style.transform = `translate3d(0,${(-(k % 2 ? 1 - p : p) * amp).toFixed(1)}px,0)`; });
+          });
+          window.addEventListener('scroll', drift, { passive: true });
+          window.addEventListener('resize', drift);
+          new MutationObserver(drift).observe(preview, { childList: true });
+          drift();
+          const swap = () => {
+            if (!seen || hover || document.hidden || homeList.length <= 14) return;
+            const shown = new Set(homeMas.tiles.map(([tl]) => tl._it));
+            const box = wrapHome.getBoundingClientRect();
+            const cands = homeMas.tiles.filter(([tl]) => { const b = tl.getBoundingClientRect(); return tl.classList.contains('is-loaded') && b.top > box.top - 10 && b.bottom < box.top + Math.min(box.height, window.innerHeight) - 120 && !tl._it.video; });
+            if (!cands.length) return;
+            const pick = cands[Math.floor(Math.random() * cands.length)], old = pick[0], r0 = old._it.h / old._it.w;
+            const pool = homeList.filter((it) => !shown.has(it) && !it.video && Math.abs(it.h / it.w - r0) / r0 < 0.08);
+            if (!pool.length) return;
+            const it = pool[Math.floor(Math.random() * pool.length)], i = homeList.indexOf(it);
+            const nt = makeTile(it, i, homeList, 0);
+            nt.classList.remove('tile-new'); nt.classList.add('tile-swap'); nt.style.aspectRatio = old.style.aspectRatio;
+            const img = nt.querySelector('img');
+            if (img) img.loading = 'eager'; // it is still off the page, so lazy loading would never start
+            const go = () => { old.classList.add('tile-out'); setTimeout(() => { old.replaceWith(nt); pick[0] = nt; }, 450); };
+            if (img) { if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true }); }
+          };
+          new IntersectionObserver((en) => {
+            seen = en[0].isIntersecting;
+            clearInterval(timer); if (seen) timer = setInterval(swap, 4200);
+          }, { threshold: 0.25 }).observe(wrapHome);
+          wrapHome.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+          wrapHome.addEventListener('pointerleave', () => { hover = false; });
+        }
       }
 
       /* Full gallery */
