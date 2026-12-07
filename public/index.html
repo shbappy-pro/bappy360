@@ -1076,38 +1076,37 @@
     html.motion .cos-row.rev .cos-track { animation-direction: reverse; animation-duration: 52s; }
     .cos-row:hover .cos-track { animation-play-state: paused; }
 
-    /* ---------- Social: "warp" fly-through of the designs ---------- */
-    .soc-preview.is-warp { max-height: none; overflow: visible; }
-    .soc-preview.is-warp #soc-preview { display: none; }
-    .soc-preview.is-warp .soc-fade { position: static; height: auto; padding: 26px 0 0; background: none; }
-    .warp { position: relative; height: clamp(520px, 80vh, 780px); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; isolation: isolate; background: radial-gradient(110% 85% at 50% 50%, var(--muted) 0%, var(--bg-2) 72%); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-    .warp-stage { position: absolute; inset: 0; perspective: 900px; }
-    .warp-card { position: absolute; left: 50%; top: 50%; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--muted); cursor: pointer; will-change: transform, opacity; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
-    :root[data-theme="light"] .warp-card { box-shadow: 0 18px 44px rgba(0, 0, 0, .16); }
-    .warp-card img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
-    .warp-card img.ok { opacity: 1; }
-    .warp-card.hov { outline: 2px solid var(--lime); outline-offset: 3px; }
-    .warp-card:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
-    .warp-lines { position: absolute; inset: -20%; z-index: 0; pointer-events: none; opacity: 0;
-      background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 2.2deg, rgba(200, 255, 0, .13) 2.4deg 2.6deg);
-      -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 12%, #000 62%); mask-image: radial-gradient(circle at 50% 50%, transparent 12%, #000 62%); }
-    .warp::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(120% 100% at 50% 50%, transparent 55%, var(--bg-2) 100%); }
-    .warp-hud { position: absolute; inset: auto 0 0 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 48px 20px 18px; pointer-events: none; background: linear-gradient(transparent, var(--bg-2) 70%); }
-    .warp-hud > * { pointer-events: auto; }
-    .warp-top { position: absolute; top: 0; left: 0; right: 0; padding: 18px 20px 40px; background: linear-gradient(var(--bg-2) 30%, transparent); z-index: 2; display: flex; justify-content: space-between; gap: 12px; pointer-events: none; font: 500 11.5px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted-fg); }
-    .warp-top b { color: var(--accent-text); font-weight: 600; }
-    .warp-go { display: grid; place-items: center; align-content: center; gap: 2px; width: 78px; height: 78px; flex: none; border: 1.5px solid var(--lime); border-radius: 50%; background: rgba(16, 16, 16, .72); color: #f0f0f0; font: 700 13px/1 var(--font-display); letter-spacing: .08em; cursor: pointer; touch-action: none; transition: transform .25s var(--ease), background .25s, color .25s; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-    .warp-go small { font: 500 9.5px/1 var(--font-mono); letter-spacing: .16em; color: #9a9a9a; }
-    .warp-go.is-on { transform: scale(.92); background: var(--lime); color: #101010; }
-    .warp-go.is-on small { color: #101010; }
-    .warp-hint { flex: 1; min-width: 0; text-align: center; font-size: 14px; color: var(--muted-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .warp-hint b { color: var(--ink); font-weight: 600; }
-    .warp-n { flex: none; min-width: 78px; text-align: right; font: 500 13px/1.3 var(--font-mono); color: var(--muted-fg); }
-    .warp-n b { display: block; font: 600 24px/1 var(--font-display); color: var(--ink); letter-spacing: -0.02em; }
+    /* ---------- Social: spotlight reel (a 3D carousel of the designs) ---------- */
+    .soc-preview.is-r3 { max-height: none; overflow: visible; }
+    .soc-preview.is-r3 #soc-preview { display: none; }
+    .soc-preview.is-r3 .soc-fade { position: static; height: auto; padding: 22px 0 0; background: none; }
+    .r3-stage { position: relative; height: clamp(440px, 64vh, 620px); perspective: 1700px; overflow: hidden; touch-action: pan-y; outline: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+    .r3-card { position: absolute; left: 50%; top: 50%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--muted); cursor: pointer;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, .45); transition: transform .95s var(--ease), opacity .7s ease, filter .7s ease; will-change: transform; }
+    :root[data-theme="light"] .r3-card { box-shadow: 0 22px 50px rgba(0, 0, 0, .16); }
+    .r3-card img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
+    .r3-card img.ok { opacity: 1; }
+    .r3-card:not(.is-c) { filter: brightness(.5) saturate(.8); }
+    :root[data-theme="light"] .r3-card:not(.is-c) { filter: brightness(.82) saturate(.7); }
+    .r3-card:not(.is-c):hover { filter: brightness(.75); }
+    .r3-card.is-c { cursor: zoom-in; }
+    .r3-card:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+    .r3-bar { display: flex; align-items: center; gap: 14px; max-width: 760px; margin: 18px auto 0; }
+    .r3-cap { flex: 1; min-width: 0; margin: 0; text-align: center; }
+    .r3-cap b { display: block; font: 600 17px/1.35 var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .r3-cap span { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .r3-btn { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border: 1px solid var(--border-2); border-radius: 50%; background: var(--muted); color: var(--ink); cursor: pointer; transition: border-color .25s, background .25s, color .25s; }
+    .r3-btn:hover { border-color: var(--lime); background: var(--lime); color: #101010; }
+    .r3-btn svg { width: 18px; height: 18px; }
+    .r3-prog { position: relative; height: 2px; max-width: 240px; margin: 14px auto 0; border-radius: 2px; background: var(--border-2); overflow: hidden; }
+    .r3-prog i { position: absolute; inset: 0; background: var(--lime); transform-origin: left; transform: scaleX(0); }
+    .r3-prog i.run { animation: r3prog var(--r3t, 3.8s) linear forwards; }
+    .reel3d.is-paused .r3-prog i { animation-play-state: paused; }
+    @keyframes r3prog { to { transform: scaleX(1); } }
+    .r3-n { font: 500 12.5px/1 var(--font-mono); color: var(--muted-fg); text-align: center; margin-top: 10px; }
     @media (max-width: 699px) {
-      .warp { height: clamp(440px, 72vh, 560px); border-radius: 18px; }
-      .warp-hint { display: none; }
-      .warp-go { width: 66px; height: 66px; }
+      .r3-stage { height: clamp(380px, 60vh, 480px); }
       .cos li { min-width: 210px; padding: 12px 20px 12px 12px; }
       .cos-mk { width: 40px; height: 40px; font-size: 14px; }
     }
@@ -1730,15 +1729,15 @@
         <p class="demo-note" id="soc-demo" hidden>Sample preview.</p>
         <div class="soc-chips" id="soc-chips" role="group" aria-label="Filter social media designs" data-reveal></div>
         <div class="soc-preview" id="soc-preview-wrap">
-          <div class="warp" id="warp" hidden>
-            <div class="warp-lines" aria-hidden="true"></div>
-            <div class="warp-stage" id="warp-stage"></div>
-            <div class="warp-top" aria-hidden="true"><span>Fly through the <b>archive</b></span><span>Scroll to fly</span></div>
-            <div class="warp-hud">
-              <button type="button" class="warp-go" id="warp-go" aria-label="Hold to fly faster through the designs">WARP<small>HOLD</small></button>
-              <p class="warp-hint" id="warp-hint" aria-live="polite">Hold <b>Warp</b> (or W) to speed up · hover a design to slow down · click to open</p>
-              <p class="warp-n"><b id="warp-n">0</b>designs seen</p>
+          <div class="reel3d" id="reel3d" hidden>
+            <div class="r3-stage" id="r3-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Social media designs. Use the arrow keys to browse."></div>
+            <div class="r3-bar">
+              <button type="button" class="r3-btn" id="r3-prev" aria-label="Previous design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <p class="r3-cap" id="r3-cap" aria-live="polite"><b></b><span></span></p>
+              <button type="button" class="r3-btn" id="r3-next" aria-label="Next design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
             </div>
+            <div class="r3-prog" aria-hidden="true"><i id="r3-prog"></i></div>
+            <p class="r3-n" id="r3-n" aria-hidden="true"></p>
           </div>
           <div class="masonry" id="soc-preview"></div>
           <div class="soc-fade">
@@ -2552,9 +2551,8 @@
       }
     }
 
-    /* ---------- Hero: "liquid lens" (WebGL2). Slow, domain-warped contour lines with film grain and a soft lime aurora;
-       a glass lens follows the cursor, magnifying and splitting the lines into colour. Click sends a ripple.
-       Falls back to the 2D contour lines below if WebGL2 is missing. ---------- */
+    /* ---------- Hero: one living aura behind the portrait (WebGL2). Its edge breathes, a rim of light travels round it,
+       it leans a little toward the cursor, and a click sends one soft ring. Nothing is drawn without WebGL2. ---------- */
     (() => {
       const cv = $('#hero-field'), heroEl = $('.hero');
       if (!cv || !heroEl) return;
@@ -2584,53 +2582,34 @@ float snoise(vec3 v){
   vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0); m = m * m;
   return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
 }
-float field(vec2 p){
-  vec2 q = p * 0.0019; float t = uT;
-  float wn = snoise(vec3(q * 0.8, t * 0.025));
-  q += vec2(cos(wn * 3.1), sin(wn * 3.1)) * wn * 0.5;
-  float f = snoise(vec3(q, t * 0.04));
-  for (int i = 0; i < 3; i++) { vec4 r = uW[i]; if (r.w <= 0.0) continue; float age = uT - r.z; float d = length(p - r.xy) - age * 240.0; f += r.w * exp(-age * 0.9) * 0.22 * exp(-d * d / 2200.0); }
-  return f;
-}
-float iso(float f, out float hot){ float L = f * 6.5; float k = floor(L + 0.5); hot = step(0.5, 1.0 - abs(mod(k, 3.0) - 1.0)); float d = abs(L - k); float aa = fwidth(L); return 1.0 - smoothstep(0.0, aa * 1.25, d); }
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main(){
   vec2 p = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
   vec3 ink = mix(vec3(1.0), vec3(0.0), uLight), lime = mix(vec3(0.784, 1.0, 0.0), vec3(0.435, 0.588, 0.0), uLight);
-  vec2 d = p - uM; float r = length(d); float R = uR; float k = clamp(r / R, 0.0, 1.0); vec2 dir = r > 0.0 ? d / r : vec2(0.0);
-  float inL = uLens * (1.0 - smoothstep(R - 1.2, R + 1.2, r));
-  vec3 col = vec3(0.0); float a = 0.0; float hot;
-  if (inL > 0.001) {
-    vec2 sp = uM + d * (0.52 + 0.38 * k * k);
-    float h1, h2, h3;
-    float lr = iso(field(sp + dir * 5.0 * k), h1), lg = iso(field(sp), h2), lb = iso(field(sp - dir * 5.0 * k), h3);
-    vec3 c = vec3(lr, lg, lb);
-    vec3 tint = mix(ink * 0.55, lime, h2);
-    col = c * tint * 0.85 + lime * 0.035; a = max(max(c.r, c.g), c.b) * 0.85 + 0.035;
-    // inner edge shade and rim light
-    float edge = smoothstep(0.72, 1.0, k); a += edge * 0.10 * (1.0 - uLight) ; 
-    float rim = exp(-pow((r - R + 1.0) / 1.3, 2.0)); float spec = 0.35 + 0.65 * max(0.0, dot(dir, normalize(vec2(-0.55, -0.85))));
-    col += ink * rim * 0.55 * spec; a += rim * 0.55 * spec;
-    float glint = exp(-pow(length(d / R - vec2(-0.42, -0.5)) / 0.16, 2.0)); col += ink * glint * 0.10; a += glint * 0.10;
-    col *= inL; a *= inL;
-  }
-  float out_ = 1.0 - inL;
-  if (out_ > 0.001) {
-    float f = field(p); float l = iso(f, hot);
-    float near = uLens * exp(-max(r - R, 0.0) / 90.0);
-    float la = mix(mix(0.034, 0.05, uLight), mix(0.12, 0.17, uLight), hot) + near * 0.10;
-    vec3 lc = mix(ink, lime, max(hot, near * 0.7));
-    col += lc * l * la * out_; a += l * la * out_;
-    float halo = uLens * exp(-pow(max(r - R, 0.0) / 46.0, 1.4)) * 0.05; col += lime * halo * out_; a += halo * out_;
-  }
-  // slow lime aurora behind everything
-  vec2 b1 = uRes * vec2(0.72 + 0.08 * sin(uT * 0.07), 0.42 + 0.10 * cos(uT * 0.05));
-  vec2 b2 = uRes * vec2(0.30 + 0.10 * cos(uT * 0.06), 0.75 + 0.06 * sin(uT * 0.08));
-  float au = exp(-dot(p - b1, p - b1) / (uRes.x * uRes.x * 0.06)) * 0.06 + exp(-dot(p - b2, p - b2) / (uRes.x * uRes.x * 0.05)) * 0.035;
-  au *= (1.0 - uLight * 0.5); col += lime * au; a += au;
+  // One soft, living aura behind the portrait: an organic edge that breathes, a rim of light that slowly travels round it.
+  vec2 d = p - uM; float r = length(d); float R = uR; vec2 dir = r > 0.0 ? d / r : vec2(1.0, 0.0);
+  float ang = atan(dir.y, dir.x);
+  float w = snoise(vec3(dir * 0.85, uT * 0.11)) * 0.075 + snoise(vec3(dir * 1.9, uT * 0.16 + 4.0)) * 0.03;
+  float Re = R * (1.0 + w + 0.018 * sin(uT * 0.7));
+  float e = r - Re;
+  float inside = 1.0 - smoothstep(-1.2, 1.2, e);
+  float k = clamp(r / Re, 0.0, 1.0);
+  float sweep = 0.35 + 0.65 * pow(0.5 + 0.5 * cos(ang - uT * 0.28), 2.0);
+  vec3 col = vec3(0.0); float a = 0.0;
+  // fill: dark core that warms into lime near the edge
+  float fa = inside * (0.05 + 0.26 * pow(k, 5.0) * (0.6 + 0.4 * sweep)) * (1.0 - uLight * 0.35);
+  col += lime * fa; a += fa;
+  // crisp rim of light
+  float rim = exp(-pow(e / 1.6, 2.0)) * (0.25 + 0.6 * sweep);
+  col += mix(lime, ink, 0.25) * rim; a += rim;
+  // soft bloom outside the edge
+  float bloom = (1.0 - inside) * exp(-max(e, 0.0) / (R * 0.32)) * 0.13 * (0.5 + 0.5 * sweep) * (1.0 - uLight * 0.4);
+  col += lime * bloom; a += bloom;
+  // a click sends one soft ring out of the aura
+  for (int i = 0; i < 3; i++) { vec4 q = uW[i]; if (q.w <= 0.0) continue; float age = uT - q.z; float rr = length(p - q.xy) - age * 260.0; float ring = exp(-rr * rr / 60.0) * exp(-age * 1.1) * 0.35; col += lime * ring; a += ring; }
   // fine film grain
-  float gr = (hash(floor(p * uDpr) + fract(uT * 7.0) * 100.0) - 0.5) * 0.035 * (1.0 - uLight * 0.6); col += ink * max(gr, 0.0); a += abs(gr) * 0.5;
-  o = vec4(col, clamp(a, 0.0, 1.0)) * uIn;
+  float gr = (hash(floor(p * uDpr) + fract(uT * 7.0) * 100.0) - 0.5) * 0.03 * (1.0 - uLight * 0.6); col += ink * max(gr, 0.0); a += abs(gr) * 0.5;
+  o = vec4(col, clamp(a, 0.0, 1.0)) * uIn * uLens;
 }`;
       const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
       let prog;
@@ -2649,18 +2628,20 @@ void main(){
       let DPR = Math.min(window.devicePixelRatio || 1, 1) * (weak ? 0.6 : 0.8);
       let W = 0, H = 0, running = false, inView = true, last = 0, fade = 0;
       const t0 = performance.now();
-      const lens = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, a: 0, user: 0, R: 150 };
+      const lens = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, mx: 0, my: 0, a: 0, user: 0, R: 150 };
       const waves = [];
       const size = () => {
         const r = heroEl.getBoundingClientRect(); W = Math.round(r.width); H = Math.round(r.height);
         cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); gl.viewport(0, 0, cv.width, cv.height);
-        lens.R = W < 700 ? 96 : W < 1100 ? 124 : 150;
-        if (!lens.x) { lens.x = lens.tx = W * 0.62; lens.y = lens.ty = H * 0.42; }
+        const vis = $('#hero-visual');
+        const vr = vis ? vis.getBoundingClientRect().width : Math.min(W, 500);
+        lens.R = vr * 0.43;
+        if (!lens.x) { const [x, y] = idlePath(0); lens.x = lens.tx = x; lens.y = lens.ty = y; }
       };
-      const idlePath = (t) => { const v = $('#hero-visual'); let cx = W * 0.62, cy = H * 0.45; if (v) { const a = v.getBoundingClientRect(), b = cv.getBoundingClientRect(); cx = a.left - b.left + a.width * 0.1; cy = a.top - b.top + a.height * 0.55; } return [cx + Math.sin(t * 0.23) * W * 0.12, cy + Math.sin(t * 0.31 + 1) * H * 0.14]; };
+      const idlePath = (t) => { const v = $('#hero-visual'); let cx = W * 0.7, cy = H * 0.47; if (v) { const a = v.getBoundingClientRect(), b = cv.getBoundingClientRect(); cx = a.left - b.left + a.width * 0.5; cy = a.top - b.top + a.height * 0.5; } return [cx + Math.sin(t * 0.21) * 10, cy + Math.cos(t * 0.17) * 8]; };
       const frame = (now) => {
         const t = (now - t0) / 1000;
-        if (performance.now() - lens.user > 2600) { const [x, y] = idlePath(t); lens.tx = x; lens.ty = y; }
+        { const [x, y] = idlePath(t); const lean = performance.now() - lens.user < 2600 ? 0.14 : 0; lens.tx = x + (lens.mx - x) * lean; lens.ty = y + (lens.my - y) * lean; }
         // spring toward the target: a liquid, slightly elastic follow
         lens.vx = (lens.vx + (lens.tx - lens.x) * 0.045) * 0.78; lens.vy = (lens.vy + (lens.ty - lens.y) * 0.045) * 0.78;
         lens.x += lens.vx; lens.y += lens.vy;
@@ -2671,7 +2652,7 @@ void main(){
         while (waves.length && t - waves[0].t > 5) waves.shift();
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
         gl.uniform2f(U.uRes, W, H); gl.uniform1f(U.uT, t); gl.uniform1f(U.uDpr, DPR);
-        gl.uniform1f(U.uLens, lens.a); gl.uniform1f(U.uR, lens.R * (1 + speed * 0.08)); gl.uniform1f(U.uLight, html.dataset.theme === 'light' ? 1 : 0);
+        gl.uniform1f(U.uLens, lens.a); gl.uniform1f(U.uR, lens.R * (1 + speed * 0.04)); gl.uniform1f(U.uLight, html.dataset.theme === 'light' ? 1 : 0);
         gl.uniform1f(U.uIn, motion ? fade : 1); gl.uniform2f(U.uM, lens.x, lens.y); gl.uniform4fv(U.uW, flat);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         return t;
@@ -2697,7 +2678,7 @@ void main(){
       new IntersectionObserver((en) => { inView = en[0].isIntersecting; inView ? start() : stop(); }).observe(heroEl);
       document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
       const local = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-      heroEl.addEventListener('pointermove', (e) => { const [x, y] = local(e); lens.tx = x; lens.ty = y; lens.user = performance.now(); });
+      heroEl.addEventListener('pointermove', (e) => { const [x, y] = local(e); lens.mx = x; lens.my = y; lens.user = performance.now(); });
       heroEl.addEventListener('pointerdown', (e) => { if (e.target.closest('a, button')) return; const [x, y] = local(e); waves.push({ x, y, t: (performance.now() - t0) / 1000 }); if (waves.length > 3) waves.shift(); });
       start();
     })();
@@ -2705,7 +2686,7 @@ void main(){
     /* ---------- Hero: calm topographic contour lines (they drift slowly, swell around the cursor, a click sends a soft ripple) ---------- */
     (() => {
       const cv = $('#hero-field'), heroEl = $('.hero');
-      if (!cv || !heroEl || !cv.getContext || cv.dataset.gl) return;
+      if (true) return; // the old contour-line fallback is retired: the aura is WebGL-only
       const ctx = cv.getContext('2d');
       if (!ctx) return;
       const DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -3756,90 +3737,96 @@ void main(){
         };
         renderHome();
 
-        /* Warp: designs fly towards the viewer through a 3D tunnel. Scrolling or holding Warp speeds it up,
-           hovering slows it down, clicking opens the design. Only runs while on screen; the collage stays
-           as the fallback for reduced motion. */
-        const warp = $('#warp');
-        if (motion && warp && designs.length > 8) {
-          wrapHome.classList.add('is-warp'); warp.hidden = false;
-          const stage = $('#warp-stage'), go = $('#warp-go'), hint = $('#warp-hint'), nEl = $('#warp-n'), lines = $('.warp-lines', warp);
-          const hint0 = hint.innerHTML;
-          const small = window.innerWidth < 700;
-          const N = small ? 12 : 20, FAR = -3400, NEAR = 560, CW = small ? 150 : 210;
-          let pool = homeList.length ? homeList : designs, pi = 0, seenN = 0;
-          let W = 0, H = 0;
-          const measure = () => { W = warp.clientWidth; H = warp.clientHeight; };
-          measure(); window.addEventListener('resize', measure);
-          const cards = [];
-          const place = (c, z) => {
-            const it = pool[pi % pool.length]; pi++;
-            c.it = it; c.z = z;
-            const a = Math.random() * Math.PI * 2, r = 0.34 + Math.random() * 0.66;
-            c.x = Math.cos(a) * r; c.y = Math.sin(a) * r;
-            const ratio = Math.min(1.5, Math.max(0.6, it.h / it.w));
-            const w = CW * (0.85 + Math.random() * 0.3), h = w * ratio;
-            const el = c.el;
+        /* Spotlight reel: one design at a time in the centre, its neighbours angled away on either side.
+           It moves on by itself every few seconds (paused on hover, while a design is open, or off screen),
+           and visitors can go back and forth with the arrows, a swipe, the keyboard or a click on a side card. */
+        const r3 = $('#reel3d');
+        if (motion && r3 && designs.length > 4) {
+          wrapHome.classList.add('is-r3'); r3.hidden = false;
+          const stage = $('#r3-stage'), cap = $('#r3-cap'), nEl = $('#r3-n'), prog = $('#r3-prog');
+          const STEP = 3800;
+          let pool = homeList.length ? homeList : designs, cur = 0, H = 0, small = false;
+          const els = new Map();
+          const wrapI = (i) => ((i % pool.length) + pool.length) % pool.length;
+          const measure = () => { H = stage.clientHeight; small = window.innerWidth < 700; };
+          const pos = (o) => {
+            const a = Math.abs(o), sg = Math.sign(o), h = H * (small ? 0.74 : 0.82);
+            const x = a === 0 ? 0 : sg * (h * (small ? 0.5 : 0.58) + (a - 1) * h * (small ? 0.3 : 0.36));
+            const z = a === 0 ? 0 : -160 - (a - 1) * 120;
+            return 'translate3d(' + x.toFixed(0) + 'px,0,' + z + 'px) rotateY(' + (-sg * Math.min(a, 2) * 16) + 'deg) scale(' + (a === 0 ? 1 : 0.86) + ')';
+          };
+          const size = (el, it) => {
+            const h = H * (small ? 0.74 : 0.82), w = h * Math.min(1.35, Math.max(0.64, it.w / it.h));
             el.style.width = w.toFixed(0) + 'px'; el.style.height = h.toFixed(0) + 'px';
             el.style.marginLeft = (-w / 2).toFixed(0) + 'px'; el.style.marginTop = (-h / 2).toFixed(0) + 'px';
-            el.setAttribute('aria-label', 'Open ' + label(it));
-            c.img.classList.remove('ok'); c.ok = false;
-            c.img.alt = label(it) + ' by SH Bappy';
-            loadInto(c.img, sources(it.src, 480, it), () => {});
           };
-          for (let k = 0; k < N; k++) {
-            const el = document.createElement('button');
-            el.type = 'button'; el.className = 'warp-card'; el.tabIndex = -1;
+          const make = (idx) => {
+            const it = pool[idx];
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'r3-card'; b.tabIndex = -1;
+            b.setAttribute('aria-label', 'Open ' + label(it));
             const img = document.createElement('img');
-            img.decoding = 'async'; img.draggable = false;
-            img.addEventListener('load', () => { img.classList.add('ok'); c.ok = true; });
-            el.appendChild(img); stage.appendChild(el);
-            const c = { el, img, x: 0, y: 0, z: 0, it: null };
-            el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') { hov = c; el.classList.add('hov'); hint.innerHTML = '<b>' + label(c.it).replace(/</g, '&lt;') + '</b> · click to open'; } });
-            el.addEventListener('pointerleave', () => { if (hov === c) { hov = null; hint.innerHTML = hint0; } el.classList.remove('hov'); });
-            el.addEventListener('click', () => { const i = pool.indexOf(c.it); openLightbox(pool, Math.max(0, i), lbSocial); });
-            cards.push(c);
-            place(c, FAR + (k / N) * (NEAR - 300 - FAR));
-          }
-          let hov = null, boost = false, scrollKick = 0, speed = 240, on = false, last = 0, lastY = window.scrollY, mx = 0, my = 0, ox = 0, oy = 0;
-          onHome = (list) => { pool = list.length ? list : designs; pi = 0; cards.forEach((c, k) => place(c, FAR + (k / N) * (NEAR - 300 - FAR))); };
-          const frame = (now) => {
-            if (!on) return;
-            const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-            const open = lb && lb.open;
-            const target = open ? 0 : hov ? 30 : boost ? 2600 : 240 + scrollKick;
-            speed += (target - speed) * Math.min(1, dt * (boost ? 3 : 5));
-            scrollKick *= Math.pow(0.04, dt);
-            ox += (mx - ox) * Math.min(1, dt * 3); oy += (my - oy) * Math.min(1, dt * 3);
-            stage.style.perspectiveOrigin = (50 + ox * 10).toFixed(2) + '% ' + (50 + oy * 10).toFixed(2) + '%';
-            lines.style.opacity = Math.min(1, Math.max(0, (speed - 500) / 1600)).toFixed(3);
-            const sx = W * 0.62, sy = H * 0.5;
-            for (const c of cards) {
-              c.z += speed * dt;
-              if (c.z > NEAR) { place(c, FAR + Math.random() * 200); seenN++; }
-              const fin = Math.min(1, (c.z - FAR) / 700), fout = Math.min(1, (NEAR - c.z) / 320);
-              c.el.style.opacity = c.ok ? Math.max(0, Math.min(fin, fout)).toFixed(3) : '0';
-              c.el.style.transform = 'translate3d(' + (c.x * sx).toFixed(1) + 'px,' + (c.y * sy).toFixed(1) + 'px,' + c.z.toFixed(1) + 'px)';
-              c.el.style.zIndex = String(Math.round(c.z + 4000));
-            }
-            nEl.textContent = fmt(seenN);
-            requestAnimationFrame(frame);
+            img.alt = label(it) + ' by SH Bappy'; img.decoding = 'async'; img.draggable = false;
+            img.addEventListener('load', () => img.classList.add('ok'));
+            b.appendChild(img);
+            loadInto(img, sources(it.src, 720, it), () => {});
+            b.addEventListener('click', () => {
+              if (dragged) return;
+              const o = b._o;
+              if (o === 0) openLightbox(pool, idx, lbSocial); else go(o, true);
+            });
+            size(b, it);
+            stage.appendChild(b);
+            return b;
           };
-          const start = () => { if (on || document.hidden) return; on = true; last = 0; requestAnimationFrame(frame); };
-          const stop = () => { on = false; };
-          new IntersectionObserver((en) => { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.05 }).observe(warp);
-          document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (warp.getBoundingClientRect().bottom > 0 && warp.getBoundingClientRect().top < window.innerHeight) start(); });
-          window.addEventListener('scroll', () => { const y = window.scrollY, d = Math.abs(y - lastY); lastY = y; if (on) scrollKick = Math.min(1800, scrollKick + d * 9); }, { passive: true });
-          warp.addEventListener('pointermove', (e) => { const r = warp.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5; });
-          warp.addEventListener('pointerleave', () => { mx = 0; my = 0; });
-          const setBoost = (v) => { boost = v; go.classList.toggle('is-on', v); };
-          go.addEventListener('pointerdown', (e) => { e.preventDefault(); go.setPointerCapture?.(e.pointerId); setBoost(true); });
-          ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => go.addEventListener(t, () => setBoost(false)));
-          go.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setBoost(true); } });
-          go.addEventListener('keyup', () => setBoost(false));
-          go.addEventListener('blur', () => setBoost(false));
-          go.addEventListener('contextmenu', (e) => e.preventDefault());
-          document.addEventListener('keydown', (e) => { if ((e.key === 'w' || e.key === 'W') && on && !e.repeat && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') && !document.activeElement?.isContentEditable) setBoost(true); });
-          document.addEventListener('keyup', (e) => { if (e.key === 'w' || e.key === 'W') setBoost(false); });
+          const layout = (instant) => {
+            const span = Math.min(small ? 2 : 4, Math.floor((pool.length - 1) / 2));
+            const want = new Map();
+            for (let o = -span; o <= span; o++) want.set(wrapI(cur + o), o);
+            els.forEach((el, idx) => { if (!want.has(idx)) { el.style.opacity = '0'; setTimeout(() => el.remove(), 700); els.delete(idx); } });
+            want.forEach((o, idx) => {
+              let el = els.get(idx);
+              const fresh = !el;
+              if (fresh) { el = make(idx); els.set(idx, el); el.style.transition = 'none'; el.style.opacity = '0'; el.style.transform = pos(o + Math.sign(o || 1)); }
+              el._o = o;
+              const apply = () => {
+                el.style.transform = pos(o);
+                el.style.opacity = Math.abs(o) > (small ? 1 : 3) ? '0' : '1';
+                el.style.zIndex = String(20 - Math.abs(o));
+                el.classList.toggle('is-c', o === 0);
+                el.tabIndex = o === 0 ? 0 : -1;
+              };
+              if (fresh && !instant) { void el.offsetWidth; el.style.transition = ''; apply(); }
+              else { if (instant) el.style.transition = 'none'; apply(); if (instant) { void el.offsetWidth; el.style.transition = ''; } }
+            });
+            const it = pool[cur];
+            cap.firstChild.textContent = label(it);
+            cap.lastChild.textContent = sub(it) || (catName[it.cat] || 'Social media');
+            nEl.textContent = String(cur + 1).padStart(2, '0') + ' / ' + fmt(pool.length);
+          };
+          // autoplay
+          let seen = false, hovering = false, holdUntil = 0, timer = 0;
+          const paused = () => !seen || hovering || document.hidden || (lb && lb.open) || performance.now() < holdUntil;
+          const restartProg = () => { prog.classList.remove('run'); void prog.offsetWidth; if (!paused()) prog.classList.add('run'); r3.style.setProperty('--r3t', STEP + 'ms'); };
+          const tick = () => { clearTimeout(timer); timer = setTimeout(() => { if (!paused()) { cur = wrapI(cur + 1); layout(); } restartProg(); tick(); }, STEP); };
+          const go = (d, user) => { cur = wrapI(cur + d); layout(); if (user) holdUntil = performance.now() + 5000; restartProg(); tick(); };
+          const syncPause = () => r3.classList.toggle('is-paused', paused());
+          $('#r3-prev').addEventListener('click', () => go(-1, true));
+          $('#r3-next').addEventListener('click', () => go(1, true));
+          stage.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1, true); } else if (e.key === 'ArrowRight') { e.preventDefault(); go(1, true); } else if (e.key === 'Enter' && e.target === stage) openLightbox(pool, cur, lbSocial); });
+          r3.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; syncPause(); } });
+          r3.addEventListener('pointerleave', () => { hovering = false; syncPause(); });
+          // swipe / drag
+          let sx = 0, sy = 0, down = false, dragged = false;
+          stage.addEventListener('pointerdown', (e) => { down = true; dragged = false; sx = e.clientX; sy = e.clientY; });
+          stage.addEventListener('pointermove', (e) => { if (down && Math.abs(e.clientX - sx) > 8 && Math.abs(e.clientX - sx) > Math.abs(e.clientY - sy)) dragged = true; });
+          window.addEventListener('pointerup', (e) => { if (!down) return; down = false; const dx = e.clientX - sx; if (dragged && Math.abs(dx) > 40) go(dx < 0 ? 1 : -1, true); setTimeout(() => { dragged = false; }, 0); });
+          new IntersectionObserver((en) => { seen = en[0].isIntersecting; syncPause(); if (seen) restartProg(); }, { threshold: 0.35 }).observe(stage);
+          document.addEventListener('visibilitychange', syncPause);
+          window.addEventListener('resize', raf(() => { measure(); els.forEach((el, idx) => size(el, pool[idx])); layout(true); }));
+          onHome = (list) => { pool = list.length ? list : designs; cur = 0; els.forEach((el) => el.remove()); els.clear(); layout(true); restartProg(); };
+          measure(); layout(true); tick();
+          setInterval(syncPause, 1000);
         }
 
         /* Living collage: the columns drift at different speeds while scrolling, and every few seconds
