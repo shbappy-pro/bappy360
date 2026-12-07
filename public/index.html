@@ -1051,6 +1051,67 @@
     .soc-preview.is-short { max-height: none; }
     .soc-preview.is-short .soc-fade { position: static; height: auto; padding: 28px 0 0; background: none; }
 
+    /* ---------- About: statement that fills word by word while scrolling ---------- */
+    .about-stmt { max-width: 36em; margin: 28px 0 48px; font-family: var(--font-display); font-size: clamp(19px, 2vw, 26px); line-height: 1.45; font-weight: 400; letter-spacing: -0.02em; text-wrap: pretty; }
+    .about-stmt .w { color: var(--ink); transition: color .35s, opacity .35s; }
+    html.motion .about-stmt.is-live .w { opacity: .22; }
+    html.motion .about-stmt.is-live .w.on { opacity: 1; }
+    .about-stmt .st-hl.on, .about-stmt:not(.is-live) .st-hl { color: var(--accent-text); }
+
+    /* ---------- Companies: two rows sliding in opposite directions ---------- */
+    .cos { padding: clamp(56px, 7vw, 88px) 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; }
+    .cos-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 34px; }
+    .cos-title { margin: 6px 0 0; font-size: clamp(26px, 3vw, 38px); font-weight: 500; letter-spacing: -0.02em; }
+    .cos-note { margin: 0; color: var(--muted-fg); font-size: 15px; }
+    .cos-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .cos-row + .cos-row { margin-top: 14px; }
+    .cos-track { display: flex; width: max-content; }
+    .cos ul { display: flex; gap: 14px; margin: 0; padding: 0 14px 0 0; list-style: none; }
+    .cos li { display: flex; align-items: center; gap: 14px; min-width: 250px; padding: 14px 26px 14px 14px; border: 1px solid var(--border-2); border-radius: 18px; background: var(--muted); white-space: nowrap; transition: border-color .3s, transform .4s var(--ease); }
+    .cos li:hover { border-color: var(--lime-35); transform: translateY(-3px); }
+    .cos-mk { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 13px; background: var(--lime-10); color: var(--accent-text); font: 600 16px/1 var(--font-display); letter-spacing: -0.02em; }
+    .cos li b { display: block; font: 600 17px/1.25 var(--font-display); letter-spacing: -0.01em; }
+    .cos li small { display: block; margin-top: 3px; color: var(--muted-fg); font-size: 13px; }
+    html.motion .cos-track { animation: marquee 46s linear infinite; }
+    html.motion .cos-row.rev .cos-track { animation-direction: reverse; animation-duration: 52s; }
+    .cos-row:hover .cos-track { animation-play-state: paused; }
+
+    /* ---------- Social: "warp" fly-through of the designs ---------- */
+    .soc-preview.is-warp { max-height: none; overflow: visible; }
+    .soc-preview.is-warp #soc-preview { display: none; }
+    .soc-preview.is-warp .soc-fade { position: static; height: auto; padding: 26px 0 0; background: none; }
+    .warp { position: relative; height: clamp(520px, 80vh, 780px); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; isolation: isolate; background: radial-gradient(110% 85% at 50% 50%, var(--muted) 0%, var(--bg-2) 72%); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .warp-stage { position: absolute; inset: 0; perspective: 900px; }
+    .warp-card { position: absolute; left: 50%; top: 50%; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--muted); cursor: pointer; will-change: transform, opacity; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+    :root[data-theme="light"] .warp-card { box-shadow: 0 18px 44px rgba(0, 0, 0, .16); }
+    .warp-card img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
+    .warp-card img.ok { opacity: 1; }
+    .warp-card.hov { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .warp-card:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .warp-lines { position: absolute; inset: -20%; z-index: 0; pointer-events: none; opacity: 0;
+      background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 2.2deg, rgba(200, 255, 0, .13) 2.4deg 2.6deg);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 12%, #000 62%); mask-image: radial-gradient(circle at 50% 50%, transparent 12%, #000 62%); }
+    .warp::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(120% 100% at 50% 50%, transparent 55%, var(--bg-2) 100%); }
+    .warp-hud { position: absolute; inset: auto 0 0 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 48px 20px 18px; pointer-events: none; background: linear-gradient(transparent, var(--bg-2) 70%); }
+    .warp-hud > * { pointer-events: auto; }
+    .warp-top { position: absolute; top: 0; left: 0; right: 0; padding: 18px 20px 40px; background: linear-gradient(var(--bg-2) 30%, transparent); z-index: 2; display: flex; justify-content: space-between; gap: 12px; pointer-events: none; font: 500 11.5px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted-fg); }
+    .warp-top b { color: var(--accent-text); font-weight: 600; }
+    .warp-go { display: grid; place-items: center; align-content: center; gap: 2px; width: 78px; height: 78px; flex: none; border: 1.5px solid var(--lime); border-radius: 50%; background: rgba(16, 16, 16, .72); color: #f0f0f0; font: 700 13px/1 var(--font-display); letter-spacing: .08em; cursor: pointer; touch-action: none; transition: transform .25s var(--ease), background .25s, color .25s; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .warp-go small { font: 500 9.5px/1 var(--font-mono); letter-spacing: .16em; color: #9a9a9a; }
+    .warp-go.is-on { transform: scale(.92); background: var(--lime); color: #101010; }
+    .warp-go.is-on small { color: #101010; }
+    .warp-hint { flex: 1; min-width: 0; text-align: center; font-size: 14px; color: var(--muted-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .warp-hint b { color: var(--ink); font-weight: 600; }
+    .warp-n { flex: none; min-width: 78px; text-align: right; font: 500 13px/1.3 var(--font-mono); color: var(--muted-fg); }
+    .warp-n b { display: block; font: 600 24px/1 var(--font-display); color: var(--ink); letter-spacing: -0.02em; }
+    @media (max-width: 699px) {
+      .warp { height: clamp(440px, 72vh, 560px); border-radius: 18px; }
+      .warp-hint { display: none; }
+      .warp-go { width: 66px; height: 66px; }
+      .cos li { min-width: 210px; padding: 12px 20px 12px 12px; }
+      .cos-mk { width: 40px; height: 40px; font-size: 14px; }
+    }
+
     /* =========================================================
        Full gallery (full-screen dialog) + lightbox
        ========================================================= */
@@ -1502,9 +1563,9 @@
           <div>
             <p class="eyebrow" data-reveal>About</p>
             <h2 class="section-title mask" id="about-title" data-reveal-mask><span>Designing with structure, delivering with purpose</span></h2>
-            <p class="section-intro" data-reveal>Motion and graphics designer specialising in branding and typography, currently leading motion and creative work for e-commerce and media brands.</p>
           </div>
         </div>
+        <p class="about-stmt" id="about-stmt">I'm Sahkil Hossen, a graphics and motion designer who turns brand ideas into <span class="st-hl">scroll-stopping social</span>, clear interfaces and <span class="st-hl">type-led identities</span>. <span class="st-hl">7+ years</span>, <span class="st-hl">500+ projects</span> and <span class="st-hl">1,000+ social designs</span> for e-commerce, media, healthcare and tech brands.</p>
 
         <div class="about-grid">
           <div class="about-text" data-reveal>
@@ -1577,6 +1638,16 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ================= COMPANIES ================= -->
+    <section class="cos" aria-labelledby="cos-title">
+      <div class="wrap cos-head">
+        <div><p class="eyebrow" data-reveal>Experience</p><h2 class="cos-title" id="cos-title" data-reveal>Teams I've designed with</h2></div>
+        <p class="cos-note" data-reveal>From e-commerce and media to healthcare and Shopify, since 2019.</p>
+      </div>
+      <div class="cos-row"><div class="cos-track"><ul role="list" aria-label="Companies"><li><span class="cos-mk" aria-hidden="true">Lu</span><span><b>Lubdok</b><small>E-commerce, Dhaka</small></span></li><li><span class="cos-mk" aria-hidden="true">TE</span><span><b>The ETC</b><small>Media agency, Chattogram</small></span></li><li><span class="cos-mk" aria-hidden="true">Nd</span><span><b>Noundesign</b><small>Digital agency, remote</small></span></li><li><span class="cos-mk" aria-hidden="true">CM</span><span><b>Chattagram Metropolitan Hospital</b><small>Healthcare</small></span></li><li><span class="cos-mk" aria-hidden="true">Am</span><span><b>Articmaze</b><small>Shopify agency</small></span></li><li><span class="cos-mk" aria-hidden="true">As</span><span><b>Alchemy Software</b><small>Envato marketplace</small></span></li><li><span class="cos-mk" aria-hidden="true">Ct</span><span><b>ChangetechBD</b><small>Web and branding</small></span></li></ul><ul role="list" aria-hidden="true"><li><span class="cos-mk" aria-hidden="true">Lu</span><span><b>Lubdok</b><small>E-commerce, Dhaka</small></span></li><li><span class="cos-mk" aria-hidden="true">TE</span><span><b>The ETC</b><small>Media agency, Chattogram</small></span></li><li><span class="cos-mk" aria-hidden="true">Nd</span><span><b>Noundesign</b><small>Digital agency, remote</small></span></li><li><span class="cos-mk" aria-hidden="true">CM</span><span><b>Chattagram Metropolitan Hospital</b><small>Healthcare</small></span></li><li><span class="cos-mk" aria-hidden="true">Am</span><span><b>Articmaze</b><small>Shopify agency</small></span></li><li><span class="cos-mk" aria-hidden="true">As</span><span><b>Alchemy Software</b><small>Envato marketplace</small></span></li><li><span class="cos-mk" aria-hidden="true">Ct</span><span><b>ChangetechBD</b><small>Web and branding</small></span></li></ul></div></div>
+      <div class="cos-row rev"><div class="cos-track"><ul role="list" aria-hidden="true"><li><span class="cos-mk" aria-hidden="true">Am</span><span><b>Articmaze</b><small>Shopify agency</small></span></li><li><span class="cos-mk" aria-hidden="true">As</span><span><b>Alchemy Software</b><small>Envato marketplace</small></span></li><li><span class="cos-mk" aria-hidden="true">Ct</span><span><b>ChangetechBD</b><small>Web and branding</small></span></li><li><span class="cos-mk" aria-hidden="true">Lu</span><span><b>Lubdok</b><small>E-commerce, Dhaka</small></span></li><li><span class="cos-mk" aria-hidden="true">TE</span><span><b>The ETC</b><small>Media agency, Chattogram</small></span></li><li><span class="cos-mk" aria-hidden="true">Nd</span><span><b>Noundesign</b><small>Digital agency, remote</small></span></li><li><span class="cos-mk" aria-hidden="true">CM</span><span><b>Chattagram Metropolitan Hospital</b><small>Healthcare</small></span></li></ul><ul role="list" aria-hidden="true"><li><span class="cos-mk" aria-hidden="true">Am</span><span><b>Articmaze</b><small>Shopify agency</small></span></li><li><span class="cos-mk" aria-hidden="true">As</span><span><b>Alchemy Software</b><small>Envato marketplace</small></span></li><li><span class="cos-mk" aria-hidden="true">Ct</span><span><b>ChangetechBD</b><small>Web and branding</small></span></li><li><span class="cos-mk" aria-hidden="true">Lu</span><span><b>Lubdok</b><small>E-commerce, Dhaka</small></span></li><li><span class="cos-mk" aria-hidden="true">TE</span><span><b>The ETC</b><small>Media agency, Chattogram</small></span></li><li><span class="cos-mk" aria-hidden="true">Nd</span><span><b>Noundesign</b><small>Digital agency, remote</small></span></li><li><span class="cos-mk" aria-hidden="true">CM</span><span><b>Chattagram Metropolitan Hospital</b><small>Healthcare</small></span></li></ul></div></div>
     </section>
 
     <!-- ================= UI/UX ================= -->
@@ -1659,6 +1730,16 @@
         <p class="demo-note" id="soc-demo" hidden>Sample preview.</p>
         <div class="soc-chips" id="soc-chips" role="group" aria-label="Filter social media designs" data-reveal></div>
         <div class="soc-preview" id="soc-preview-wrap">
+          <div class="warp" id="warp" hidden>
+            <div class="warp-lines" aria-hidden="true"></div>
+            <div class="warp-stage" id="warp-stage"></div>
+            <div class="warp-top" aria-hidden="true"><span>Fly through the <b>archive</b></span><span>Scroll to fly</span></div>
+            <div class="warp-hud">
+              <button type="button" class="warp-go" id="warp-go" aria-label="Hold to fly faster through the designs">WARP<small>HOLD</small></button>
+              <p class="warp-hint" id="warp-hint" aria-live="polite">Hold <b>Warp</b> (or W) to speed up · hover a design to slow down · click to open</p>
+              <p class="warp-n"><b id="warp-n">0</b>designs seen</p>
+            </div>
+          </div>
           <div class="masonry" id="soc-preview"></div>
           <div class="soc-fade">
             <a class="btn btn-lime" href="#gallery" id="soc-all">Browse all <span data-social-total>1,000+</span> designs
@@ -2366,6 +2447,42 @@
       });
     })();
 
+    /* About statement: words light up one by one as it scrolls through the screen */
+    (() => {
+      const st = $('#about-stmt');
+      if (!st || !motion) return;
+      const walk = (node) => {
+        [...node.childNodes].forEach((n) => {
+          if (n.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach((t) => {
+              if (!t) return;
+              if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+              const w = document.createElement('span'); w.className = 'w'; w.textContent = t; frag.appendChild(w);
+            });
+            n.replaceWith(frag);
+          } else if (n.nodeType === 1) {
+            if (n.classList.contains('st-hl')) { n.classList.add('w'); return; }
+            walk(n);
+          }
+        });
+      };
+      walk(st);
+      const words = $$('.w', st);
+      st.classList.add('is-live');
+      let lastN = -1;
+      const upd = raf(() => {
+        const r = st.getBoundingClientRect(), vh = window.innerHeight;
+        if (r.bottom < -50 || r.top > vh + 50) return;
+        const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+        const n = Math.round(p * words.length);
+        if (n === lastN) return; lastN = n;
+        words.forEach((w, i) => w.classList.toggle('on', i < n));
+      });
+      window.addEventListener('scroll', upd, { passive: true });
+      window.addEventListener('resize', upd);
+      upd();
+    })();
     /* ---------- Pause looping CSS animations in sections that are off screen ---------- */
     if (motion && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver((en) => en.forEach((e) => e.target.classList.toggle('anim-off', !e.isIntersecting)), { rootMargin: '120px 0px' });
@@ -3623,9 +3740,11 @@ void main(){
         const homeMas = new Masonry(preview, 210);
         let homeCat = 'all';
         let homeList = [];
+        let onHome = null;
         const renderHome = () => {
           const list = listFor(homeCat, '');
           homeList = list;
+          if (onHome) onHome(list);
           homeMas.clear();
           list.slice(0, 14).forEach((it, i) => homeMas.add(makeTile(it, i, list, i), it.h / it.w));
           wrapHome.classList.toggle('is-short', list.length <= 6);
@@ -3636,6 +3755,92 @@ void main(){
           renderChips(chipsHome, homeCat, (slug) => { homeCat = slug; renderHome(); });
         };
         renderHome();
+
+        /* Warp: designs fly towards the viewer through a 3D tunnel. Scrolling or holding Warp speeds it up,
+           hovering slows it down, clicking opens the design. Only runs while on screen; the collage stays
+           as the fallback for reduced motion. */
+        const warp = $('#warp');
+        if (motion && warp && designs.length > 8) {
+          wrapHome.classList.add('is-warp'); warp.hidden = false;
+          const stage = $('#warp-stage'), go = $('#warp-go'), hint = $('#warp-hint'), nEl = $('#warp-n'), lines = $('.warp-lines', warp);
+          const hint0 = hint.innerHTML;
+          const small = window.innerWidth < 700;
+          const N = small ? 12 : 20, FAR = -3400, NEAR = 560, CW = small ? 150 : 210;
+          let pool = homeList.length ? homeList : designs, pi = 0, seenN = 0;
+          let W = 0, H = 0;
+          const measure = () => { W = warp.clientWidth; H = warp.clientHeight; };
+          measure(); window.addEventListener('resize', measure);
+          const cards = [];
+          const place = (c, z) => {
+            const it = pool[pi % pool.length]; pi++;
+            c.it = it; c.z = z;
+            const a = Math.random() * Math.PI * 2, r = 0.34 + Math.random() * 0.66;
+            c.x = Math.cos(a) * r; c.y = Math.sin(a) * r;
+            const ratio = Math.min(1.5, Math.max(0.6, it.h / it.w));
+            const w = CW * (0.85 + Math.random() * 0.3), h = w * ratio;
+            const el = c.el;
+            el.style.width = w.toFixed(0) + 'px'; el.style.height = h.toFixed(0) + 'px';
+            el.style.marginLeft = (-w / 2).toFixed(0) + 'px'; el.style.marginTop = (-h / 2).toFixed(0) + 'px';
+            el.setAttribute('aria-label', 'Open ' + label(it));
+            c.img.classList.remove('ok'); c.ok = false;
+            c.img.alt = label(it) + ' by SH Bappy';
+            loadInto(c.img, sources(it.src, 480, it), () => {});
+          };
+          for (let k = 0; k < N; k++) {
+            const el = document.createElement('button');
+            el.type = 'button'; el.className = 'warp-card'; el.tabIndex = -1;
+            const img = document.createElement('img');
+            img.decoding = 'async'; img.draggable = false;
+            img.addEventListener('load', () => { img.classList.add('ok'); c.ok = true; });
+            el.appendChild(img); stage.appendChild(el);
+            const c = { el, img, x: 0, y: 0, z: 0, it: null };
+            el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') { hov = c; el.classList.add('hov'); hint.innerHTML = '<b>' + label(c.it).replace(/</g, '&lt;') + '</b> · click to open'; } });
+            el.addEventListener('pointerleave', () => { if (hov === c) { hov = null; hint.innerHTML = hint0; } el.classList.remove('hov'); });
+            el.addEventListener('click', () => { const i = pool.indexOf(c.it); openLightbox(pool, Math.max(0, i), lbSocial); });
+            cards.push(c);
+            place(c, FAR + (k / N) * (NEAR - 300 - FAR));
+          }
+          let hov = null, boost = false, scrollKick = 0, speed = 240, on = false, last = 0, lastY = window.scrollY, mx = 0, my = 0, ox = 0, oy = 0;
+          onHome = (list) => { pool = list.length ? list : designs; pi = 0; cards.forEach((c, k) => place(c, FAR + (k / N) * (NEAR - 300 - FAR))); };
+          const frame = (now) => {
+            if (!on) return;
+            const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+            const open = lb && lb.open;
+            const target = open ? 0 : hov ? 30 : boost ? 2600 : 240 + scrollKick;
+            speed += (target - speed) * Math.min(1, dt * (boost ? 3 : 5));
+            scrollKick *= Math.pow(0.04, dt);
+            ox += (mx - ox) * Math.min(1, dt * 3); oy += (my - oy) * Math.min(1, dt * 3);
+            stage.style.perspectiveOrigin = (50 + ox * 10).toFixed(2) + '% ' + (50 + oy * 10).toFixed(2) + '%';
+            lines.style.opacity = Math.min(1, Math.max(0, (speed - 500) / 1600)).toFixed(3);
+            const sx = W * 0.62, sy = H * 0.5;
+            for (const c of cards) {
+              c.z += speed * dt;
+              if (c.z > NEAR) { place(c, FAR + Math.random() * 200); seenN++; }
+              const fin = Math.min(1, (c.z - FAR) / 700), fout = Math.min(1, (NEAR - c.z) / 320);
+              c.el.style.opacity = c.ok ? Math.max(0, Math.min(fin, fout)).toFixed(3) : '0';
+              c.el.style.transform = 'translate3d(' + (c.x * sx).toFixed(1) + 'px,' + (c.y * sy).toFixed(1) + 'px,' + c.z.toFixed(1) + 'px)';
+              c.el.style.zIndex = String(Math.round(c.z + 4000));
+            }
+            nEl.textContent = fmt(seenN);
+            requestAnimationFrame(frame);
+          };
+          const start = () => { if (on || document.hidden) return; on = true; last = 0; requestAnimationFrame(frame); };
+          const stop = () => { on = false; };
+          new IntersectionObserver((en) => { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.05 }).observe(warp);
+          document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (warp.getBoundingClientRect().bottom > 0 && warp.getBoundingClientRect().top < window.innerHeight) start(); });
+          window.addEventListener('scroll', () => { const y = window.scrollY, d = Math.abs(y - lastY); lastY = y; if (on) scrollKick = Math.min(1800, scrollKick + d * 9); }, { passive: true });
+          warp.addEventListener('pointermove', (e) => { const r = warp.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5; });
+          warp.addEventListener('pointerleave', () => { mx = 0; my = 0; });
+          const setBoost = (v) => { boost = v; go.classList.toggle('is-on', v); };
+          go.addEventListener('pointerdown', (e) => { e.preventDefault(); go.setPointerCapture?.(e.pointerId); setBoost(true); });
+          ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => go.addEventListener(t, () => setBoost(false)));
+          go.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setBoost(true); } });
+          go.addEventListener('keyup', () => setBoost(false));
+          go.addEventListener('blur', () => setBoost(false));
+          go.addEventListener('contextmenu', (e) => e.preventDefault());
+          document.addEventListener('keydown', (e) => { if ((e.key === 'w' || e.key === 'W') && on && !e.repeat && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') && !document.activeElement?.isContentEditable) setBoost(true); });
+          document.addEventListener('keyup', (e) => { if (e.key === 'w' || e.key === 'W') setBoost(false); });
+        }
 
         /* Living collage: the columns drift at different speeds while scrolling, and every few seconds
            one design softly swaps for another of the same shape. Pauses on hover, off for reduced motion. */
