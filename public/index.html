@@ -1207,6 +1207,14 @@
     html.motion .rot-w { transform: translateY(105%); filter: none; transition: transform .75s cubic-bezier(.7, 0, .2, 1), opacity .2s; }
     html.motion .rot-w.is-on { transform: none; opacity: 1; }
     html.motion .rot-w.is-out { opacity: 1; transform: translateY(-105%); filter: none; }
+    /* Hero headline as lime highlighter blocks with dark type */
+    .hero-title .hmark { color: #0f0f0f; padding: 0 10px; margin-left: -10px; background: linear-gradient(var(--lime), var(--lime)) no-repeat left / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    html.motion .hero-title .hmark { background-size: 0% 100%; transition: background-size 1s cubic-bezier(.7, 0, .2, 1) .35s; }
+    html.motion.loaded .hero-title .hmark { background-size: 100% 100%; }
+    .hero-title .t2 .rot { background: var(--lime); box-shadow: -10px 0 0 var(--lime), 10px 0 0 var(--lime); }
+    .hero-title .t2 .rot-w { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #0f0f0f; -webkit-text-fill-color: #0f0f0f; }
+    html.motion .hero-title .t2 .rot { transform-origin: left; transform: scaleX(0); transition: width .7s var(--ease), transform 1s cubic-bezier(.7, 0, .2, 1) .6s; }
+    html.motion.loaded .hero-title .t2 .rot { transform: none; }
 
     .portrait .media { -webkit-mask-image: linear-gradient(#000 58%, transparent 97%); mask-image: linear-gradient(#000 58%, transparent 97%); }
 
@@ -1456,7 +1464,7 @@
             <h1 class="hero-title" id="hero-title">
               <span class="visually-hidden">SH Bappy (Sahkil Hossen), motion and graphics designer, designing clarity for brand identity, typography, motion graphics, social media, digital products and print design</span>
               <span aria-hidden="true">
-                <span class="t1" data-load style="--d:80">Designing clarity for</span>
+                <span class="t1" data-load style="--d:80"><span class="hmark">Designing clarity for</span></span>
                 <span class="t2" data-load style="--d:180">
                   <!-- EDIT: ঘুরতে থাকা শব্দগুলো এখানে বদলান (১৬ অক্ষরের মধ্যে রাখুন) -->
                   <span class="rot" id="rot">
