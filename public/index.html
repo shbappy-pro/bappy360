@@ -401,6 +401,7 @@
     html.js .hero::before { opacity: .12; }
     .hero-field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none;
       -webkit-mask-image: radial-gradient(ellipse 85% 80% at 55% 45%, #000 35%, transparent 85%); mask-image: radial-gradient(ellipse 85% 80% at 55% 45%, #000 35%, transparent 85%); }
+    .hero-field.is-fluid { -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; width: 100%; }
     @media (min-width: 980px) { .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; } }
 
@@ -1076,37 +1077,27 @@
     html.motion .cos-row.rev .cos-track { animation-direction: reverse; animation-duration: 52s; }
     .cos-row:hover .cos-track { animation-play-state: paused; }
 
-    /* ---------- Social: spotlight reel (a 3D carousel of the designs) ---------- */
-    .soc-preview.is-r3 { max-height: none; overflow: visible; }
-    .soc-preview.is-r3 #soc-preview { display: none; }
-    .soc-preview.is-r3 .soc-fade { position: static; height: auto; padding: 22px 0 0; background: none; }
-    .r3-stage { position: relative; height: clamp(440px, 64vh, 620px); perspective: 1700px; overflow: hidden; touch-action: pan-y; outline: none;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
-    .r3-card { position: absolute; left: 50%; top: 50%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--muted); cursor: pointer;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, .45); transition: transform .95s var(--ease), opacity .7s ease, filter .7s ease; will-change: transform; }
-    :root[data-theme="light"] .r3-card { box-shadow: 0 22px 50px rgba(0, 0, 0, .16); }
-    .r3-card img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
-    .r3-card img.ok { opacity: 1; }
-    .r3-card:not(.is-c) { filter: brightness(.5) saturate(.8); }
-    :root[data-theme="light"] .r3-card:not(.is-c) { filter: brightness(.82) saturate(.7); }
-    .r3-card:not(.is-c):hover { filter: brightness(.75); }
-    .r3-card.is-c { cursor: zoom-in; }
-    .r3-card:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
-    .r3-bar { display: flex; align-items: center; gap: 14px; max-width: 760px; margin: 18px auto 0; }
-    .r3-cap { flex: 1; min-width: 0; margin: 0; text-align: center; }
-    .r3-cap b { display: block; font: 600 17px/1.35 var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .r3-cap span { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .r3-btn { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border: 1px solid var(--border-2); border-radius: 50%; background: var(--muted); color: var(--ink); cursor: pointer; transition: border-color .25s, background .25s, color .25s; }
-    .r3-btn:hover { border-color: var(--lime); background: var(--lime); color: #101010; }
-    .r3-btn svg { width: 18px; height: 18px; }
-    .r3-prog { position: relative; height: 2px; max-width: 240px; margin: 14px auto 0; border-radius: 2px; background: var(--border-2); overflow: hidden; }
-    .r3-prog i { position: absolute; inset: 0; background: var(--lime); transform-origin: left; transform: scaleX(0); }
-    .r3-prog i.run { animation: r3prog var(--r3t, 3.8s) linear forwards; }
-    .reel3d.is-paused .r3-prog i { animation-play-state: paused; }
-    @keyframes r3prog { to { transform: scaleX(1); } }
-    .r3-n { font: 500 12.5px/1 var(--font-mono); color: var(--muted-fg); text-align: center; margin-top: 10px; }
+    /* ---------- Social: a calm wall of designs drifting in rows ---------- */
+    .soc-preview.is-wall { max-height: none; overflow: visible; }
+    .soc-preview.is-wall #soc-preview { display: none; }
+    .soc-preview.is-wall .soc-fade { position: static; height: auto; padding: 26px 0 0; background: none; }
+    .swall { --rh: 230px; display: grid; gap: 16px; margin: 0 calc(50% - 50vw); padding: 6px 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+    .sw-row { overflow: hidden; }
+    .sw-track { display: flex; gap: 16px; width: max-content; animation: marquee var(--dur, 120s) linear infinite; }
+    .sw-row.rev .sw-track { animation-direction: reverse; }
+    .sw-row:hover .sw-track, .swall.is-off .sw-track { animation-play-state: paused; }
+    .sw-item { position: relative; flex: none; height: var(--rh); padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--muted); cursor: zoom-in;
+      transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+    .sw-item img { display: block; height: 100%; width: auto; opacity: 0; transition: opacity .5s, filter .5s; }
+    .sw-item img.ok { opacity: 1; }
+    .sw-row:hover .sw-item img.ok { filter: brightness(.55); }
+    .sw-row:hover .sw-item:hover img { filter: none; }
+    .sw-item:hover { transform: translateY(-6px) scale(1.03); box-shadow: 0 0 0 2px var(--lime), 0 22px 50px rgba(0, 0, 0, .4); z-index: 1; }
+    .sw-item:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
     @media (max-width: 699px) {
-      .r3-stage { height: clamp(380px, 60vh, 480px); }
+      .swall { --rh: 168px; gap: 12px; }
+      .sw-track { gap: 12px; }
       .cos li { min-width: 210px; padding: 12px 20px 12px 12px; }
       .cos-mk { width: 40px; height: 40px; font-size: 14px; }
     }
@@ -1729,16 +1720,7 @@
         <p class="demo-note" id="soc-demo" hidden>Sample preview.</p>
         <div class="soc-chips" id="soc-chips" role="group" aria-label="Filter social media designs" data-reveal></div>
         <div class="soc-preview" id="soc-preview-wrap">
-          <div class="reel3d" id="reel3d" hidden>
-            <div class="r3-stage" id="r3-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Social media designs. Use the arrow keys to browse."></div>
-            <div class="r3-bar">
-              <button type="button" class="r3-btn" id="r3-prev" aria-label="Previous design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-              <p class="r3-cap" id="r3-cap" aria-live="polite"><b></b><span></span></p>
-              <button type="button" class="r3-btn" id="r3-next" aria-label="Next design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-            </div>
-            <div class="r3-prog" aria-hidden="true"><i id="r3-prog"></i></div>
-            <p class="r3-n" id="r3-n" aria-hidden="true"></p>
-          </div>
+          <div class="swall" id="swall" hidden></div>
           <div class="masonry" id="soc-preview"></div>
           <div class="soc-fade">
             <a class="btn btn-lime" href="#gallery" id="soc-all">Browse all <span data-social-total>1,000+</span> designs
@@ -2551,11 +2533,176 @@
       }
     }
 
+    /* ---------- Hero: soft ink fluid (WebGL2 stable-fluids simulation). The cursor stirs lime and green ink,
+       a few gentle drifts keep it alive when nobody moves, and it only runs while the hero is on screen.
+       Falls back to the aura below if the GPU cannot render to float textures. ---------- */
+    (() => {
+      const cv = $('#hero-field'), heroEl = $('.hero');
+      if (!cv || !heroEl || !motion) return;
+      let gl = null;
+      try { gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'low-power' }); } catch { gl = null; }
+      if (!gl || !gl.getExtension('EXT_color_buffer_float')) { if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext(); return; }
+      const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer: coarse)').matches;
+      const CFG = { SIM: weak ? 96 : 128, DYE: weak ? 384 : 640, PRESSURE_IT: weak ? 12 : 18, CURL: 22, VEL_DISS: 0.25, DYE_DISS: 0.55, SPLAT_R: 0.22, FORCE: 5200 };
+      const VS = `#version 300 es
+precision highp float;
+in vec2 aPos; uniform vec2 texel;
+out vec2 vUv, vL, vR, vT, vB;
+void main(){ vUv = aPos * 0.5 + 0.5; vL = vUv - vec2(texel.x, 0.0); vR = vUv + vec2(texel.x, 0.0); vT = vUv + vec2(0.0, texel.y); vB = vUv - vec2(0.0, texel.y); gl_Position = vec4(aPos, 0.0, 1.0); }`;
+      const H = `#version 300 es
+precision highp float; precision highp sampler2D;
+in vec2 vUv, vL, vR, vT, vB; out vec4 o;
+`;
+      const FS = {
+        splat: H + `uniform sampler2D uT; uniform float aspect, radius; uniform vec3 color; uniform vec2 point;
+void main(){ vec2 p = vUv - point; p.x *= aspect; vec3 s = exp(-dot(p, p) / radius) * color; o = vec4(texture(uT, vUv).xyz + s, 1.0); }`,
+        advect: H + `uniform sampler2D uVel, uSrc; uniform vec2 simTexel; uniform float dt, diss;
+void main(){ vec2 c = vUv - dt * texture(uVel, vUv).xy * simTexel; o = texture(uSrc, c) / (1.0 + diss * dt); }`,
+        div: H + `uniform sampler2D uVel;
+void main(){ float L = texture(uVel, vL).x, R = texture(uVel, vR).x, T = texture(uVel, vT).y, B = texture(uVel, vB).y; vec2 C = texture(uVel, vUv).xy;
+ if (vL.x < 0.0) L = -C.x; if (vR.x > 1.0) R = -C.x; if (vT.y > 1.0) T = -C.y; if (vB.y < 0.0) B = -C.y; o = vec4(0.5 * (R - L + T - B), 0.0, 0.0, 1.0); }`,
+        curl: H + `uniform sampler2D uVel;
+void main(){ float L = texture(uVel, vL).y, R = texture(uVel, vR).y, T = texture(uVel, vT).x, B = texture(uVel, vB).x; o = vec4(0.5 * (R - L - T + B), 0.0, 0.0, 1.0); }`,
+        vort: H + `uniform sampler2D uVel, uCurl; uniform float curl, dt;
+void main(){ float L = texture(uCurl, vL).x, R = texture(uCurl, vR).x, T = texture(uCurl, vT).x, B = texture(uCurl, vB).x, C = texture(uCurl, vUv).x;
+ vec2 f = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L)); f /= length(f) + 0.0001; f *= curl * C; f.y *= -1.0;
+ vec2 v = texture(uVel, vUv).xy + f * dt; o = vec4(clamp(v, -1000.0, 1000.0), 0.0, 1.0); }`,
+        press: H + `uniform sampler2D uP, uDiv;
+void main(){ float L = texture(uP, vL).x, R = texture(uP, vR).x, T = texture(uP, vT).x, B = texture(uP, vB).x; o = vec4((L + R + B + T - texture(uDiv, vUv).x) * 0.25, 0.0, 0.0, 1.0); }`,
+        grad: H + `uniform sampler2D uP, uVel;
+void main(){ float L = texture(uP, vL).x, R = texture(uP, vR).x, T = texture(uP, vT).x, B = texture(uP, vB).x; vec2 v = texture(uVel, vUv).xy - vec2(R - L, T - B); o = vec4(v, 0.0, 1.0); }`,
+        mul: H + `uniform sampler2D uT; uniform float k;
+void main(){ o = k * texture(uT, vUv); }`,
+        show: H + `uniform sampler2D uT; uniform float gain, light;
+void main(){ vec3 c = texture(uT, vUv).rgb; c = 1.0 - exp(-c * gain); float a = clamp(max(c.r, max(c.g, c.b)) * 1.15, 0.0, 1.0); c = mix(c, c * 0.8, light); o = vec4(c, a); }`
+      };
+      const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+      let vs, P = {};
+      try {
+        vs = sh(gl.VERTEX_SHADER, VS);
+        for (const k in FS) {
+          const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS[k])); gl.bindAttribLocation(p, 0, 'aPos'); gl.linkProgram(p);
+          if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+          const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const nm = gl.getActiveUniform(p, i).name; u[nm] = gl.getUniformLocation(p, nm); }
+          P[k] = { p, u };
+        }
+      } catch (err) { console.warn('hero fluid', err); return; }
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      const fbo = (w, h) => {
+        const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+        const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+        gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+        return { t, f, w, h, tx: [1 / w, 1 / h] };
+      };
+      const dbl = (w, h) => { let a = fbo(w, h), b = fbo(w, h); return { get r() { return a; }, get w() { return b; }, swap() { const c = a; a = b; b = c; }, width: w, height: h, tx: a.tx }; };
+      let vel, dye, divg, curlT, pres, W = 0, Hh = 0;
+      const res = (r) => { const asp = W / Math.max(1, Hh); return asp >= 1 ? [Math.round(r * asp), r] : [r, Math.round(r / asp)]; };
+      const size = () => {
+        const r = heroEl.getBoundingClientRect(); W = Math.round(r.width); Hh = Math.round(r.height);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * (weak ? 0.6 : 0.85);
+        cv.width = Math.max(2, Math.round(W * dpr)); cv.height = Math.max(2, Math.round(Hh * dpr));
+        const [sw, sh2] = res(CFG.SIM), [dw, dh] = res(CFG.DYE);
+        vel = dbl(sw, sh2); pres = dbl(sw, sh2); divg = fbo(sw, sh2); curlT = fbo(sw, sh2); dye = dbl(dw, dh);
+      };
+      const use = (k) => { gl.useProgram(P[k].p); return P[k].u; };
+      const tex = (u, name, t, unit) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u[name], unit); };
+      const blit = (target, tx) => {
+        if (target) { gl.viewport(0, 0, target.w ?? target.width, target.h ?? target.height); gl.bindFramebuffer(gl.FRAMEBUFFER, target.f); }
+        else { gl.viewport(0, 0, cv.width, cv.height); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+      const setTexel = (u, t) => gl.uniform2f(u.texel, t[0], t[1]);
+      const PAL = [[0.78, 1.0, 0.0], [0.35, 0.85, 0.05], [0.05, 0.62, 0.3], [0.55, 1.0, 0.35], [0.0, 0.5, 0.45]];
+      let pi = 0;
+      const pick = (k) => { const c = PAL[pi++ % PAL.length]; return c.map((v) => v * k); };
+      const splat = (x, y, dx, dy, col, rad) => {
+        let u = use('splat'); setTexel(u, vel.tx);
+        tex(u, 'uT', vel.r.t, 0); gl.uniform1f(u.aspect, W / Math.max(1, Hh)); gl.uniform2f(u.point, x, y);
+        gl.uniform3f(u.color, dx, dy, 0); gl.uniform1f(u.radius, (rad || CFG.SPLAT_R) / 100 * Math.max(1, W / Math.max(1, Hh)) * 0.5);
+        blit(vel.w); vel.swap();
+        tex(u, 'uT', dye.r.t, 0); gl.uniform3f(u.color, col[0], col[1], col[2]);
+        blit(dye.w); dye.swap();
+      };
+      const step = (dt) => {
+        let u = use('curl'); setTexel(u, vel.tx); tex(u, 'uVel', vel.r.t, 0); blit(curlT);
+        u = use('vort'); setTexel(u, vel.tx); tex(u, 'uVel', vel.r.t, 0); tex(u, 'uCurl', curlT.t, 1); gl.uniform1f(u.curl, CFG.CURL); gl.uniform1f(u.dt, dt); blit(vel.w); vel.swap();
+        u = use('div'); setTexel(u, vel.tx); tex(u, 'uVel', vel.r.t, 0); blit(divg);
+        u = use('mul'); setTexel(u, vel.tx); tex(u, 'uT', pres.r.t, 0); gl.uniform1f(u.k, 0.8); blit(pres.w); pres.swap();
+        u = use('press'); setTexel(u, vel.tx); tex(u, 'uDiv', divg.t, 1);
+        for (let i = 0; i < CFG.PRESSURE_IT; i++) { tex(u, 'uP', pres.r.t, 0); blit(pres.w); pres.swap(); }
+        u = use('grad'); setTexel(u, vel.tx); tex(u, 'uP', pres.r.t, 0); tex(u, 'uVel', vel.r.t, 1); blit(vel.w); vel.swap();
+        u = use('advect'); setTexel(u, vel.tx); gl.uniform2f(u.simTexel, vel.tx[0], vel.tx[1]); gl.uniform1f(u.dt, dt);
+        tex(u, 'uVel', vel.r.t, 0); tex(u, 'uSrc', vel.r.t, 1); gl.uniform1f(u.diss, CFG.VEL_DISS); blit(vel.w); vel.swap();
+        setTexel(u, dye.tx); tex(u, 'uVel', vel.r.t, 0); tex(u, 'uSrc', dye.r.t, 1); gl.uniform1f(u.diss, CFG.DYE_DISS); blit(dye.w); dye.swap();
+      };
+      const show = () => {
+        const u = use('show'); setTexel(u, dye.tx); tex(u, 'uT', dye.r.t, 0);
+        const light = html.dataset.theme === 'light' ? 1 : 0;
+        gl.uniform1f(u.gain, light ? 1.6 : 2.1); gl.uniform1f(u.light, light);
+        gl.clearColor(0, 0, 0, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT);
+        blit(null);
+      };
+      // pointer: stir the ink
+      const ptr = { x: 0, y: 0, px: 0, py: 0, moved: false, has: false };
+      let lastUser = 0;
+      window.addEventListener('pointermove', (e) => {
+        if (!running) return;
+        const r = cv.getBoundingClientRect();
+        if (e.clientY < r.top || e.clientY > r.bottom) { ptr.has = false; return; }
+        const x = (e.clientX - r.left) / r.width, y = 1 - (e.clientY - r.top) / r.height;
+        if (!ptr.has) { ptr.px = x; ptr.py = y; ptr.has = true; }
+        ptr.x = x; ptr.y = y; ptr.moved = true; lastUser = performance.now();
+      }, { passive: true });
+      // a slow drift so it lives on its own
+      let nextAuto = 0;
+      const auto = (now) => {
+        if (now < nextAuto) return;
+        nextAuto = now + (now - lastUser < 4000 ? 5200 : 2600) + Math.random() * 1200;
+        const vis = $('#hero-visual'); let cx = 0.72, cy = 0.5;
+        if (vis && W) { const a = vis.getBoundingClientRect(), b = cv.getBoundingClientRect(); cx = (a.left - b.left + a.width / 2) / b.width; cy = 1 - (a.top - b.top + a.height / 2) / b.height; }
+        const ang = Math.random() * Math.PI * 2, d = 0.14 + Math.random() * 0.12;
+        const x = cx + Math.cos(ang) * d * (Hh / Math.max(1, W)), y = cy + Math.sin(ang) * d;
+        const f = 520 + Math.random() * 380;
+        splat(x, y, -Math.sin(ang) * f, Math.cos(ang) * f, pick(0.15), 0.34);
+        const a2 = ang + Math.PI * (0.8 + Math.random() * 0.4); splat(cx + Math.cos(a2) * d * (Hh / Math.max(1, W)), cy + Math.sin(a2) * d, -Math.sin(a2) * f * 0.8, Math.cos(a2) * f * 0.8, pick(0.12), 0.3);
+      };
+      let running = false, inView = true, last = 0;
+      const loop = (now) => {
+        if (!running) return;
+        const dt = Math.min(0.0167, (now - (last || now)) / 1000 || 0.0167); last = now;
+        if (ptr.moved) {
+          ptr.moved = false;
+          const dx = (ptr.x - ptr.px) * CFG.FORCE, dy = (ptr.y - ptr.py) * CFG.FORCE;
+          if (Math.abs(dx) + Math.abs(dy) > 0.5) splat(ptr.x, ptr.y, dx, dy, pick(0.07));
+          ptr.px = ptr.x; ptr.py = ptr.y;
+        }
+        auto(now);
+        step(dt); show();
+        requestAnimationFrame(loop);
+      };
+      const start = () => { if (!running && inView && !document.hidden) { running = true; last = 0; requestAnimationFrame(loop); } };
+      const stop = () => { running = false; };
+      try { size(); } catch (err) { console.warn('hero fluid', err); return; }
+      cv.dataset.fluid = '1';
+      cv.classList.add('is-fluid');
+      window.addEventListener('resize', raf(() => { size(); }));
+      cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stop(); });
+      new IntersectionObserver((en) => { inView = en[0].isIntersecting; inView ? start() : stop(); }).observe(heroEl);
+      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+      // a first, gentle bloom of ink around the portrait
+      setTimeout(() => { for (let i = 0; i < 3; i++) { nextAuto = 0; auto(performance.now()); } }, 700);
+      start();
+    })();
+
     /* ---------- Hero: one living aura behind the portrait (WebGL2). Its edge breathes, a rim of light travels round it,
        it leans a little toward the cursor, and a click sends one soft ring. Nothing is drawn without WebGL2. ---------- */
     (() => {
       const cv = $('#hero-field'), heroEl = $('.hero');
-      if (!cv || !heroEl) return;
+      if (!cv || !heroEl || cv.dataset.fluid) return;
       let gl = null;
       try { gl = cv.getContext('webgl2', { premultipliedAlpha: true, antialias: false, alpha: true, powerPreference: 'low-power' }); } catch { gl = null; }
       if (!gl) return;
@@ -3737,96 +3884,46 @@ void main(){
         };
         renderHome();
 
-        /* Spotlight reel: one design at a time in the centre, its neighbours angled away on either side.
-           It moves on by itself every few seconds (paused on hover, while a design is open, or off screen),
-           and visitors can go back and forth with the arrows, a swipe, the keyboard or a click on a side card. */
-        const r3 = $('#reel3d');
-        if (motion && r3 && designs.length > 4) {
-          wrapHome.classList.add('is-r3'); r3.hidden = false;
-          const stage = $('#r3-stage'), cap = $('#r3-cap'), nEl = $('#r3-n'), prog = $('#r3-prog');
-          const STEP = 3800;
-          let pool = homeList.length ? homeList : designs, cur = 0, H = 0, small = false;
-          const els = new Map();
-          const wrapI = (i) => ((i % pool.length) + pool.length) % pool.length;
-          const measure = () => { H = stage.clientHeight; small = window.innerWidth < 700; };
-          const pos = (o) => {
-            const a = Math.abs(o), sg = Math.sign(o), h = H * (small ? 0.74 : 0.82);
-            const x = a === 0 ? 0 : sg * (h * (small ? 0.5 : 0.58) + (a - 1) * h * (small ? 0.3 : 0.36));
-            const z = a === 0 ? 0 : -160 - (a - 1) * 120;
-            return 'translate3d(' + x.toFixed(0) + 'px,0,' + z + 'px) rotateY(' + (-sg * Math.min(a, 2) * 16) + 'deg) scale(' + (a === 0 ? 1 : 0.86) + ')';
+        /* Design wall: two or three rows of designs drifting slowly in opposite directions. Hovering a row
+           pauses it and lifts the design under the cursor; a click opens it. Only a handful of images per row,
+           and the rows stop while they are off screen. */
+        const wall = $('#swall');
+        if (motion && wall && designs.length > 6) {
+          wrapHome.classList.add('is-wall'); wall.hidden = false;
+          const build = (list) => {
+            wall.textContent = '';
+            const rows = window.innerWidth < 700 ? 2 : 3, per = window.innerWidth < 700 ? 9 : 12;
+            const pick = list.slice(0, rows * per);
+            for (let r = 0; r < rows; r++) {
+              const items = pick.filter((_, i) => i % rows === r);
+              if (!items.length) continue;
+              const row = document.createElement('div'); row.className = 'sw-row' + (r % 2 ? ' rev' : '');
+              const track = document.createElement('div'); track.className = 'sw-track';
+              track.style.setProperty('--dur', (items.length * (window.innerWidth < 700 ? 7 : 9) + r * 8) + 's');
+              for (let copy = 0; copy < 2; copy++) {
+                items.forEach((it) => {
+                  const b = document.createElement('button');
+                  b.type = 'button'; b.className = 'sw-item';
+                  if (copy) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); } else b.setAttribute('aria-label', 'Open ' + label(it));
+                  b.style.aspectRatio = it.w + ' / ' + it.h;
+                  const img = document.createElement('img');
+                  img.alt = copy ? '' : label(it) + ' by SH Bappy'; img.loading = 'lazy'; img.decoding = 'async'; img.draggable = false;
+                  img.addEventListener('load', () => img.classList.add('ok'));
+                  b.appendChild(img);
+                  loadInto(img, sources(it.src, 480, it), () => {});
+                  b.addEventListener('click', () => openLightbox(list, Math.max(0, list.indexOf(it)), lbSocial));
+                  track.appendChild(b);
+                });
+              }
+              row.appendChild(track); wall.appendChild(row);
+            }
           };
-          const size = (el, it) => {
-            const h = H * (small ? 0.74 : 0.82), w = h * Math.min(1.35, Math.max(0.64, it.w / it.h));
-            el.style.width = w.toFixed(0) + 'px'; el.style.height = h.toFixed(0) + 'px';
-            el.style.marginLeft = (-w / 2).toFixed(0) + 'px'; el.style.marginTop = (-h / 2).toFixed(0) + 'px';
-          };
-          const make = (idx) => {
-            const it = pool[idx];
-            const b = document.createElement('button');
-            b.type = 'button'; b.className = 'r3-card'; b.tabIndex = -1;
-            b.setAttribute('aria-label', 'Open ' + label(it));
-            const img = document.createElement('img');
-            img.alt = label(it) + ' by SH Bappy'; img.decoding = 'async'; img.draggable = false;
-            img.addEventListener('load', () => img.classList.add('ok'));
-            b.appendChild(img);
-            loadInto(img, sources(it.src, 720, it), () => {});
-            b.addEventListener('click', () => {
-              if (dragged) return;
-              const o = b._o;
-              if (o === 0) openLightbox(pool, idx, lbSocial); else go(o, true);
-            });
-            size(b, it);
-            stage.appendChild(b);
-            return b;
-          };
-          const layout = (instant) => {
-            const span = Math.min(small ? 2 : 4, Math.floor((pool.length - 1) / 2));
-            const want = new Map();
-            for (let o = -span; o <= span; o++) want.set(wrapI(cur + o), o);
-            els.forEach((el, idx) => { if (!want.has(idx)) { el.style.opacity = '0'; setTimeout(() => el.remove(), 700); els.delete(idx); } });
-            want.forEach((o, idx) => {
-              let el = els.get(idx);
-              const fresh = !el;
-              if (fresh) { el = make(idx); els.set(idx, el); el.style.transition = 'none'; el.style.opacity = '0'; el.style.transform = pos(o + Math.sign(o || 1)); }
-              el._o = o;
-              const apply = () => {
-                el.style.transform = pos(o);
-                el.style.opacity = Math.abs(o) > (small ? 1 : 3) ? '0' : '1';
-                el.style.zIndex = String(20 - Math.abs(o));
-                el.classList.toggle('is-c', o === 0);
-                el.tabIndex = o === 0 ? 0 : -1;
-              };
-              if (fresh && !instant) { void el.offsetWidth; el.style.transition = ''; apply(); }
-              else { if (instant) el.style.transition = 'none'; apply(); if (instant) { void el.offsetWidth; el.style.transition = ''; } }
-            });
-            const it = pool[cur];
-            cap.firstChild.textContent = label(it);
-            cap.lastChild.textContent = sub(it) || (catName[it.cat] || 'Social media');
-            nEl.textContent = String(cur + 1).padStart(2, '0') + ' / ' + fmt(pool.length);
-          };
-          // autoplay
-          let seen = false, hovering = false, holdUntil = 0, timer = 0;
-          const paused = () => !seen || hovering || document.hidden || (lb && lb.open) || performance.now() < holdUntil;
-          const restartProg = () => { prog.classList.remove('run'); void prog.offsetWidth; if (!paused()) prog.classList.add('run'); r3.style.setProperty('--r3t', STEP + 'ms'); };
-          const tick = () => { clearTimeout(timer); timer = setTimeout(() => { if (!paused()) { cur = wrapI(cur + 1); layout(); } restartProg(); tick(); }, STEP); };
-          const go = (d, user) => { cur = wrapI(cur + d); layout(); if (user) holdUntil = performance.now() + 5000; restartProg(); tick(); };
-          const syncPause = () => r3.classList.toggle('is-paused', paused());
-          $('#r3-prev').addEventListener('click', () => go(-1, true));
-          $('#r3-next').addEventListener('click', () => go(1, true));
-          stage.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1, true); } else if (e.key === 'ArrowRight') { e.preventDefault(); go(1, true); } else if (e.key === 'Enter' && e.target === stage) openLightbox(pool, cur, lbSocial); });
-          r3.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; syncPause(); } });
-          r3.addEventListener('pointerleave', () => { hovering = false; syncPause(); });
-          // swipe / drag
-          let sx = 0, sy = 0, down = false, dragged = false;
-          stage.addEventListener('pointerdown', (e) => { down = true; dragged = false; sx = e.clientX; sy = e.clientY; });
-          stage.addEventListener('pointermove', (e) => { if (down && Math.abs(e.clientX - sx) > 8 && Math.abs(e.clientX - sx) > Math.abs(e.clientY - sy)) dragged = true; });
-          window.addEventListener('pointerup', (e) => { if (!down) return; down = false; const dx = e.clientX - sx; if (dragged && Math.abs(dx) > 40) go(dx < 0 ? 1 : -1, true); setTimeout(() => { dragged = false; }, 0); });
-          new IntersectionObserver((en) => { seen = en[0].isIntersecting; syncPause(); if (seen) restartProg(); }, { threshold: 0.35 }).observe(stage);
-          document.addEventListener('visibilitychange', syncPause);
-          window.addEventListener('resize', raf(() => { measure(); els.forEach((el, idx) => size(el, pool[idx])); layout(true); }));
-          onHome = (list) => { pool = list.length ? list : designs; cur = 0; els.forEach((el) => el.remove()); els.clear(); layout(true); restartProg(); };
-          measure(); layout(true); tick();
-          setInterval(syncPause, 1000);
+          let wallList = homeList.length ? homeList : designs;
+          onHome = (list) => { wallList = list.length ? list : designs; build(wallList); };
+          build(wallList);
+          new IntersectionObserver((en) => wall.classList.toggle('is-off', !en[0].isIntersecting), { rootMargin: '100px 0px' }).observe(wall);
+          let lastW = window.innerWidth;
+          window.addEventListener('resize', raf(() => { if ((lastW < 700) !== (window.innerWidth < 700)) build(wallList); lastW = window.innerWidth; }));
         }
 
         /* Living collage: the columns drift at different speeds while scrolling, and every few seconds
