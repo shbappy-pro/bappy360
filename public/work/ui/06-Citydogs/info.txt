@@ -3,3 +3,4 @@ tools: Figma
 color: #f59e0b
 Pet store Shopify theme: home, collection, product and account pages.
 order: 8
+link: https://www.behance.net/gallery/260347315/City-Dogs-E-commerce-Website-UIUX-Case-Study
