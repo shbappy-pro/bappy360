@@ -126,7 +126,8 @@
       "https://dribbble.com/shbappy",
       "https://graphicriver.net/user/bappy360",
       "https://www.freepik.com/author/shbappy360",
-      "https://www.flickr.com/photos/shbappy/"
+      "https://www.flickr.com/photos/shbappy/",
+      "https://www.fiverr.com/bappy360"
     ]
   }
     ]
@@ -1821,12 +1822,76 @@
       .cs-card:active, .uix-thumb:active, .mw-card:active { transform: scale(.975); transition: transform .15s; }
       .mtab-i:active svg { transform: scale(.85); }
     }
+    /* ===== Reviews, pricing, 3D logo, Fiverr links, performance ===== */
+    .fvr-rate { margin-left: 2px; padding-left: 12px; border-left: 1px solid var(--border-2); font: 600 13px/1 var(--font-body); color: var(--ink); white-space: nowrap; }
+    .fvr-rate i { font-style: normal; color: #ffbe3d; }
+    .rv-head { align-items: end; }
+    .rv-score { display: grid; justify-items: start; gap: 6px; padding: 16px 22px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); color: var(--ink); text-decoration: none; transition: border-color .3s; }
+    .rv-score:hover { border-color: #1dbf73; }
+    .rv-score b { font: 600 44px/1 var(--font-display); letter-spacing: -.03em; }
+    .rv-score small { font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted-fg); }
+    .rv-stars { color: #ffbe3d; letter-spacing: 2px; font-size: 15px; text-shadow: 0 0 12px rgba(255, 190, 61, .35); }
+    .rv-track { display: flex; gap: 18px; margin: 34px 0 0; padding: 4px 2px 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .rv-track::-webkit-scrollbar { display: none; }
+    .rv-card { position: relative; flex: none; display: flex; flex-direction: column; gap: 18px; width: min(420px, 84vw); margin: 0; padding: 26px; border-radius: 22px; scroll-snap-align: start;
+      border: 1px solid var(--border); background: linear-gradient(160deg, color-mix(in srgb, var(--card) 100%, #fff 3%), var(--card)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+    .rv-card::before { content: "\201C"; position: absolute; right: 22px; top: 6px; font: 700 96px/1 var(--font-display); color: var(--lime); opacity: .12; pointer-events: none; }
+    .rv-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .rv-tag { padding: 5px 10px; border-radius: 999px; background: rgba(29, 191, 115, .12); color: #1dbf73; font: 600 11px/1 var(--font-body); letter-spacing: .02em; }
+    .rv-card blockquote { flex: 1; margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--ink); }
+    .rv-card figcaption { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .rv-card figcaption > span:nth-child(2) { display: grid; gap: 4px; min-width: 0; }
+    .rv-card figcaption b { font-size: 14px; font-weight: 600; }
+    .rv-card figcaption small { font-size: 12.5px; color: var(--muted-fg); }
+    .rv-av { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex: none; background: linear-gradient(135deg, var(--lime), #1dbf73); color: #0b0b0b; font: 700 15px/1 var(--font-display); }
+    .rv-meta { margin-left: auto; font: 500 11px/1.3 var(--font-mono); color: var(--muted-fg); text-align: right; }
+    .rv-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
+    .rv-dots { display: flex; gap: 8px; }
+    .rv-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: var(--border-2); cursor: pointer; transition: width .4s var(--ease), background .3s; }
+    .rv-dots button.is-on { width: 26px; background: var(--lime); }
+    .rv-all svg, .pr-btn svg { width: 16px; height: 16px; }
+
+    .pr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 40px; align-items: stretch; }
+    .pr-card { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 30px 28px; border-radius: 24px; border: 1px solid var(--border); background: var(--card); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); overflow: hidden; }
+    .pr-card.is-hot { border-color: var(--lime-35); background: radial-gradient(120% 70% at 50% 0%, var(--lime-06), transparent 70%), var(--card); box-shadow: 0 0 0 1px var(--lime-20), 0 30px 60px -30px rgba(200, 255, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08); }
+    .pr-badge { position: absolute; top: 18px; right: 18px; padding: 6px 11px; border-radius: 999px; background: var(--lime); color: var(--on-lime); font: 600 11.5px/1 var(--font-body); }
+    .pr-name { margin: 0; font: 500 12px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
+    .pr-price { margin: 4px 0 0; font: 600 clamp(40px, 4vw, 54px)/1 var(--font-display); letter-spacing: -.035em; color: var(--ink); }
+    .pr-price small { font: 500 15px/1 var(--font-body); letter-spacing: 0; color: var(--muted-fg); margin: 0 6px 0 0; }
+    .pr-price small:last-child { margin: 0 0 0 4px; }
+    .pr-quote { font-size: clamp(30px, 3vw, 40px); }
+    .pr-desc { margin: 0; color: var(--muted-fg); line-height: 1.6; font-size: 15px; }
+    .pr-list { flex: 1; display: grid; gap: 10px; margin: 6px 0 8px; padding: 16px 0 0; list-style: none; border-top: 1px solid var(--border); font-size: 14.5px; line-height: 1.5; }
+    .pr-list li { position: relative; padding-left: 22px; }
+    .pr-list li::before { content: ""; position: absolute; left: 0; top: .5em; width: 10px; height: 6px; border-left: 2px solid var(--lime); border-bottom: 2px solid var(--lime); transform: rotate(-45deg); }
+    .pr-list b { font-weight: 600; }
+    .pr-btn { width: 100%; justify-content: center; }
+    @media (max-width: 900px) {
+      .pr-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gutter, 20px) * -1); padding: 6px var(--gutter, 20px) 18px; }
+      .pr-grid::-webkit-scrollbar { display: none; }
+      .pr-card { flex: none; width: min(330px, 82vw); scroll-snap-align: center; }
+      .pr-card.is-hot { order: -1; }
+      .rv-head { align-items: start; }
+    }
+
+    /* 3D extruded logo in the hero (drag, tilt the phone, or move the mouse) */
+    .logo3d { position: absolute; z-index: 6; right: 3%; bottom: 8%; width: clamp(70px, 8vw, 112px); aspect-ratio: 783 / 792; perspective: 700px; cursor: grab; touch-action: none; }
+    .logo3d:active { cursor: grabbing; }
+    .l3-spin { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(var(--rx, -12deg)) rotateY(var(--ry, 20deg)); }
+    .l3-spin svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(var(--z)); color: var(--c); }
+    .l3-spin svg.front { color: var(--lime); filter: drop-shadow(0 0 14px rgba(200, 255, 0, .45)); }
+    .l3-spin svg.back { color: #b6e600; }
+    @media (max-width: 760px) { .logo3d { right: 6%; bottom: 4%; width: 60px; } }
+
+    /* Performance: skip rendering far-away sections until they come near */
+    #resume, #process, #faq, #reviews, #pricing, .site-footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
   </style>
   <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
+    /* Analytics loads after the page is ready, so it never slows the first paint */
+    (function(c,l,a,r,i){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        var go=function(){var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;l.head.appendChild(t);};
+        c.addEventListener("load",function(){(c.requestIdleCallback||setTimeout)(go,{timeout:4000});});
     })(window, document, "clarity", "script", "zco57rqjjc");
 </script>
 <!--build:work-ld--><script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","@id":"https://bappy-alpha.vercel.app/#work","name":"Portfolio of Sahkil Hossen (SH Bappy)","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"Noundesign","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Growth-focused UI/UX agency website: niches, process, case studies and FAQ in a deep-blue theme.","image":"https://bappy-alpha.vercel.app/work/ui/18-Noundesign/desktop/01-home.webp"}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"Kimbo","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Shopify store redesign for an Italian coffee brand, desktop and mobile.","image":"https://bappy-alpha.vercel.app/work/ui/01-Kimbo/desktop/02-web-kimbo-homepage-2-0.webp"}},{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"Artic Maze","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"E-commerce design agency site for Shopify brands, in two homepage directions.","image":"https://bappy-alpha.vercel.app/work/ui/19-Artic-Maze/desktop/01-home.webp"}},{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"Hexitt","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Premium glassware e-commerce with product, collection and mobile views.","image":"https://bappy-alpha.vercel.app/work/ui/02-Hexitt/desktop/01-hexitt-product-page.webp"}},{"@type":"ListItem","position":5,"item":{"@type":"CreativeWork","name":"Xwhite","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Teeth-whitening Shopify store: product grid, bundles and social proof, in two versions.","image":"https://bappy-alpha.vercel.app/work/ui/20-Xwhite/desktop/01-home.webp"}},{"@type":"ListItem","position":6,"item":{"@type":"CreativeWork","name":"Fully CBD","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Wellness brand site with product and about pages.","image":"https://bappy-alpha.vercel.app/work/ui/03-Fully-CBD/desktop/01-fully-cbd.webp"}},{"@type":"ListItem","position":7,"item":{"@type":"CreativeWork","name":"Emani","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Clean-beauty skincare store with home and collection pages.","image":"https://bappy-alpha.vercel.app/work/ui/21-Emani/desktop/01-home.webp"}},{"@type":"ListItem","position":8,"item":{"@type":"CreativeWork","name":"Citydogs","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Pet store Shopify theme: home, collection, product and account pages.","image":"https://bappy-alpha.vercel.app/work/ui/06-Citydogs/desktop/02-city-dogs-homepage-pc-version.webp"}},{"@type":"ListItem","position":9,"item":{"@type":"CreativeWork","name":"SolveXmedia","genre":"Landing page UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Lead-generation agency site and funnel landing page with a neon teal theme.","image":"https://bappy-alpha.vercel.app/work/ui/22-SolveXmedia/desktop/01-funnels-landing.webp"}},{"@type":"ListItem","position":10,"item":{"@type":"CreativeWork","name":"Everlight","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Calm, warm website for an independent funeral celebrant.","image":"https://bappy-alpha.vercel.app/work/ui/23-Everlight/desktop/01-home.webp"}},{"@type":"ListItem","position":11,"item":{"@type":"CreativeWork","name":"Fabel","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Fashion store home page explorations and product pages.","image":"https://bappy-alpha.vercel.app/work/ui/07-Fabel/desktop/02-fabel-home-web.webp"}},{"@type":"ListItem","position":12,"item":{"@type":"CreativeWork","name":"DPMC","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Corporate site for a data protection and privacy compliance consultancy.","image":"https://bappy-alpha.vercel.app/work/ui/24-DPMC/desktop/01-home.webp"}},{"@type":"ListItem","position":13,"item":{"@type":"CreativeWork","name":"Landing Pages","genre":"Landing page UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Ten landing pages for beauty, CBD, legal, real estate, healthcare and SaaS brands.","image":"https://bappy-alpha.vercel.app/work/ui/10-Landing-Pages/desktop/01-lanafaire-home-page.webp"}},{"@type":"ListItem","position":14,"item":{"@type":"CreativeWork","name":"Car Rental","genre":"Landing page UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Luxury car rental landing page with fleet browsing and FAQ.","image":"https://bappy-alpha.vercel.app/work/ui/25-Car-Rental/desktop/01-home.webp"}},{"@type":"ListItem","position":15,"item":{"@type":"CreativeWork","name":"Venera","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Supplement brand site with education and lab result pages.","image":"https://bappy-alpha.vercel.app/work/ui/11-Venera/desktop/01-about-us.webp"}},{"@type":"ListItem","position":16,"item":{"@type":"CreativeWork","name":"Finsurance","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Banking, investment and insurance website.","image":"https://bappy-alpha.vercel.app/work/ui/14-Fintech/Cover.webp","dateCreated":"2023"}},{"@type":"ListItem","position":17,"item":{"@type":"CreativeWork","name":"Admin Dashboard","genre":"Dashboard UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Inventory, transactions and task management dashboard.","image":"https://bappy-alpha.vercel.app/work/ui/12-Admin-Dashboard/desktop/01-behance-full-view.webp"}},{"@type":"ListItem","position":18,"item":{"@type":"CreativeWork","name":"UBazar","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Grocery delivery app, from onboarding to checkout and order tracking.","image":"https://bappy-alpha.vercel.app/work/ui/04-UBazar/01-splash-screen.webp"}},{"@type":"ListItem","position":19,"item":{"@type":"CreativeWork","name":"Medipathy","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Online pharmacy app with prescription upload and fast delivery.","image":"https://bappy-alpha.vercel.app/work/ui/05-Medipathy/01-splash-screen.webp"}},{"@type":"ListItem","position":20,"item":{"@type":"CreativeWork","name":"Simplelife","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"E-commerce and rewards app with wallet, top-up and error states.","image":"https://bappy-alpha.vercel.app/work/ui/08-Simplelife/01-splash.webp"}},{"@type":"ListItem","position":21,"item":{"@type":"CreativeWork","name":"Uparzon Stuff","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Agent banking app for cash-in, cash-out and B2B transfers.","image":"https://bappy-alpha.vercel.app/work/ui/09-Uparzon-Stuff/01-splash-screen-1.webp"}},{"@type":"ListItem","position":22,"item":{"@type":"CreativeWork","name":"ForexPixel","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Forex trading app with live charts, quotes and positions.","image":"https://bappy-alpha.vercel.app/work/ui/13-ForexPixel/01-splash-screen.webp"}},{"@type":"ListItem","position":23,"item":{"@type":"CreativeWork","name":"Ludo Masters","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Ludo game app UI with online, friends and computer modes.","image":"https://bappy-alpha.vercel.app/work/ui/15-Ludo-Masters/01-loader.webp"}},{"@type":"ListItem","position":24,"item":{"@type":"CreativeWork","name":"Uparzon Medicine","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Medicine shop and doctor appointment app.","image":"https://bappy-alpha.vercel.app/work/ui/16-Uparzon-Medicine/01-doctors.webp"}},{"@type":"ListItem","position":25,"item":{"@type":"CreativeWork","name":"Vimory","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Slideshow and photo editing app: visual design and style guide.","image":"https://bappy-alpha.vercel.app/work/ui/17-Vimory/07-visual-design.webp"}}]}</script><!--/build:work-ld-->
@@ -1915,16 +1980,18 @@
               </a>
             </div>
             <div class="trust" data-load style="--d:520">
-              <span class="fvr" id="fvr-badge" title="Level One Seller on Fiverr">
+              <a class="fvr" id="fvr-badge" href="https://www.fiverr.com/bappy360" target="_blank" rel="noopener" aria-label="Fiverr Level One Seller, rated 5.0 from 12 reviews">
                 <span class="fvr-logo" aria-hidden="true">fi</span>
                 <span class="fvr-txt"><small>Fiverr</small><b>Level One Seller</b></span>
                 <span class="fvr-lvl" aria-hidden="true"><i></i><i></i><i></i></span>
-              </span>
+                <span class="fvr-rate" aria-hidden="true"><i>★</i> 5.0 (12)</span>
+              </a>
               <ul class="trust-facts" role="list"><li><span><b>7+</b> years</span></li><li><span><b>500+</b> projects</span></li><li><span><b>100+</b> clients</span></li></ul>
             </div>
           </div>
 
           <div class="hero-visual" id="hero-visual" data-load style="--d:120">
+            <div class="logo3d" id="logo3d" aria-hidden="true"><div class="l3-spin"></div></div>
             <div class="hv-layer" style="transform:translate(calc(var(--px) * -8px), calc(var(--py) * -8px))">
               <div class="hv-glow"></div>
               <div class="orbit o1"></div>
@@ -2004,9 +2071,9 @@
             <h3>Sahkil Hossen</h3>
             <p>Known as <span class="hl">bappy360</span>. Since 2019 I have designed for e-commerce and media brands, hospital marketing, Shopify apps and stores, and the Envato marketplace. Every project begins with understanding the why, before touching a single pixel.</p>
             <ul class="focus" role="list" aria-label="Focus areas">
-              <li><span>01</span>Branding and typography</li>
-              <li><span>02</span>Motion design and social media</li>
-              <li><span>03</span>UI/UX and print design</li>
+              <li><span>01</span>UI/UX for web, apps and Shopify</li>
+              <li><span>02</span>Brand identity and typography</li>
+              <li><span>03</span>Social media and motion content</li>
             </ul>
             <!-- EDIT: টুলের তালিকা (রিজিউম থেকে) -->
             <div class="tools-card" data-reveal>
@@ -2376,6 +2443,34 @@
     <!-- ================= CONTACT ================= -->
 
     <!-- How it works -->
+    <!-- ================= REVIEWS (real Fiverr reviews) ================= -->
+    <section class="section rv-section" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <div class="section-head rv-head">
+          <div>
+            <p class="eyebrow" data-reveal>Client reviews</p>
+            <h2 class="section-title mask" id="reviews-title" data-reveal-mask><span>Rated 5.0 by clients worldwide</span></h2>
+          </div>
+          <a class="rv-score" href="https://www.fiverr.com/bappy360" target="_blank" rel="noopener" data-reveal aria-label="5.0 out of 5 from 12 reviews on Fiverr">
+            <b>5.0</b>
+            <span class="rv-stars" aria-hidden="true">★★★★★</span>
+            <small>12 reviews on Fiverr · Level 1</small>
+          </a>
+        </div>
+        <div class="rv-track" id="rv-track" role="list" aria-label="Client reviews">
+          <figure class="rv-card" role="listitem"><div class="rv-top"><span class="rv-stars" aria-label="5 stars">★★★★★</span><span class="rv-tag">Repeat client</span></div><blockquote>Great Work as always!! It is always a pleasure working with Bappy, he is attentive to details, very professional and high quality work!!!</blockquote><figcaption><span class="rv-av" aria-hidden="true">F</span><span><b>falconvision365</b><small>🇺🇸 United States · Apr 2026</small></span><span class="rv-meta">Flyer design · 5 days</span></figcaption></figure>
+          <figure class="rv-card" role="listitem"><div class="rv-top"><span class="rv-stars" aria-label="5 stars">★★★★★</span></div><blockquote>Thank you for your hard work Bappy making the flyers. They're lovely. They match the colour scheme I was going for and contain all the important information necessary. Bappy is happy to help you make it perfect too by making any tweaks you need.</blockquote><figcaption><span class="rv-av" aria-hidden="true">K</span><span><b>kerryylc</b><small>🇬🇧 United Kingdom · Jun 2025</small></span><span class="rv-meta">Flyer design · 4 days</span></figcaption></figure>
+          <figure class="rv-card" role="listitem"><div class="rv-top"><span class="rv-stars" aria-label="5 stars">★★★★★</span><span class="rv-tag">Repeat client</span></div><blockquote>It is ALWAYS wonderful working with Sh Bappy!! Very professional, creative designs, and just beautiful work!</blockquote><figcaption><span class="rv-av" aria-hidden="true">F</span><span><b>falconvision365</b><small>🇺🇸 United States · Apr 2025</small></span><span class="rv-meta">Flyer design · 2 days</span></figcaption></figure>
+          <figure class="rv-card" role="listitem"><div class="rv-top"><span class="rv-stars" aria-label="5 stars">★★★★★</span><span class="rv-tag">Repeat client</span></div><blockquote>Great Work, Always on Time, and Easy to work with!!!</blockquote><figcaption><span class="rv-av" aria-hidden="true">F</span><span><b>falconvision365</b><small>🇺🇸 United States · Nov 2024</small></span><span class="rv-meta">Flyer design · 3 days</span></figcaption></figure>
+          <figure class="rv-card" role="listitem"><div class="rv-top"><span class="rv-stars" aria-label="5 stars">★★★★★</span><span class="rv-tag">Repeat client</span></div><blockquote>Great Work as Always!</blockquote><figcaption><span class="rv-av" aria-hidden="true">F</span><span><b>falconvision365</b><small>🇺🇸 United States · May 2025</small></span><span class="rv-meta">Flyer design · 3 days</span></figcaption></figure>
+        </div>
+        <div class="rv-foot">
+          <div class="rv-dots" id="rv-dots" aria-hidden="true"></div>
+          <a class="btn btn-ghost rv-all" href="https://www.fiverr.com/bappy360" target="_blank" rel="noopener">Read all reviews on Fiverr <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-process" id="process" aria-labelledby="process-title">
       <div class="wrap">
         <div class="section-head">
@@ -2449,6 +2544,55 @@
     </section>
 
     <!-- FAQ -->
+    <!-- ================= PRICING ================= -->
+    <section class="section pr-section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>Pricing</p>
+            <h2 class="section-title mask" id="pricing-title" data-reveal-mask><span>Simple ways to work together</span></h2>
+          </div>
+          <p class="section-intro" data-reveal>Clear starting prices. Every project gets a short call or brief first, so the quote matches what you actually need.</p>
+        </div>
+        <div class="pr-grid">
+          <article class="pr-card" data-reveal>
+            <p class="pr-name">Print and flyer</p>
+            <p class="pr-price"><small>from</small> $20</p>
+            <p class="pr-desc">Flyers, brochures, posters and leaflets, print-ready with editable files.</p>
+            <ul class="pr-list" role="list">
+              <li><b>Basic $20</b> · one side, 9 revisions, 1 day</li>
+              <li><b>Standard $35</b> · double side, mockup, unlimited revisions, 2 days</li>
+              <li><b>Premium $60</b> · brochure or more pages, mockup, unlimited revisions, 3 days</li>
+            </ul>
+            <a class="btn btn-ghost pr-btn" href="https://www.fiverr.com/bappy360/do-professional-corporate-flyers-leaflets-brochures-postcards" target="_blank" rel="noopener">Order on Fiverr <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </article>
+          <article class="pr-card is-hot" data-reveal style="--d:80">
+            <span class="pr-badge">Most flexible</span>
+            <p class="pr-name">Design on demand</p>
+            <p class="pr-price">$15<small>/hour</small></p>
+            <p class="pr-desc">Ongoing social media, banners, edits and small UI tasks, billed by the hour.</p>
+            <ul class="pr-list" role="list">
+              <li>Social posts, carousels and ads</li>
+              <li>Short reels and motion edits</li>
+              <li>Quick turnaround, weekly or monthly</li>
+            </ul>
+            <a class="btn btn-lime pr-btn" href="https://www.fiverr.com/bappy360" target="_blank" rel="noopener">Hire on Fiverr <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </article>
+          <article class="pr-card" data-reveal style="--d:160">
+            <p class="pr-name">UI/UX and brand projects</p>
+            <p class="pr-price pr-quote">Custom quote</p>
+            <p class="pr-desc">Websites, Shopify stores, app UI and brand identities, scoped after a short call.</p>
+            <ul class="pr-list" role="list">
+              <li>Figma screens for web and mobile</li>
+              <li>Brand identity and guidelines</li>
+              <li>Handoff-ready files and prototypes</li>
+            </ul>
+            <a class="btn btn-ghost pr-btn" href="#contact">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-alt section-faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
         <div class="faq-side">
@@ -2546,6 +2690,7 @@
             <div class="info-card" data-reveal style="--i:1">
               <h3>Book a call</h3>
               <a class="info-row" href="https://calendly.com/shbappy-pro/30min" target="_blank" rel="noopener"><span class="info-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></span><span>Schedule 30 minutes on Calendly</span></a>
+              <a class="info-row" href="https://www.fiverr.com/bappy360" target="_blank" rel="noopener"><span class="info-ico" aria-hidden="true" style="color:#1dbf73;font:800 13px/1 var(--font-display)">fi</span><span>Hire me on Fiverr · 5.0 ★ (12 reviews)</span></a>
             </div>
             <div class="info-card" data-reveal style="--i:2">
               <h3>Connect</h3>
@@ -2599,7 +2744,7 @@
         </nav>
         <nav class="ft-col" aria-label="Social">
           <p class="ft-h">Elsewhere</p>
-          <ul role="list"><li><a href="https://www.behance.net/shbappy" target="_blank" rel="noopener">Behance<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://dribbble.com/shbappy" target="_blank" rel="noopener">Dribbble<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://www.linkedin.com/in/shbappy/" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://graphicriver.net/user/bappy360" target="_blank" rel="noopener">GraphicRiver<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://www.freepik.com/author/shbappy360" target="_blank" rel="noopener">Freepik<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://www.flickr.com/photos/shbappy/" target="_blank" rel="noopener">Flickr<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li></ul>
+          <ul role="list"><li><a href="https://www.behance.net/shbappy" target="_blank" rel="noopener">Behance<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://dribbble.com/shbappy" target="_blank" rel="noopener">Dribbble<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://www.linkedin.com/in/shbappy/" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://graphicriver.net/user/bappy360" target="_blank" rel="noopener">GraphicRiver<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://www.freepik.com/author/shbappy360" target="_blank" rel="noopener">Freepik<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://www.fiverr.com/bappy360" target="_blank" rel="noopener">Fiverr<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://www.flickr.com/photos/shbappy/" target="_blank" rel="noopener">Flickr<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li></ul>
         </nav>
         <div class="ft-col">
           <p class="ft-h">Contact</p>
@@ -2634,6 +2779,8 @@
         <li><a href="#motion">Motion</a></li>
         <li><a href="#social">Social</a></li>
         <li><a href="#resume">Resume</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#pricing">Pricing</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <a class="btn btn-lime" href="#contact">Let's talk</a>
@@ -4862,12 +5009,13 @@ void main(){
     };
     const go = (hash) => () => { kp.close(); if (!hash.includes('/')) { const el = document.getElementById(hash.slice(1)); if (el) el.scrollIntoView({ behavior: motion ? 'smooth' : 'auto' }); history.replaceState(null, '', hash); } else location.hash = hash; };
     const items = [
-      ...[['#home', 'Home'], ['#about', 'About me'], ['#work', 'UI/UX design'], ['#cases', 'Case studies'], ['#motion', 'Motion work'], ['#social', 'Social media design'], ['#resume', 'Resume and experience'], ['#process', 'Process'], ['#faq', 'FAQ'], ['#contact', 'Contact']]
+      ...[['#home', 'Home'], ['#about', 'About me'], ['#work', 'UI/UX design'], ['#cases', 'Case studies'], ['#motion', 'Motion work'], ['#social', 'Social media design'], ['#resume', 'Resume and experience'], ['#process', 'Process'], ['#reviews', 'Client reviews'], ['#pricing', 'Pricing'], ['#faq', 'FAQ'], ['#contact', 'Contact']]
         .filter(([h]) => document.querySelector(h)).map(([h, t]) => ({ g: 'Sections', t, ico: I.sec, run: go(h) })),
       { g: 'Actions', t: 'Start a project', sub: 'contact form', ico: I.act, run: go('#contact') },
       { g: 'Actions', t: 'Copy email address', sub: 'shbappy.pro@gmail.com', ico: I.act, run: () => { navigator.clipboard?.writeText('shbappy.pro@gmail.com'); kp.close(); } },
       { g: 'Actions', t: 'Download resume', sub: 'PDF', ico: I.act, run: () => { kp.close(); window.open('/resume.pdf', '_blank', 'noopener'); } },
       { g: 'Actions', t: 'Switch light / dark theme', ico: I.act, run: () => { kp.close(); $('#theme-btn')?.click(); } },
+      { g: 'Elsewhere', t: 'Fiverr', sub: 'Level One · 5.0', ico: I.ext, run: () => { kp.close(); window.open('https://www.fiverr.com/bappy360', '_blank', 'noopener'); } },
       { g: 'Elsewhere', t: 'Behance', ico: I.ext, run: () => { kp.close(); window.open('https://www.behance.net/shbappy', '_blank', 'noopener'); } },
       { g: 'Elsewhere', t: 'Dribbble', ico: I.ext, run: () => { kp.close(); window.open('https://dribbble.com/shbappy', '_blank', 'noopener'); } },
       { g: 'Elsewhere', t: 'LinkedIn', ico: I.ext, run: () => { kp.close(); window.open('https://www.linkedin.com/in/shbappy/', '_blank', 'noopener'); } }
@@ -4936,7 +5084,7 @@ void main(){
     const motion = document.documentElement.classList.contains('motion');
     /* HUD: current section + scroll percent */
     const sec = $('#hud-sec'), pct = $('#hud-pct');
-    const names = { home: 'Home', about: 'About', work: 'UI/UX', cases: 'Case studies', motion: 'Motion', social: 'Social', resume: 'Resume', process: 'Process', faq: 'FAQ', contact: 'Contact' };
+    const names = { home: 'Home', about: 'About', work: 'UI/UX', cases: 'Case studies', motion: 'Motion', social: 'Social', resume: 'Resume', process: 'Process', reviews: 'Reviews', pricing: 'Pricing', faq: 'FAQ', contact: 'Contact' };
     if (sec) {
       const io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) sec.textContent = names[e.target.id] || ''; }), { rootMargin: '-45% 0px -50% 0px' });
       Object.keys(names).forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
@@ -5083,6 +5231,50 @@ void main(){
     setTimeout(() => setOn(curKey), 300);
     /* Light haptic tick on supported phones */
     tab.addEventListener('click', () => { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} });
+  })();
+  </script>
+  <script>
+  /* ===== Reviews dots + 3D logo ===== */
+  (() => {
+    const motion = document.documentElement.classList.contains('motion');
+    /* Reviews: dots follow the swipe position */
+    const tr = document.getElementById('rv-track'), dots = document.getElementById('rv-dots');
+    if (tr && dots) {
+      const cards = Array.from(tr.children);
+      cards.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.addEventListener('click', () => tr.scrollTo({ left: c.offsetLeft - tr.offsetLeft, behavior: motion ? 'smooth' : 'auto' })); dots.appendChild(b); });
+      const upd = () => { const x = tr.scrollLeft, w = tr.scrollWidth - tr.clientWidth; let k = 0; cards.forEach((c, i) => { if (c.offsetLeft - tr.offsetLeft <= x + 40) k = i; }); if (x >= w - 4) k = cards.length - 1; Array.from(dots.children).forEach((d, i) => d.classList.toggle('is-on', i === k)); };
+      tr.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); upd();
+    }
+    /* 3D logo: stacked layers give depth; it idles, follows the pointer, drags, and tilts with the phone */
+    const box = document.getElementById('logo3d');
+    if (!box) return;
+    const spin = box.querySelector('.l3-spin'), N = 14, D = 1.1;
+    for (let i = 0; i < N; i++) {
+      const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('viewBox', '0 0 783 792');
+      s.innerHTML = '<use href="#logo"/>';
+      const z = (i - (N - 1) / 2) * D;
+      s.style.setProperty('--z', z + 'px');
+      if (i === N - 1) s.classList.add('front'); else if (i === 0) s.classList.add('back');
+      else { const t = i / (N - 1); s.style.setProperty('--c', 'rgb(' + Math.round(70 + 60 * t) + ',' + Math.round(95 + 80 * t) + ',0)'); }
+      spin.appendChild(s);
+    }
+    let rx = -12, ry = 20, tx = rx, ty = ry, vy = motion ? 0.35 : 0, drag = null, run = false;
+    const loop = () => {
+      if (!drag) ty += vy;
+      rx += (tx - rx) * 0.12; ry += (ty - ry) * 0.12;
+      spin.style.setProperty('--rx', rx.toFixed(2) + 'deg'); spin.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+      if (motion && inView) requestAnimationFrame(loop); else run = false;
+    };
+    let inView = true;
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView && !run && motion) { run = true; requestAnimationFrame(loop); } }).observe(box);
+    if (!motion) { spin.style.setProperty('--ry', '20deg'); return; }
+    box.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, rx: tx, ry: ty }; box.setPointerCapture(e.pointerId); vy = 0; });
+    box.addEventListener('pointermove', (e) => { if (!drag) return; ty = drag.ry + (e.clientX - drag.x) * 0.8; tx = Math.max(-60, Math.min(60, drag.rx - (e.clientY - drag.y) * 0.6)); });
+    const end = () => { if (!drag) return; drag = null; vy = 0.35; tx = -12; };
+    box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+    addEventListener('pointermove', (e) => { if (drag || e.pointerType !== 'mouse') return; tx = -12 + ((e.clientY / innerHeight) - 0.5) * -30; }, { passive: true });
+    addEventListener('deviceorientation', (e) => { if (drag || e.gamma == null) return; tx = Math.max(-40, Math.min(40, (e.beta - 45) * -0.6)); ty += (e.gamma * 0.04); }, { passive: true });
   })();
   </script>
 </body>
