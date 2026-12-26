@@ -1550,6 +1550,50 @@
     @keyframes uix-prog { to { transform: scaleX(1); } }
     @media (max-width: 980px) { .uix-main { grid-template-columns: minmax(0, 1fr); } .uix-num b { font-size: 56px; } .uix-name { margin-top: 6px; } }
     @media (max-width: 620px) { .uix-label span { display: none; } .uix-thumb { width: 148px; } .uix-about { -webkit-line-clamp: 2; } .uix-info-in { gap: 10px; } }
+    /* Spotlight v2: wipe transitions, pause control, drag rail, scroll track and the "Show all" grid */
+    html.motion .uix-item.from-next { animation: uix-wipe-n .85s var(--ease) both; }
+    html.motion .uix-item.from-prev { animation: uix-wipe-p .85s var(--ease) both; }
+    @keyframes uix-wipe-n { from { clip-path: inset(0 0 0 100% round var(--radius-lg)); transform: translateX(48px); } to { clip-path: inset(0 round var(--radius-lg)); transform: none; } }
+    @keyframes uix-wipe-p { from { clip-path: inset(0 100% 0 0 round var(--radius-lg)); transform: translateX(-48px); } to { clip-path: inset(0 round var(--radius-lg)); transform: none; } }
+    .uix-item.is-out.to-prev { transform: translateX(-4%) scale(.97); }
+    .uix-item.is-out.to-next { transform: translateX(4%) scale(.97); }
+    html.motion .uix-num b { display: inline-block; animation: uix-up .7s var(--ease) both; }
+    @keyframes uix-up { from { opacity: 0; transform: translateY(45%); } }
+    .uix-arrows { align-items: center; }
+    .uix-play .i-play, .uix-play[aria-pressed="true"] .i-pause { display: none; }
+    .uix-play[aria-pressed="true"] .i-play { display: block; }
+    .uix-play svg { width: 15px; height: 15px; }
+    .uix-all { display: inline-flex; align-items: center; gap: 8px; height: 42px; margin-left: 6px; padding: 0 18px 0 15px; border-radius: 999px; border: 1px solid var(--lime-35); background: var(--lime-06); color: var(--accent-text); font: 600 14px/1 var(--font-body); cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+    .uix-all svg { width: 17px; height: 17px; transition: transform .5s var(--ease); }
+    .uix-all:hover, .uix-all:focus-visible { background: var(--lime); border-color: var(--lime); color: var(--on-lime); outline: none; }
+    .uix-all:hover svg { transform: rotate(90deg); }
+    .uix-all[aria-expanded="true"] svg { transform: rotate(45deg); }
+    .uix-rail { cursor: grab; }
+    .uix-rail.is-drag { cursor: grabbing; scroll-snap-type: none; }
+    .uix-rail.is-drag .uix-thumb { pointer-events: none; }
+    .uix-track { position: relative; height: 2px; margin-top: -4px; border-radius: 2px; background: var(--border); overflow: hidden; }
+    .uix-track i { position: absolute; inset: 0 auto 0 0; width: var(--tw, 20%); border-radius: 2px; background: var(--lime); transform: translateX(var(--tx, 0)); }
+    .uix-cap em { display: none; margin-left: auto; flex: none; font: 500 11px/1 var(--font-mono); font-style: normal; letter-spacing: .04em; color: var(--muted-fg); }
+    .uix-thumb-art::after { content: "View screens \2197"; position: absolute; right: 10px; bottom: 10px; z-index: 3; padding: 7px 12px; border-radius: 999px; background: var(--lime); color: var(--on-lime); font: 600 12px/1 var(--font-body); opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .45s var(--ease); pointer-events: none; }
+    .uix-thumb.is-on .uix-thumb-art::after, .uix.is-all .uix-thumb:hover .uix-thumb-art::after, .uix.is-all .uix-thumb:focus-visible .uix-thumb-art::after { opacity: 1; transform: none; }
+    .uix-thumb:not(.is-on) .uix-thumb-art::after { content: "Preview"; background: rgba(16, 16, 16, .82); color: #fff; }
+    .uix:not(.is-all) .uix-thumb:not(.is-on):hover .uix-thumb-art::after { opacity: 1; transform: none; }
+    .uix.is-all .uix-thumb:not(.is-on) .uix-thumb-art::after { content: "View screens \2197"; background: var(--lime); color: var(--on-lime); }
+
+    /* "Show all": the rail opens into a full grid of every project */
+    .uix.is-all .uix-rail { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 26px 18px; overflow: visible; cursor: default; padding-top: 10px; -webkit-mask-image: none; mask-image: none; }
+    .uix.is-all .uix-rail li { min-width: 0; }
+    .uix.is-all .uix-thumb { width: 100%; }
+    .uix.is-all .uix-thumb-art { border-radius: 16px; }
+    .uix.is-all .uix-thumb-art img { filter: none; }
+    .uix.is-all .uix-cap b { font-size: 15.5px; }
+    .uix.is-all .uix-cap em { display: block; }
+    .uix.is-all .uix-track, .uix.is-all .uix-step, .uix.is-all .uix-play, .uix.is-all .uix-prog { display: none; }
+    html.motion .uix.is-all.uix-stagger .uix-rail li { animation: uix-pop .7s var(--ease) both; animation-delay: calc(var(--k, 0) * 28ms); }
+    @keyframes uix-pop { from { opacity: 0; transform: translateY(26px) scale(.96); clip-path: inset(30% 0 0 0 round 16px); } to { clip-path: inset(0 round 16px); } }
+    ::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+    .ui-more #ui-more-btn svg { transition: transform .4s var(--ease); }
+    @media (max-width: 620px) { .uix-all span { display: none; } .uix-all { width: 42px; padding: 0; justify-content: center; margin-left: 0; } .uix-arrow { width: 38px; height: 38px; } .uix.is-all .uix-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } .uix.is-all .uix-cap em { display: none; } }
   </style>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -1810,13 +1854,16 @@
             <div class="uix-info" id="uix-info" aria-live="polite"></div>
           </div>
           <div class="uix-railhead">
-            <p class="uix-label"><b id="uix-total">25</b> projects <span>· tap any to preview</span></p>
+            <p class="uix-label"><b id="uix-total">25</b> projects <span>· drag, tap or use the arrows</span></p>
             <div class="uix-arrows">
-              <button class="uix-arrow" type="button" data-uix-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-              <button class="uix-arrow" type="button" data-uix-step="1" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+              <button class="uix-arrow uix-play" id="uix-play" type="button" aria-label="Pause slideshow" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.8l-10-6.4c-.7-.4-1.6.1-1.6.9z"/></svg></button>
+              <button class="uix-arrow uix-step" type="button" data-uix-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="uix-arrow uix-step" type="button" data-uix-step="1" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+              <button class="uix-all" id="uix-all" type="button" aria-expanded="false" aria-controls="ui-grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>Show all</span></button>
             </div>
           </div>
           <ul class="uix-rail" id="ui-grid" role="list" aria-label="All UI/UX projects"></ul>
+          <div class="uix-track" aria-hidden="true"><i id="uix-track"></i></div>
         </div>
         <div class="ui-more" id="ui-more" data-reveal>
           <button class="btn btn-ghost" type="button" id="ui-more-btn" aria-expanded="false" aria-controls="ui-grid" hidden>
@@ -3567,17 +3614,28 @@ void main(){
       };
 
       /* Spotlight showcase: a big live preview of one project plus a rail with every project,
-         so all of them are visible at first glance (no "Show all" step). Auto-advances while in view. */
+         so all of them are visible at first glance. "Show all" opens the rail into a full grid.
+         Auto-advances while in view (with a pause button), wipes between projects, drag-scroll rail. */
       const uix = $('#uix'), sWrap = $('#uix-stage'), info = $('#uix-info'), totalEl = $('#uix-total');
+      const playBtn = $('#uix-play'), allBtn = $('#uix-all'), track = $('#uix-track');
+      const moreWrap = $('#ui-more'), moreBtn = $('#ui-more-btn');
       const AUTO_MS = 6000;
-      let active = 'all', token = 0, expanded = false, list = projects, sel = 0, timer = 0, auto = !!motion, inView = false, hover = false, swiped = false;
+      let active = 'all', token = 0, expanded = false, list = projects, sel = 0, timer = 0;
+      let all = false, auto = !!motion, inView = false, hover = false, swiped = false, dragged = false;
       const pad = (n) => String(n).padStart(2, '0');
       const colorOf = (p) => p.color || PALETTE[projects.indexOf(p) % PALETTE.length];
-      const openP = (p, el) => { if (swiped) return; opener = el; location.hash = '#ui/' + p.slug; };
-      const moreWrap = $('#ui-more'), moreBtn = $('#ui-more-btn');
-      if (moreBtn) moreBtn.hidden = true;
+      const openP = (p, el) => { if (swiped || dragged) return; opener = el; location.hash = '#ui/' + p.slug; };
       uix.style.setProperty('--uix-ms', AUTO_MS + 'ms');
 
+      const setAuto = (on) => {
+        auto = !!on && !!motion;
+        if (playBtn) {
+          playBtn.hidden = !motion;
+          playBtn.setAttribute('aria-pressed', String(!auto));
+          playBtn.setAttribute('aria-label', auto ? 'Pause slideshow' : 'Play slideshow');
+        }
+        restart();
+      };
       const thumbArt = (p) => {
         const t = mk('span', 'uix-thumb-art');
         t.style.setProperty('--pc', colorOf(p));
@@ -3587,19 +3645,28 @@ void main(){
         else { t.classList.add('is-mob'); mob.slice(0, 3).forEach((s) => t.appendChild(phone(s, 640, altOf(p, s)))); }
         return t;
       };
-      const restart = () => {
+      function restart() {
         clearTimeout(timer);
         uix.classList.remove('is-playing');
-        if (!auto || !inView || hover || document.hidden || list.length < 2) return;
+        if (!auto || !inView || hover || all || document.hidden || list.length < 2) return;
         void uix.offsetWidth;
         uix.classList.add('is-playing');
         timer = setTimeout(() => show(sel + 1, 'auto'), AUTO_MS);
+      }
+      const centerRail = (smooth) => {
+        if (all) return;
+        const b = $$('.uix-thumb', grid)[sel];
+        if (!b) return;
+        const li = b.parentElement;
+        grid.scrollTo({ left: Math.max(0, li.offsetLeft - (grid.clientWidth - li.offsetWidth) / 2), behavior: smooth && motion ? 'smooth' : 'auto' });
       };
       const show = (i, how) => {
         if (!list.length) return;
-        sel = (i + list.length) % list.length;
+        const next = (i + list.length) % list.length;
+        const dir = how === 'init' ? 0 : (i >= sel ? 1 : -1);
+        sel = next;
         const p = list[sel];
-        const item = mk('div', 'ui-item is-wide is-in uix-item');
+        const item = mk('div', 'ui-item is-wide is-in uix-item' + (dir > 0 ? ' from-next' : dir < 0 ? ' from-prev' : ''));
         const art = mk('article', 'ui-card uix-card');
         const st = stage(p, true);
         st.style.setProperty('--pc', colorOf(p));
@@ -3609,7 +3676,11 @@ void main(){
         hit.addEventListener('click', () => openP(p, hit));
         art.append(st, hit);
         item.appendChild(art);
-        $$('.uix-item', sWrap).forEach((o) => { o.classList.add('is-out'); setTimeout(() => o.remove(), motion ? 600 : 0); });
+        $$('.uix-item', sWrap).forEach((o) => {
+          if (o.classList.contains('is-out')) { o.remove(); return; }
+          o.classList.add('is-out', dir < 0 ? 'to-next' : 'to-prev');
+          setTimeout(() => o.remove(), motion ? 650 : 0);
+        });
         sWrap.appendChild(item);
         scrollPreview(art);
 
@@ -3626,15 +3697,18 @@ void main(){
         inner.append(mk('p', 'ui-meta', metaOf(p)), go);
         info.appendChild(inner);
 
-        const thumbs = $$('.uix-thumb', grid);
-        thumbs.forEach((b, k) => { const on = k === sel; b.classList.toggle('is-on', on); b.setAttribute('aria-current', on ? 'true' : 'false'); });
-        const cur = thumbs[sel];
-        if (cur) {
-          const li = cur.parentElement, x = li.offsetLeft - (how === 'init' ? 0 : (grid.clientWidth - li.offsetWidth) / 2);
-          // Only move the rail itself, never the page.
-          grid.scrollTo({ left: Math.max(0, x), behavior: motion && how !== 'init' ? 'smooth' : 'auto' });
-        }
+        $$('.uix-thumb', grid).forEach((b, k) => { const on = k === sel; b.classList.toggle('is-on', on); b.setAttribute('aria-current', on ? 'true' : 'false'); });
+        centerRail(how !== 'init');
         restart();
+      };
+      const edge = () => {
+        grid.classList.toggle('at-end', grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4);
+        if (track && grid.scrollWidth) {
+          const w = Math.min(100, (grid.clientWidth / grid.scrollWidth) * 100);
+          const max = grid.scrollWidth - grid.clientWidth;
+          track.style.setProperty('--tw', w + '%');
+          track.style.setProperty('--tx', (max > 0 ? (grid.scrollLeft / max) * (100 / w - 1) * 100 : 0) + '%');
+        }
       };
       const render = () => {
         list = projects.filter((p) => active === 'all' || p.tslug === active);
@@ -3642,34 +3716,95 @@ void main(){
         if (totalEl) totalEl.textContent = String(list.length);
         list.forEach((p, i) => {
           const li = mk('li');
+          li.style.setProperty('--k', String(i));
           const b = mk('button', 'uix-thumb');
           b.type = 'button';
-          b.setAttribute('aria-label', p.name + ', ' + p.type + ': preview');
+          b.setAttribute('aria-label', p.name + ', ' + p.type + (all ? ': open screens' : ': preview'));
           const cap = mk('span', 'uix-cap');
-          cap.append(mk('small', '', pad(i + 1)), mk('b', '', p.name));
+          cap.append(mk('small', '', pad(i + 1)), mk('b', '', p.name), mk('em', '', p.type));
           const prog = mk('span', 'uix-prog'); prog.appendChild(mk('i'));
           b.append(thumbArt(p), cap, prog);
-          b.addEventListener('click', () => { auto = false; if (i === sel) openP(p, b); else show(i); });
+          b.addEventListener('click', () => {
+            if (dragged) return;
+            if (all || i === sel) { if (!all) setAuto(false); openP(p, b); return; }
+            setAuto(false);
+            show(i);
+          });
           li.appendChild(b);
           grid.appendChild(li);
         });
         show(0, 'init');
-        edge();
+        requestAnimationFrame(edge);
+        syncAll();
       };
-      const edge = () => grid.classList.toggle('at-end', grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4);
+
+      /* Show all: rail <-> grid. Uses the View Transitions API to morph each thumbnail into place where supported. */
+      const label = () => (all ? 'Show less' : 'Show all ' + list.length + ' projects');
+      function syncAll() {
+        if (allBtn) { allBtn.setAttribute('aria-expanded', String(all)); $('span', allBtn).textContent = all ? 'Show less' : 'Show all'; }
+        if (moreBtn) { moreBtn.hidden = false; moreBtn.setAttribute('aria-expanded', String(all)); $('span', moreBtn).textContent = label(); }
+        $$('.uix-thumb', grid).forEach((b, k) => b.setAttribute('aria-label', list[k].name + ', ' + list[k].type + (all ? ': open screens' : ': preview')));
+      }
+      const setAll = (on) => {
+        if (on === all) return;
+        const apply = () => {
+          all = on;
+          uix.classList.toggle('is-all', on);
+          syncAll();
+          if (!on) {
+            const top = uix.getBoundingClientRect().top;
+            if (top < 0 || top > window.innerHeight * 0.6) window.scrollTo({ top: window.scrollY + top - 90, behavior: 'auto' });
+            requestAnimationFrame(() => { centerRail(false); edge(); });
+          }
+          restart();
+        };
+        const thumbs = $$('.uix-thumb', grid);
+        if (motion && document.startViewTransition) {
+          uix.classList.remove('uix-stagger');
+          thumbs.forEach((b, k) => { b.style.viewTransitionName = 'uixt' + k; });
+          const vt = document.startViewTransition(apply);
+          vt.finished.finally(() => thumbs.forEach((b) => { b.style.viewTransitionName = ''; }));
+        } else {
+          uix.classList.add('uix-stagger');
+          apply();
+        }
+      };
+      allBtn?.addEventListener('click', () => setAll(!all));
+      moreBtn?.addEventListener('click', () => {
+        const opening = !all;
+        setAll(opening);
+        if (opening) grid.scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'start' });
+      });
+      playBtn?.addEventListener('click', () => setAuto(!auto));
+
       grid.addEventListener('scroll', raf(edge), { passive: true });
-      $$('[data-uix-step]', uix).forEach((b) => b.addEventListener('click', () => { auto = false; show(sel + Number(b.dataset.uixStep)); }));
+      window.addEventListener('resize', raf(() => { edge(); centerRail(false); }));
+      $$('[data-uix-step]', uix).forEach((b) => b.addEventListener('click', () => { setAuto(false); show(sel + Number(b.dataset.uixStep)); }));
       grid.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        e.preventDefault(); auto = false;
+        if (all || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+        e.preventDefault(); setAuto(false);
         show(sel + (e.key === 'ArrowRight' ? 1 : -1));
         $$('.uix-thumb', grid)[sel]?.focus({ preventScroll: true });
+      });
+      // Drag the rail with a mouse (touch already scrolls natively).
+      let dx = null, dl = 0;
+      grid.addEventListener('pointerdown', (e) => { if (all || e.pointerType !== 'mouse' || e.button !== 0) return; dx = e.clientX; dl = grid.scrollLeft; dragged = false; });
+      window.addEventListener('pointermove', (e) => {
+        if (dx === null) return;
+        const d = e.clientX - dx;
+        if (!dragged && Math.abs(d) > 6) { dragged = true; grid.classList.add('is-drag'); }
+        if (dragged) grid.scrollLeft = dl - d;
+      });
+      window.addEventListener('pointerup', () => {
+        if (dx === null) return;
+        dx = null; grid.classList.remove('is-drag');
+        if (dragged) setTimeout(() => { dragged = false; }, 60);
       });
       // Swipe the big preview on touch screens.
       let sx = null;
       sWrap.addEventListener('pointerdown', (e) => { sx = e.clientX; swiped = false; });
       sWrap.addEventListener('pointerup', (e) => {
-        if (sx !== null && Math.abs(e.clientX - sx) > 50) { swiped = true; auto = false; show(sel + (e.clientX < sx ? 1 : -1)); setTimeout(() => { swiped = false; }, 50); }
+        if (sx !== null && Math.abs(e.clientX - sx) > 50) { swiped = true; setAuto(false); show(sel + (e.clientX < sx ? 1 : -1)); setTimeout(() => { swiped = false; }, 60); }
         sx = null;
       });
       uix.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; restart(); } });
@@ -3678,6 +3813,7 @@ void main(){
       uix.addEventListener('focusout', (e) => { if (!uix.contains(e.relatedTarget)) { hover = false; restart(); } });
       document.addEventListener('visibilitychange', restart);
       new IntersectionObserver(([e]) => { inView = e.isIntersecting; restart(); }, { threshold: 0.4 }).observe(uix);
+      setAuto(auto);
       render();
 
       /* Type filter, only when there is more than one type */
