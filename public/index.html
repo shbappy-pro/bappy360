@@ -1666,6 +1666,74 @@
 
     /* Decode effect on eyebrows */
     .eyebrow.is-decoding { font-variant-numeric: tabular-nums; }
+    /* ===== 2030 layer: boot sequence, HUD frame, holo cards, film grain, cursor aurora, title scan ===== */
+    /* Boot sequence (first visit per session, about one second) */
+    .boot { position: fixed; inset: 0; z-index: 400; display: none; place-items: center; background: #070707; color: #e9e9e9; pointer-events: none; }
+    html.motion:not(.no-boot) .boot { display: grid; animation: boot-out .7s cubic-bezier(.7, 0, .2, 1) 1.25s forwards; }
+    @keyframes boot-out { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+    .boot-in { display: grid; gap: 16px; width: min(420px, 80vw); font: 500 12px/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+    .boot-logo { display: flex; align-items: center; gap: 12px; font: 600 22px/1 var(--font-display); letter-spacing: -.01em; text-transform: none; color: #fff; }
+    .boot-logo svg { width: 34px; height: 34px; color: var(--lime); }
+    .boot-line { display: flex; justify-content: space-between; color: #8a8a8a; }
+    .boot-line b { color: var(--lime); font-weight: 500; }
+    .boot-bar { height: 2px; background: #222; overflow: hidden; border-radius: 2px; }
+    .boot-bar i { display: block; height: 100%; background: var(--lime); box-shadow: 0 0 12px var(--lime); transform-origin: left; animation: boot-bar 1.1s cubic-bezier(.6, .1, .2, 1) both; }
+    @keyframes boot-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .boot-pct::after { content: "100%"; }
+    html.motion .boot-in { animation: boot-flick .5s steps(2) both; }
+    @keyframes boot-flick { 0% { opacity: 0; } 50% { opacity: .4; } 100% { opacity: 1; } }
+
+    html.motion.loaded:not(.no-boot) .hero [data-load] { transition-delay: calc(var(--d, 0) * 1ms + 1250ms); }
+    /* HUD frame: corner brackets + live readouts (large screens) */
+    .hud { display: none; }
+    @media (min-width: 1200px) and (min-height: 700px) {
+      .hud { position: fixed; inset: 14px; z-index: 80; display: block; pointer-events: none; font: 500 10.5px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted-fg); }
+      .hud i { position: absolute; width: 18px; height: 18px; border: 0 solid var(--lime-35); }
+      .hud .c1 { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+      .hud .c2 { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+      .hud .c3 { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+      .hud .c4 { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+      .hud span { position: absolute; display: flex; align-items: center; gap: 8px; white-space: nowrap; padding: 5px 9px; border-radius: 7px; background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+      .hud .h-tl, .hud .h-tr { top: 2px; } .hud .h-bl { bottom: 2px; }
+      .hud .h-tl { top: 6px; left: 28px; }
+      .hud .h-tr { top: 6px; right: 28px; }
+      .hud .h-bl { bottom: 6px; left: 28px; }
+      .hud b { color: var(--ink); font-weight: 500; }
+      .hud .h-tl b { color: var(--accent-text); }
+      .hud .blink { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 8px var(--lime); }
+      html.motion .hud .blink { animation: hud-blink 1.6s steps(2) infinite; }
+      html.motion .hud { animation: hud-in 1s var(--ease) 1.6s both; }
+    }
+    @keyframes hud-blink { 50% { opacity: .2; } }
+    @keyframes hud-in { from { opacity: 0; } }
+    html.no-boot.motion .hud { animation-delay: .3s; }
+
+    /* Holographic spotlight on cards: a lime rim and glow follow the cursor */
+    .has-holo { position: relative; }
+    .holo { position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; }
+    .holo::before, .holo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+    .holo::before { padding: 1px; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--lime), rgba(108, 140, 255, .55) 45%, transparent 70%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+    .holo::after { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 255, 0, .07), transparent 60%); }
+    .has-holo:hover > .holo { opacity: 1; }
+    :root[data-theme="light"] .holo::after { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(111, 150, 0, .08), transparent 60%); }
+
+    /* Film grain + cursor aurora */
+    .grain { position: fixed; inset: -50%; z-index: 79; pointer-events: none; opacity: .045; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    html.motion .grain { animation: grain 1.2s steps(6) infinite; }
+    @keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); } 60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); } }
+    :root[data-theme="light"] .grain { opacity: .03; }
+    .aurora { display: none; }
+    @media (hover: hover) and (pointer: fine) {
+      html.motion .aurora { display: block; position: fixed; left: 0; top: 0; z-index: 0; width: 720px; height: 720px; margin: -360px 0 0 -360px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(200, 255, 0, .07), rgba(108, 140, 255, .04) 55%, transparent); opacity: 0; transition: opacity .8s; will-change: transform; }
+      html.motion .aurora.is-on { opacity: 1; }
+      :root[data-theme="light"] .aurora { display: none !important; }
+    }
+
+    /* Section titles: a scan line sweeps down once as they reveal */
+    .section-title.mask { position: relative; }
+    html.motion .section-title.mask.is-in::after { content: ""; position: absolute; left: -2%; right: -2%; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--lime), transparent); box-shadow: 0 0 18px var(--lime); pointer-events: none; animation: title-scan 1.15s var(--ease) .15s both; }
+    @keyframes title-scan { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
   </style>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -1677,6 +1745,23 @@
 <!--build:work-ld--><script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","@id":"https://bappy-alpha.vercel.app/#work","name":"Portfolio of Sahkil Hossen (SH Bappy)","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"Noundesign","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Growth-focused UI/UX agency website: niches, process, case studies and FAQ in a deep-blue theme.","image":"https://bappy-alpha.vercel.app/work/ui/18-Noundesign/desktop/01-home.webp"}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"Kimbo","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Shopify store redesign for an Italian coffee brand, desktop and mobile.","image":"https://bappy-alpha.vercel.app/work/ui/01-Kimbo/desktop/02-web-kimbo-homepage-2-0.webp"}},{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"Artic Maze","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"E-commerce design agency site for Shopify brands, in two homepage directions.","image":"https://bappy-alpha.vercel.app/work/ui/19-Artic-Maze/desktop/01-home.webp"}},{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"Hexitt","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Premium glassware e-commerce with product, collection and mobile views.","image":"https://bappy-alpha.vercel.app/work/ui/02-Hexitt/desktop/01-hexitt-product-page.webp"}},{"@type":"ListItem","position":5,"item":{"@type":"CreativeWork","name":"Xwhite","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Teeth-whitening Shopify store: product grid, bundles and social proof, in two versions.","image":"https://bappy-alpha.vercel.app/work/ui/20-Xwhite/desktop/01-home.webp"}},{"@type":"ListItem","position":6,"item":{"@type":"CreativeWork","name":"Fully CBD","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Wellness brand site with product and about pages.","image":"https://bappy-alpha.vercel.app/work/ui/03-Fully-CBD/desktop/01-fully-cbd.webp"}},{"@type":"ListItem","position":7,"item":{"@type":"CreativeWork","name":"Emani","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Clean-beauty skincare store with home and collection pages.","image":"https://bappy-alpha.vercel.app/work/ui/21-Emani/desktop/01-home.webp"}},{"@type":"ListItem","position":8,"item":{"@type":"CreativeWork","name":"Citydogs","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Pet store Shopify theme: home, collection, product and account pages.","image":"https://bappy-alpha.vercel.app/work/ui/06-Citydogs/desktop/02-city-dogs-homepage-pc-version.webp"}},{"@type":"ListItem","position":9,"item":{"@type":"CreativeWork","name":"SolveXmedia","genre":"Landing page UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Lead-generation agency site and funnel landing page with a neon teal theme.","image":"https://bappy-alpha.vercel.app/work/ui/22-SolveXmedia/desktop/01-funnels-landing.webp"}},{"@type":"ListItem","position":10,"item":{"@type":"CreativeWork","name":"Everlight","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Calm, warm website for an independent funeral celebrant.","image":"https://bappy-alpha.vercel.app/work/ui/23-Everlight/desktop/01-home.webp"}},{"@type":"ListItem","position":11,"item":{"@type":"CreativeWork","name":"Fabel","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Fashion store home page explorations and product pages.","image":"https://bappy-alpha.vercel.app/work/ui/07-Fabel/desktop/02-fabel-home-web.webp"}},{"@type":"ListItem","position":12,"item":{"@type":"CreativeWork","name":"DPMC","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Corporate site for a data protection and privacy compliance consultancy.","image":"https://bappy-alpha.vercel.app/work/ui/24-DPMC/desktop/01-home.webp"}},{"@type":"ListItem","position":13,"item":{"@type":"CreativeWork","name":"Landing Pages","genre":"Landing page UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Ten landing pages for beauty, CBD, legal, real estate, healthcare and SaaS brands.","image":"https://bappy-alpha.vercel.app/work/ui/10-Landing-Pages/desktop/01-lanafaire-home-page.webp"}},{"@type":"ListItem","position":14,"item":{"@type":"CreativeWork","name":"Car Rental","genre":"Landing page UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Luxury car rental landing page with fleet browsing and FAQ.","image":"https://bappy-alpha.vercel.app/work/ui/25-Car-Rental/desktop/01-home.webp"}},{"@type":"ListItem","position":15,"item":{"@type":"CreativeWork","name":"Venera","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Supplement brand site with education and lab result pages.","image":"https://bappy-alpha.vercel.app/work/ui/11-Venera/desktop/01-about-us.webp"}},{"@type":"ListItem","position":16,"item":{"@type":"CreativeWork","name":"Finsurance","genre":"Website UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Banking, investment and insurance website.","image":"https://bappy-alpha.vercel.app/work/ui/14-Fintech/Cover.webp","dateCreated":"2023"}},{"@type":"ListItem","position":17,"item":{"@type":"CreativeWork","name":"Admin Dashboard","genre":"Dashboard UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Inventory, transactions and task management dashboard.","image":"https://bappy-alpha.vercel.app/work/ui/12-Admin-Dashboard/desktop/01-behance-full-view.webp"}},{"@type":"ListItem","position":18,"item":{"@type":"CreativeWork","name":"UBazar","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Grocery delivery app, from onboarding to checkout and order tracking.","image":"https://bappy-alpha.vercel.app/work/ui/04-UBazar/01-splash-screen.webp"}},{"@type":"ListItem","position":19,"item":{"@type":"CreativeWork","name":"Medipathy","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Online pharmacy app with prescription upload and fast delivery.","image":"https://bappy-alpha.vercel.app/work/ui/05-Medipathy/01-splash-screen.webp"}},{"@type":"ListItem","position":20,"item":{"@type":"CreativeWork","name":"Simplelife","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"E-commerce and rewards app with wallet, top-up and error states.","image":"https://bappy-alpha.vercel.app/work/ui/08-Simplelife/01-splash.webp"}},{"@type":"ListItem","position":21,"item":{"@type":"CreativeWork","name":"Uparzon Stuff","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Agent banking app for cash-in, cash-out and B2B transfers.","image":"https://bappy-alpha.vercel.app/work/ui/09-Uparzon-Stuff/01-splash-screen-1.webp"}},{"@type":"ListItem","position":22,"item":{"@type":"CreativeWork","name":"ForexPixel","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Forex trading app with live charts, quotes and positions.","image":"https://bappy-alpha.vercel.app/work/ui/13-ForexPixel/01-splash-screen.webp"}},{"@type":"ListItem","position":23,"item":{"@type":"CreativeWork","name":"Ludo Masters","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Ludo game app UI with online, friends and computer modes.","image":"https://bappy-alpha.vercel.app/work/ui/15-Ludo-Masters/01-loader.webp"}},{"@type":"ListItem","position":24,"item":{"@type":"CreativeWork","name":"Uparzon Medicine","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Medicine shop and doctor appointment app.","image":"https://bappy-alpha.vercel.app/work/ui/16-Uparzon-Medicine/01-doctors.webp"}},{"@type":"ListItem","position":25,"item":{"@type":"CreativeWork","name":"Vimory","genre":"Mobile app UI/UX design","creator":{"@id":"https://bappy-alpha.vercel.app/#person"},"description":"Slideshow and photo editing app: visual design and style guide.","image":"https://bappy-alpha.vercel.app/work/ui/17-Vimory/07-visual-design.webp"}}]}</script><!--/build:work-ld-->
 </head>
 <body>
+  <script>try{if(sessionStorage.getItem('b360boot'))document.documentElement.classList.add('no-boot');else sessionStorage.setItem('b360boot','1')}catch(e){document.documentElement.classList.add('no-boot')}</script>
+  <div class="boot" aria-hidden="true">
+    <div class="boot-in">
+      <div class="boot-logo"><svg><use href="#logo"/></svg>bappy360</div>
+      <div class="boot-line"><span>Loading portfolio</span><b class="boot-pct"></b></div>
+      <div class="boot-bar"><i></i></div>
+      <div class="boot-line"><span>UI/UX · Brand · Motion</span><span>Dhaka · 2030</span></div>
+    </div>
+  </div>
+  <div class="hud" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>
+    <span class="h-tl"><em class="blink"></em>SH.Bappy <b id="hud-sec">Home</b></span>
+    <span class="h-tr">23.81°N 90.41°E <b>Dhaka</b></span>
+    <span class="h-bl">Scroll <b id="hud-pct">000</b>%</span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="aurora" id="aurora" aria-hidden="true"></div>
+
   <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -2683,7 +2768,7 @@
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) setActive(en.target.id); });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['home', 'about', 'work', 'motion', 'social', 'resume', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+    ['home', 'about', 'work', 'cases', 'motion', 'social', 'resume', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
     setActive('home');
     window.addEventListener('resize', raf(moveDockInd));
     document.fonts?.ready.then(moveDockInd);
@@ -4735,6 +4820,50 @@ void main(){
     });
     const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
     $$('.k-mod').forEach((k) => { k.textContent = mac ? '⌘K' : 'Ctrl K'; });
+  })();
+  </script>
+  <script>
+  /* ===== 2030 layer: HUD readouts, holo spotlight cards, cursor aurora ===== */
+  (() => {
+    const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+    const motion = document.documentElement.classList.contains('motion');
+    /* HUD: current section + scroll percent */
+    const sec = $('#hud-sec'), pct = $('#hud-pct');
+    const names = { home: 'Home', about: 'About', work: 'UI/UX', cases: 'Case studies', motion: 'Motion', social: 'Social', resume: 'Resume', process: 'Process', faq: 'FAQ', contact: 'Contact' };
+    if (sec) {
+      const io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) sec.textContent = names[e.target.id] || ''; }), { rootMargin: '-45% 0px -50% 0px' });
+      Object.keys(names).forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    }
+    if (pct) {
+      let q = false;
+      const upd = () => { q = false; const m = document.documentElement.scrollHeight - innerHeight; pct.textContent = String(Math.round(m > 0 ? (scrollY / m) * 100 : 0)).padStart(3, '0'); };
+      addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+    }
+    /* Holo spotlight on cards (pointer devices only) */
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const SEL = '.tl-card, .mw-card, .ps-card, .info-card, .cred-card, .tools-card, .resume-card, .cs-card, .uix-info, .faq-item, .ui-card';
+      const add = (el) => { if (el.querySelector(':scope > .holo')) return; el.classList.add('has-holo'); const h = document.createElement('span'); h.className = 'holo'; h.setAttribute('aria-hidden', 'true'); el.appendChild(h); };
+      const scan = () => $$(SEL).forEach(add);
+      scan(); setTimeout(scan, 1500); setTimeout(scan, 4000);
+      new MutationObserver(() => { clearTimeout(scan.t); scan.t = setTimeout(scan, 200); }).observe(document.body, { childList: true, subtree: true });
+      let last = null;
+      addEventListener('pointermove', (e) => {
+        const c = e.target.closest && e.target.closest('.has-holo');
+        if (!c) return;
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        last = c;
+      }, { passive: true });
+    }
+    /* Cursor aurora: a soft light that trails the cursor */
+    const au = $('#aurora');
+    if (au && motion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, run = false;
+      const loop = () => { x += (tx - x) * 0.08; y += (ty - y) * 0.08; au.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; if (Math.abs(tx - x) + Math.abs(ty - y) > 0.5) requestAnimationFrame(loop); else run = false; };
+      addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; au.classList.add('is-on'); if (!run) { run = true; requestAnimationFrame(loop); } }, { passive: true });
+      document.addEventListener('pointerleave', () => au.classList.remove('is-on'));
+    }
   })();
   </script>
 </body>
