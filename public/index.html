@@ -119,6 +119,7 @@
     ],
     "knowsAbout": ["UI/UX Design", "E-commerce Website Design", "Shopify Store Design", "Mobile App UI Design", "Brand Identity", "Typography", "Social Media Design", "Motion Graphics", "Print Design"],
     "knowsLanguage": ["bn", "en", "hi"],
+    "award": "Fiverr Level One Seller",
     "sameAs": [
       "https://www.behance.net/shbappy",
       "https://www.linkedin.com/in/shbappy/",
@@ -1594,6 +1595,77 @@
     ::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
     .ui-more #ui-more-btn svg { transition: transform .4s var(--ease); }
     @media (max-width: 620px) { .uix-all span { display: none; } .uix-all { width: 42px; padding: 0; justify-content: center; margin-left: 0; } .uix-arrow { width: 38px; height: 38px; } .uix.is-all .uix-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } .uix.is-all .uix-cap em { display: none; } }
+    /* ===== Futuristic layer: trust strip, Fiverr badge, command palette, back-to-top ring, decode eyebrows ===== */
+    .status-time { display: inline-flex; align-items: center; gap: 8px; padding-left: 10px; margin-left: 2px; border-left: 1px solid var(--border-2); font-family: var(--font-mono); font-size: 12px; letter-spacing: .02em; color: var(--muted-fg); font-variant-numeric: tabular-nums; }
+    .trust { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 30px; }
+    .fvr { position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 7px 16px 7px 7px; border-radius: 999px; background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(120deg, #1dbf73, var(--lime), #1dbf73) border-box; border: 1px solid transparent; color: var(--ink); text-decoration: none; overflow: hidden; isolation: isolate; }
+    .fvr::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(29, 191, 115, .16) 50%, transparent 65%); transform: translateX(-100%); }
+    html.motion .fvr::after { animation: fvr-shine 4.5s var(--ease) 1.5s infinite; }
+    @keyframes fvr-shine { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+    .fvr-logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #1dbf73; color: #fff; font: 800 15px/1 var(--font-display); letter-spacing: -.04em; flex: none; }
+    .fvr-txt { display: grid; gap: 3px; line-height: 1.1; }
+    .fvr-txt small { font: 500 10.5px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted-fg); }
+    .fvr-txt b { font-size: 14.5px; font-weight: 600; }
+    .fvr-lvl { display: flex; gap: 3px; margin-left: 2px; }
+    .fvr-lvl i { width: 7px; height: 7px; border-radius: 2px; background: var(--border-2); transform: rotate(45deg); }
+    .fvr-lvl i:first-child { background: #1dbf73; box-shadow: 0 0 8px #1dbf73; }
+    a.fvr:hover { transform: translateY(-2px); }
+    a.fvr { transition: transform .4s var(--ease); }
+    .trust-facts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--muted-fg); }
+    .trust-facts b { color: var(--ink); font-weight: 600; }
+    .trust-facts li { display: inline-flex; align-items: center; gap: 16px; }
+    .trust-facts li + li::before { content: ""; width: 4px; height: 4px; margin-left: -10px; border-radius: 50%; background: var(--lime); opacity: .7; }
+
+    /* Command palette (Ctrl/Cmd + K) */
+    .k-btn { display: none; align-items: center; gap: 6px; height: 38px; padding: 0 10px 0 12px; border-radius: 999px; border: 1px solid var(--border-2); background: transparent; color: var(--muted-fg); font: 500 12px/1 var(--font-mono); cursor: pointer; transition: border-color .3s, color .3s; }
+    .k-btn svg { width: 15px; height: 15px; }
+    .k-btn kbd { white-space: nowrap; padding: 3px 6px; border-radius: 6px; background: var(--muted); font: inherit; color: var(--ink); }
+    .k-btn:hover, .k-btn:focus-visible { border-color: var(--lime); color: var(--ink); outline: none; }
+    @media (min-width: 1100px) { .k-btn { display: inline-flex; } }
+    .kp { position: fixed; inset: 0; z-index: 300; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 12vh 16px 16px; border: 0; background: transparent; color: var(--ink); }
+    .kp::backdrop { background: rgba(5, 5, 5, .62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .kp-box { position: relative; width: min(640px, 100%); margin: 0 auto; border-radius: 22px; background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid var(--border-2); box-shadow: 0 0 0 1px rgba(200, 255, 0, .08), 0 40px 120px -30px rgba(0, 0, 0, .8), 0 0 80px -40px var(--lime); overflow: hidden; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+    .kp-box::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, var(--lime), transparent); opacity: .7; }
+    html.motion .kp[open] .kp-box { animation: kp-in .45s var(--ease) both; }
+    @keyframes kp-in { from { opacity: 0; transform: translateY(-14px) scale(.97); filter: blur(6px); } }
+    .kp-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+    .kp-head svg { width: 20px; height: 20px; color: var(--lime); flex: none; }
+    .kp-input { flex: 1; min-width: 0; height: 32px; border: 0; background: none; color: var(--ink); font: 500 17px/1 var(--font-body); outline: none; }
+    .kp .kp-input, .kp .kp-input:focus { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; outline: none; }
+    .kp-input::placeholder { color: var(--muted-fg); }
+    .kp-esc { padding: 4px 8px; border-radius: 7px; border: 1px solid var(--border-2); background: none; color: var(--muted-fg); font: 500 11px/1 var(--font-mono); cursor: pointer; }
+    .kp-list { max-height: min(56vh, 460px); margin: 0; padding: 8px; overflow-y: auto; list-style: none; scrollbar-width: thin; }
+    .kp-group { padding: 12px 12px 6px; font: 500 10.5px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted-fg); }
+    .kp-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; cursor: pointer; color: var(--ink); }
+    .kp-ico { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--muted); color: var(--muted-fg); flex: none; overflow: hidden; }
+    .kp-ico svg { width: 16px; height: 16px; }
+    .kp-ico img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .kp-t { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kp-t small { margin-left: 8px; font-size: 12.5px; font-weight: 400; color: var(--muted-fg); }
+    .kp-go { opacity: 0; font: 500 11px/1 var(--font-mono); color: var(--on-lime); background: var(--lime); padding: 4px 7px; border-radius: 6px; }
+    .kp-item[aria-selected="true"] { background: var(--lime-06); box-shadow: inset 0 0 0 1px var(--lime-35); }
+    .kp-item[aria-selected="true"] .kp-ico { color: var(--lime); }
+    .kp-item[aria-selected="true"] .kp-go { opacity: 1; }
+    .kp-item mark { background: none; color: var(--accent-text); font-weight: 700; }
+    .kp-empty { padding: 28px 12px; text-align: center; color: var(--muted-fg); font-size: 14px; }
+    .kp-foot { display: flex; gap: 16px; padding: 10px 18px; border-top: 1px solid var(--border); font: 500 11px/1 var(--font-mono); color: var(--muted-fg); }
+    .kp-foot kbd { padding: 2px 5px; margin-right: 4px; border-radius: 5px; border: 1px solid var(--border-2); font: inherit; }
+    @media (max-width: 620px) { .kp { padding-top: 8vh; } .kp-foot { display: none; } }
+
+    /* Back to top with scroll progress ring */
+    .totop { position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: clamp(18px, 3vh, 30px); z-index: 90; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: var(--card); color: var(--ink); cursor: pointer; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6); opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .4s, transform .5s var(--ease); }
+    .totop.is-on { opacity: 1; transform: none; pointer-events: auto; }
+    .totop svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .totop .ring circle { fill: none; stroke-width: 2; }
+    .totop .ring .bg { stroke: var(--border-2); }
+    .totop .ring .fg { stroke: var(--lime); stroke-linecap: round; stroke-dasharray: 150.8; stroke-dashoffset: calc(150.8 * (1 - var(--p, 0))); }
+    .totop .arr { width: 18px; height: 18px; transition: transform .4s var(--ease); }
+    .totop:hover .arr { transform: translateY(-3px); }
+    .totop:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    @media (max-width: 1099px) { .totop { display: none; } }
+
+    /* Decode effect on eyebrows */
+    .eyebrow.is-decoding { font-variant-numeric: tabular-nums; }
   </style>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -1637,7 +1709,7 @@
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <p class="status" data-load style="--d:0"><span class="pulse" aria-hidden="true"></span>Open to freelance projects</p>
+            <p class="status" data-load style="--d:0"><span class="pulse" aria-hidden="true"></span>Open to freelance projects<span class="status-time" id="dhaka-time" aria-live="off"></span></p>
             <p class="hello" data-load style="--d:40">Hi, I'm <b>SH Bappy</b><span class="hello-line" aria-hidden="true"></span></p>
             <h1 class="hero-title" id="hero-title">
               <span class="visually-hidden">SH Bappy (Sahkil Hossen), UI/UX, visual and brand designer, designing clarity for e-commerce websites, Shopify stores, app UI, brand identity, social media and typography</span>
@@ -1658,8 +1730,8 @@
               </span>
             </h1>
             <p class="lede" data-load style="--d:300">
-              Motion and graphics designer specialising in <strong>branding and typography</strong>.
-              I lead motion and creative work at <strong>Lubdok</strong> and <strong>The ETC</strong>,
+              UI/UX, visual and brand designer for <strong>e-commerce, apps and brands</strong>.
+              I lead creative and motion work at <strong>Lubdok</strong> and <strong>The ETC</strong>,
               with 500+ projects for startups, agencies and global clients.
             </p>
             <div class="hero-actions" data-load style="--d:400">
@@ -1671,6 +1743,14 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
                 Download resume
               </a>
+            </div>
+            <div class="trust" data-load style="--d:520">
+              <span class="fvr" id="fvr-badge" title="Level One Seller on Fiverr">
+                <span class="fvr-logo" aria-hidden="true">fi</span>
+                <span class="fvr-txt"><small>Fiverr</small><b>Level One Seller</b></span>
+                <span class="fvr-lvl" aria-hidden="true"><i></i><i></i><i></i></span>
+              </span>
+              <ul class="trust-facts" role="list"><li><span><b>7+</b> years</span></li><li><span><b>500+</b> projects</span></li><li><span><b>100+</b> clients</span></li></ul>
             </div>
           </div>
 
@@ -2399,6 +2479,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="dock-pill dock-cta" style="--i:2">
+      <button class="k-btn" type="button" data-kp-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd class="k-mod">⌘K</kbd></button>
       <a class="dock-talk" href="#contact">Let's talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <button class="icon-btn theme-btn" id="theme-btn" type="button" aria-label="Switch to light theme">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
@@ -2407,6 +2488,20 @@
       <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </div>
+
+  <!-- Command palette: Ctrl/Cmd + K or "/" -->
+  <dialog class="kp" id="kp" aria-label="Search the site">
+    <div class="kp-box">
+      <div class="kp-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="kp-input" id="kp-input" type="text" placeholder="Search projects, case studies, sections..." autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="kp-list" aria-label="Search">
+        <button class="kp-esc" id="kp-esc" type="button">ESC</button>
+      </div>
+      <ul class="kp-list" id="kp-list" role="listbox" aria-label="Results"></ul>
+      <div class="kp-foot"><span><kbd>↑</kbd><kbd>↓</kbd>move</span><span><kbd>↵</kbd>open</span><span><kbd>esc</kbd>close</span></div>
+    </div>
+  </dialog>
+  <button class="totop" id="totop" type="button" aria-label="Back to top"><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle class="bg" cx="26" cy="26" r="24"/><circle class="fg" cx="26" cy="26" r="24"/></svg><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
   <!-- UI/UX project viewer (opens at #ui/<project>) -->
   <dialog class="gallery ui-view" id="ui-view" aria-labelledby="uv-title">
@@ -4517,6 +4612,129 @@ void main(){
     if (location.hash.startsWith('#case/')) load();
     else if ('IntersectionObserver' in window) { const o = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '900px' }); o.observe(document.getElementById('cases')); }
     else load();
+  })();
+  </script>
+  <script>
+  /* ===== Futuristic layer: live Dhaka time, decode eyebrows, back-to-top ring, command palette ===== */
+  (() => {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+    const motion = document.documentElement.classList.contains('motion');
+
+    /* Live local time in Dhaka, so international clients see the time difference */
+    const tEl = $('#dhaka-time');
+    if (tEl) {
+      const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit' });
+      const tick = () => { tEl.textContent = fmt.format(new Date()) + ' in Dhaka'; };
+      tick(); setInterval(tick, 20000);
+    }
+
+    /* Eyebrow labels decode from random glyphs the first time they scroll into view */
+    if (motion && 'IntersectionObserver' in window) {
+      const G = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>_#';
+      const decode = (el) => {
+        const final = el.textContent; let f = 0; const total = 22;
+        el.setAttribute('aria-label', final); el.classList.add('is-decoding');
+        const step = () => {
+          f++;
+          el.textContent = final.split('').map((c, i) => (c === ' ' || i < (f / total) * final.length) ? c : G[(Math.random() * G.length) | 0]).join('');
+          if (f < total) requestAnimationFrame(() => setTimeout(step, 28)); else { el.textContent = final; el.classList.remove('is-decoding'); el.removeAttribute('aria-label'); }
+        };
+        step();
+      };
+      const io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); setTimeout(() => decode(e.target), 150); } }), { threshold: 0.6 });
+      $$('.section .eyebrow').forEach((el) => { if (el.children.length === 0 && el.textContent.trim().length < 40) io.observe(el); });
+    }
+
+    /* Back to top: the ring fills as the page scrolls */
+    const top = $('#totop');
+    if (top) {
+      let q = false;
+      const upd = () => {
+        q = false;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        top.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+        top.classList.toggle('is-on', scrollY > innerHeight * 1.2);
+      };
+      addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true });
+      upd();
+      top.addEventListener('click', () => { scrollTo({ top: 0, behavior: motion ? 'smooth' : 'auto' }); $('#home a, #home button')?.focus({ preventScroll: true }); });
+    }
+
+    /* Command palette: Ctrl/Cmd + K or "/" jumps to any section, project, case study or action */
+    const kp = $('#kp'), input = $('#kp-input'), listEl = $('#kp-list');
+    if (!kp || typeof kp.showModal !== 'function') return;
+    const I = {
+      sec: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg>',
+      act: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+      ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>'
+    };
+    const go = (hash) => () => { kp.close(); if (!hash.includes('/')) { const el = document.getElementById(hash.slice(1)); if (el) el.scrollIntoView({ behavior: motion ? 'smooth' : 'auto' }); history.replaceState(null, '', hash); } else location.hash = hash; };
+    const items = [
+      ...[['#home', 'Home'], ['#about', 'About me'], ['#work', 'UI/UX design'], ['#cases', 'Case studies'], ['#motion', 'Motion work'], ['#social', 'Social media design'], ['#resume', 'Resume and experience'], ['#process', 'Process'], ['#faq', 'FAQ'], ['#contact', 'Contact']]
+        .filter(([h]) => document.querySelector(h)).map(([h, t]) => ({ g: 'Sections', t, ico: I.sec, run: go(h) })),
+      { g: 'Actions', t: 'Start a project', sub: 'contact form', ico: I.act, run: go('#contact') },
+      { g: 'Actions', t: 'Copy email address', sub: 'shbappy.pro@gmail.com', ico: I.act, run: () => { navigator.clipboard?.writeText('shbappy.pro@gmail.com'); kp.close(); } },
+      { g: 'Actions', t: 'Download resume', sub: 'PDF', ico: I.act, run: () => { kp.close(); window.open('/resume.pdf', '_blank', 'noopener'); } },
+      { g: 'Actions', t: 'Switch light / dark theme', ico: I.act, run: () => { kp.close(); $('#theme-btn')?.click(); } },
+      { g: 'Elsewhere', t: 'Behance', ico: I.ext, run: () => { kp.close(); window.open('https://www.behance.net/shbappy', '_blank', 'noopener'); } },
+      { g: 'Elsewhere', t: 'Dribbble', ico: I.ext, run: () => { kp.close(); window.open('https://dribbble.com/shbappy', '_blank', 'noopener'); } },
+      { g: 'Elsewhere', t: 'LinkedIn', ico: I.ext, run: () => { kp.close(); window.open('https://www.linkedin.com/in/shbappy/', '_blank', 'noopener'); } }
+    ];
+    let loaded = false;
+    const load = async () => {
+      if (loaded) return; loaded = true;
+      try {
+        const [ui, cs] = await Promise.all([fetch('/work/ui/manifest.json').then((r) => r.ok ? r.json() : null).catch(() => null), fetch('/work/cases/cases.json').then((r) => r.ok ? r.json() : null).catch(() => null)]);
+        (ui?.projects || []).forEach((p) => items.push({ g: 'UI/UX projects', t: p.name, sub: p.type, ico: I.sec, run: go('#ui/' + p.slug) }));
+        (cs?.items || []).forEach((c) => items.push({ g: 'Case studies', t: c.name, sub: c.sub, ico: '<img alt="" loading="lazy" src="/work/cases/' + c.dir + '/' + c.mods[0].f + '">', run: go('#case/' + c.slug) }));
+        render();
+      } catch (e) { /* palette still works with sections and actions */ }
+    };
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const hl = (t, q) => { if (!q) return esc(t); const i = t.toLowerCase().indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); };
+    const score = (it, q) => { if (!q) return 1; const t = it.t.toLowerCase(), s = (it.sub || '').toLowerCase() + ' ' + it.g.toLowerCase(); if (t.startsWith(q)) return 3; if (t.includes(q)) return 2; if (s.includes(q)) return 1; let k = 0; for (const c of t) if (c === q[k]) k++; return k === q.length ? 0.5 : 0; };
+    let shown = [], cur = 0;
+    function render() {
+      const q = input.value.trim().toLowerCase();
+      shown = items.map((it) => [it, score(it, q)]).filter(([, s]) => s > 0).sort((a, b) => (q ? b[1] - a[1] : 0)).map(([it]) => it).slice(0, q ? 40 : 60);
+      if (!q) { const order = ['Sections', 'Actions', 'UI/UX projects', 'Case studies', 'Elsewhere']; shown.sort((a, b) => order.indexOf(a.g) - order.indexOf(b.g)); }
+      listEl.textContent = '';
+      if (!shown.length) { const e = document.createElement('li'); e.className = 'kp-empty'; e.textContent = 'Nothing found. Try "shop", "app" or "brand".'; listEl.appendChild(e); return; }
+      let g = '';
+      shown.forEach((it, i) => {
+        if (!q && it.g !== g) { g = it.g; const h = document.createElement('li'); h.className = 'kp-group'; h.setAttribute('role', 'presentation'); h.textContent = g; listEl.appendChild(h); }
+        const li = document.createElement('li');
+        li.className = 'kp-item'; li.id = 'kp-o' + i; li.setAttribute('role', 'option');
+        li.innerHTML = '<span class="kp-ico">' + it.ico + '</span><span class="kp-t">' + hl(it.t, q) + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</span><span class="kp-go">↵</span>';
+        li.addEventListener('mousemove', () => sel(i, false));
+        li.addEventListener('click', () => it.run());
+        listEl.appendChild(li);
+      });
+      sel(0, true);
+    }
+    function sel(i, scroll) {
+      cur = (i + shown.length) % shown.length;
+      $$('.kp-item', listEl).forEach((li, k) => li.setAttribute('aria-selected', String(k === cur)));
+      input.setAttribute('aria-activedescendant', 'kp-o' + cur);
+      if (scroll) $('#kp-o' + cur)?.scrollIntoView({ block: 'nearest' });
+    }
+    const open = () => { if (kp.open) return; input.value = ''; render(); kp.showModal(); input.focus(); load(); };
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); sel(cur + 1, true); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); sel(cur - 1, true); }
+      else if (e.key === 'Enter') { e.preventDefault(); shown[cur]?.run(); }
+    });
+    kp.addEventListener('click', (e) => { if (e.target === kp) kp.close(); });
+    $('#kp-esc')?.addEventListener('click', () => kp.close());
+    $$('[data-kp-open]').forEach((b) => b.addEventListener('click', open));
+    addEventListener('keydown', (e) => {
+      const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable;
+      if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); kp.open ? kp.close() : open(); }
+      else if (e.key === '/' && !typing && !document.querySelector('dialog[open]')) { e.preventDefault(); open(); }
+    });
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    $$('.k-mod').forEach((k) => { k.textContent = mac ? '⌘K' : 'Ctrl K'; });
   })();
   </script>
 </body>
