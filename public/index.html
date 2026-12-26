@@ -1766,6 +1766,61 @@
     .dn-b { transform: translateY(105%); opacity: 0; color: var(--accent-text); }
     .dock-nav a:hover .dn-a, .dock-nav a:focus-visible .dn-a { transform: translateY(-105%); opacity: 0; }
     .dock-nav a:hover .dn-b, .dock-nav a:focus-visible .dn-b { transform: none; opacity: 1; }
+    /* ===== Mobile premium: glass app bars, tab bar with raised Talk button, press feedback ===== */
+    .mtop, .mtab { display: none; }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 72px; }
+      .dock, .hud { display: none !important; }
+      .mtop { position: fixed; top: 0; left: 0; right: 0; z-index: 95; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        height: calc(58px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 14px 0 16px;
+        transition: transform .45s var(--ease), background .35s, border-color .35s, box-shadow .35s; border-bottom: 1px solid transparent; }
+      .mtop.is-glass { background: linear-gradient(180deg, rgba(22, 22, 22, .82), rgba(14, 14, 14, .66)); border-bottom-color: rgba(255, 255, 255, .07);
+        backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .8); }
+      :root[data-theme="light"] .mtop.is-glass { background: rgba(255, 255, 255, .78); border-bottom-color: rgba(0, 0, 0, .06); }
+      .mtop.is-hidden { transform: translateY(-105%); }
+      .mtop-logo { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font: 600 17px/1 var(--font-display); letter-spacing: -.01em; }
+      .mtop-logo svg { width: 28px; height: 28px; color: var(--lime); filter: drop-shadow(0 0 10px rgba(200, 255, 0, .35)); }
+      .mtop-act { display: flex; gap: 8px; }
+      .mtop-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .09);
+        background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)); color: var(--ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); }
+      :root[data-theme="light"] .mtop-btn { border-color: rgba(0, 0, 0, .08); background: rgba(0, 0, 0, .03); }
+      .mtop-btn svg { width: 19px; height: 19px; }
+      .mtop-btn .i-sun, :root[data-theme="light"] .mtop-btn .i-moon { display: none; }
+      :root[data-theme="light"] .mtop-btn .i-sun { display: block; }
+
+      .mtab { position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 95; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
+        height: 66px; padding: 0 6px; border-radius: 26px; isolation: isolate;
+        background: linear-gradient(180deg, rgba(38, 38, 38, .78), rgba(14, 14, 14, .88)); border: 1px solid rgba(255, 255, 255, .09);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), inset 0 -1px 0 rgba(0, 0, 0, .4), 0 24px 48px -16px rgba(0, 0, 0, .85), 0 0 0 1px rgba(0, 0, 0, .3);
+        backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%); transition: transform .45s var(--ease); }
+      .mtab::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 45%); }
+      :root[data-theme="light"] .mtab { background: rgba(255, 255, 255, .82); border-color: rgba(0, 0, 0, .07); box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .25), inset 0 1px 0 #fff; }
+      .mtab-i { position: relative; z-index: 1; display: grid; justify-items: center; gap: 4px; padding: 8px 0; border: 0; background: none; color: var(--muted-fg); text-decoration: none; font: 500 10.5px/1 var(--font-body); letter-spacing: .02em; -webkit-tap-highlight-color: transparent; transition: color .3s; }
+      .mtab-i svg { width: 22px; height: 22px; transition: transform .45s var(--ease); }
+      .mtab-i.is-on { color: var(--accent-text); }
+      .mtab-i.is-on svg { transform: translateY(-1px); filter: drop-shadow(0 0 8px rgba(200, 255, 0, .55)); }
+      .mtab-ind { position: absolute; z-index: 0; top: 9px; left: 0; width: 54px; height: 48px; border-radius: 16px; background: radial-gradient(80% 90% at 50% 0%, rgba(200, 255, 0, .2), rgba(200, 255, 0, .05)); box-shadow: inset 0 0 0 1px rgba(200, 255, 0, .18);
+        transform: translateX(var(--x, 0)); opacity: var(--o, 0); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1), opacity .3s; }
+      .mtab-fab { position: relative; justify-self: center; display: grid; place-items: center; width: 58px; height: 58px; margin-top: -30px; border-radius: 50%; color: var(--on-lime);
+        background: radial-gradient(120% 120% at 30% 15%, #f2ffb0, var(--lime) 40%, #8fcc00 100%);
+        box-shadow: 0 0 0 6px var(--bg), 0 14px 30px -8px rgba(200, 255, 0, .6), inset 0 2px 0 rgba(255, 255, 255, .55), inset 0 -3px 6px rgba(0, 0, 0, .18); -webkit-tap-highlight-color: transparent; }
+      .mtab-fab svg { width: 25px; height: 25px; }
+      .mtab-fab::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid rgba(200, 255, 0, .5); pointer-events: none; }
+      html.motion .mtab-fab::after { animation: fab-ring 2.6s var(--ease) infinite; }
+      @keyframes fab-ring { 0% { transform: scale(.9); opacity: .9; } 70%, 100% { transform: scale(1.35); opacity: 0; } }
+      html.motion .mtop, html.motion .mtab { opacity: 0; }
+      html.motion.loaded .mtop, html.motion.loaded .mtab { opacity: 1; transition: opacity .6s .5s, transform .45s var(--ease), background .35s, border-color .35s; }
+      html.motion:not(.no-boot).loaded .mtop, html.motion:not(.no-boot).loaded .mtab { transition-delay: 1.4s, 0s, 0s, 0s; }
+      .sheet { bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
+      .totop { display: none !important; }
+      .ft { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+
+      /* Press feedback, like a native app */
+      .btn, .cs-card, .uix-thumb, .chip, .cs-chip, .mw-card, .faq-item summary, .uix-arrow, .uix-all, .mtop-btn { -webkit-tap-highlight-color: transparent; }
+      .btn:active, .uix-arrow:active, .uix-all:active, .mtop-btn:active, .mtab-fab:active { transform: scale(.94); transition: transform .12s; }
+      .cs-card:active, .uix-thumb:active, .mw-card:active { transform: scale(.975); transition: transform .15s; }
+      .mtab-i:active svg { transform: scale(.85); }
+    }
   </style>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -2535,7 +2590,7 @@
       <div class="ft-grid">
         <div class="ft-about">
           <a class="footer-brand" href="#home" aria-label="bappy360, back to top"><svg aria-hidden="true" style="color:var(--lime)"><use href="#logo"/></svg>bappy360</a>
-          <p>Motion and graphics designer in Dhaka. Branding, typography, social media and UI/UX for brands worldwide.</p>
+          <p>UI/UX, visual and brand designer in Dhaka. Interfaces, brand identities, social media and motion for brands worldwide.</p>
           <p class="ft-time"><span class="ft-dot" aria-hidden="true"></span>Dhaka, Bangladesh <span aria-hidden="true">·</span> <time id="ft-clock">GMT+6</time></p>
         </div>
         <nav class="ft-col" aria-label="Footer">
@@ -2584,6 +2639,22 @@
       <a class="btn btn-lime" href="#contact">Let's talk</a>
     </nav>
   </div>
+  <!-- Mobile app bars: glass top bar (auto-hides) + bottom tab bar with a raised "Talk" button -->
+  <header class="mtop" id="mtop">
+    <a class="mtop-logo" href="#home" aria-label="bappy360, home"><svg aria-hidden="true"><use href="#logo"/></svg><span>bappy360</span></a>
+    <div class="mtop-act">
+      <button class="mtop-btn" type="button" data-kp-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="mtop-btn" type="button" id="mtop-theme" aria-label="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></button>
+    </div>
+  </header>
+  <nav class="mtab" id="mtab" aria-label="Quick">
+    <span class="mtab-ind" aria-hidden="true"></span>
+    <a class="mtab-i" href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Home</span></a>
+    <a class="mtab-i" href="#work" data-tab="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg><span>UI/UX</span></a>
+    <a class="mtab-fab" href="#contact" aria-label="Let's talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.6A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></a>
+    <a class="mtab-i" href="#cases" data-tab="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Cases</span></a>
+    <button class="mtab-i" type="button" id="mtab-menu" aria-label="Open menu" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Menu</span></button>
+  </nav>
   <div class="dock" id="dock">
     <a class="dock-pill dock-logo" href="#home" style="--i:0" aria-label="bappy360, home">
       <svg aria-hidden="true" style="color:var(--lime)"><use href="#logo"/></svg>bappy360
@@ -4973,6 +5044,45 @@ void main(){
       cur = el;
     }, { passive: true });
     document.addEventListener('pointerleave', () => { if (cur) { cur.classList.remove('is-tilting'); cur.style.transform = ''; cur = null; } });
+  })();
+  </script>
+  <script>
+  /* ===== Mobile app bars ===== */
+  (() => {
+    const top = document.getElementById('mtop'), tab = document.getElementById('mtab');
+    if (!top || !tab) return;
+    const mq = matchMedia('(max-width: 760px)');
+    /* Top bar: glass once scrolled, hides on scroll down, returns on scroll up */
+    let last = scrollY, q = false;
+    const onScroll = () => {
+      q = false;
+      const y = scrollY, d = y - last;
+      top.classList.toggle('is-glass', y > 30);
+      if (Math.abs(d) > 6) { top.classList.toggle('is-hidden', d > 0 && y > 140); last = y; }
+      if (document.querySelector('.sheet.is-open')) top.classList.remove('is-hidden');
+    };
+    addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+    document.getElementById('mtop-theme')?.addEventListener('click', () => document.getElementById('theme-btn')?.click());
+    const menuBtn = document.getElementById('menu-btn'), mBtn = document.getElementById('mtab-menu');
+    mBtn?.addEventListener('click', () => { menuBtn?.click(); setTimeout(() => mBtn.setAttribute('aria-expanded', menuBtn?.getAttribute('aria-expanded') || 'false'), 0); });
+    /* Active tab + sliding glow */
+    const ind = tab.querySelector('.mtab-ind'), tabs = Array.from(tab.querySelectorAll('[data-tab]'));
+    const map = { home: 'home', about: 'home', work: 'work', cases: 'cases', motion: 'cases', social: 'cases' };
+    const setOn = (key) => {
+      let on = null;
+      tabs.forEach((t) => { const hit = t.dataset.tab === key; t.classList.toggle('is-on', hit); if (hit) { on = t; t.setAttribute('aria-current', 'true'); } else t.removeAttribute('aria-current'); });
+      if (on && ind) { const tr = tab.getBoundingClientRect(), r = on.getBoundingClientRect(); ind.style.setProperty('--x', (r.left - tr.left + r.width / 2 - 27) + 'px'); ind.style.setProperty('--o', '1'); }
+      else if (ind) ind.style.setProperty('--o', '0');
+    };
+    let curKey = 'home';
+    const io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { curKey = map[e.target.id] || ''; setOn(curKey); } }), { rootMargin: '-45% 0px -50% 0px' });
+    ['home', 'about', 'work', 'cases', 'motion', 'social', 'resume', 'process', 'faq', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    addEventListener('resize', () => setOn(curKey));
+    mq.addEventListener?.('change', () => setOn(curKey));
+    setTimeout(() => setOn(curKey), 300);
+    /* Light haptic tick on supported phones */
+    tab.addEventListener('click', () => { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} });
   })();
   </script>
 </body>
