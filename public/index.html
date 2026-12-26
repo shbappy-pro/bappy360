@@ -1479,6 +1479,77 @@
     @media (max-width: 560px) { .csv-next { grid-template-columns: 96px 1fr; } .csv-next img { width: 96px; } .csv-next > svg { display: none; } }
     .csv-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 22px; border-radius: var(--radius-lg); background: var(--lime-06); border: 1px solid var(--lime-20); }
     .csv-cta p { margin: 0; font: 600 18px var(--font-display); }
+    /* UI/UX spotlight: one big live preview + a rail that shows every project at once */
+    .uix { display: grid; gap: 20px; }
+    .uix-main { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: clamp(16px, 2.2vw, 28px); align-items: stretch; }
+    .uix-stage { position: relative; display: grid; min-width: 0; }
+    .uix-item { grid-area: 1 / 1; min-width: 0; transition: opacity .55s var(--ease), transform .7s var(--ease); }
+    .uix-item.is-out { opacity: 0; transform: scale(.985); pointer-events: none; }
+    html.motion .uix-item:not(.is-out) { animation: uix-in .7s var(--ease) both; }
+    @keyframes uix-in { from { opacity: 0; transform: translateY(14px) scale(.99); } }
+    .uix .ui-item.is-in .ui-card { animation: none; }
+    .uix-card { height: 100%; }
+    .uix .ui-card:hover, .uix .ui-card:focus-within { transform: none; }
+    .uix .ui-stage { height: 100%; border-bottom: 0; }
+    @media (min-width: 760px) {
+      .uix .ui-item.is-wide .ui-stage { aspect-ratio: 16 / 10; --pw: 19%; }
+      .uix .ui-item.is-wide .browser { width: 76%; }
+      .uix .ui-item.is-wide .st-mixed .browser { left: 8%; width: 68%; }
+      .uix .ui-item.is-wide .st-mixed .phone { --pw: 17%; right: 7%; }
+    }
+    .uix-hit { position: absolute; inset: 0; z-index: 4; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius-lg); }
+    .uix-hit:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
+
+    .uix-info { position: relative; display: flex; min-width: 0; border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--border); overflow: hidden; }
+    .uix-info::before { content: ""; position: absolute; right: -30%; top: -40%; width: 80%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, var(--lime-06), transparent); pointer-events: none; }
+    .uix-info-in { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; padding: clamp(22px, 2.6vw, 34px); }
+    html.motion .uix-info-in { animation: uix-in .6s var(--ease) both; }
+    .uix-num { display: flex; align-items: baseline; gap: 10px; margin: 0 0 auto; font-family: var(--font-display); }
+    .uix-num b { font-size: clamp(64px, 6vw, 96px); font-weight: 200; line-height: .85; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px var(--lime); }
+    :root[data-theme="light"] .uix-num b { -webkit-text-stroke-color: #6f9600; }
+    .uix-num span { font: 500 13px/1 var(--font-mono); letter-spacing: .14em; color: var(--muted-fg); }
+    .uix-name { margin: 14px 0 0; font: 600 clamp(26px, 2.4vw, 36px)/1.1 var(--font-display); letter-spacing: -.02em; }
+    .uix-about { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--muted-fg); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .uix-go { margin-top: 8px; }
+    .uix-go svg { width: 16px; height: 16px; }
+
+    .uix-railhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 8px; }
+    .uix-label { margin: 0; font: 500 12px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted-fg); }
+    .uix-label b { font-weight: 600; color: var(--accent-text); }
+    .uix-arrows { display: flex; gap: 8px; }
+    .uix-arrow { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; border: 1px solid var(--border-2); background: var(--card); color: var(--ink); cursor: pointer; transition: border-color .3s, background .3s, color .3s; }
+    .uix-arrow:hover, .uix-arrow:focus-visible { border-color: var(--lime); background: var(--lime); color: var(--on-lime); outline: none; }
+    .uix-arrow svg { width: 18px; height: 18px; }
+    .uix-rail { position: relative; display: flex; gap: 14px; margin: 0; padding: 6px 2px 12px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain;
+      -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
+    .uix-rail::-webkit-scrollbar { display: none; }
+    .uix-rail.at-end { -webkit-mask-image: none; mask-image: none; }
+    .uix-rail li { flex: none; scroll-snap-align: start; }
+    .uix-thumb { position: relative; display: grid; gap: 10px; width: clamp(160px, 14.5vw, 204px); padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+    .uix-thumb-art { --pc: #c8ff00; position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 5%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px; border: 1px solid var(--border);
+      background: radial-gradient(80% 90% at 50% 115%, color-mix(in srgb, var(--pc) 45%, transparent), transparent 70%), var(--muted); transition: border-color .3s, box-shadow .3s, transform .5s var(--ease); }
+    .uix-thumb-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .uix-thumb-art.is-web > img { inset: 13% 9% auto; width: 82%; height: 87%; border-radius: 6px 6px 0 0; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6); }
+    .uix-thumb-art .phone { --pw: 23%; position: relative; left: auto; bottom: -16%; flex: none; transform: none; }
+    .uix-thumb-art .phone:nth-child(2) { bottom: -6%; order: -1; }
+    .uix-thumb-art img { transition: filter .4s; }
+    .uix-thumb:not(.is-on) .uix-thumb-art img { filter: saturate(.7) brightness(.78); }
+    .uix-thumb:hover .uix-thumb-art img { filter: none; }
+    .uix-thumb:hover .uix-thumb-art { transform: translateY(-3px); border-color: var(--border-2); }
+    .uix-thumb.is-on .uix-thumb-art { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime), 0 16px 40px -18px rgba(200, 255, 0, .45); }
+    .uix-thumb:focus-visible { outline: none; }
+    .uix-thumb:focus-visible .uix-thumb-art { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .uix-cap { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .uix-cap small { flex: none; font: 500 11px/1 var(--font-mono); color: var(--muted-fg); }
+    .uix-thumb.is-on .uix-cap small { color: var(--accent-text); }
+    .uix-cap b { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .uix-prog { position: absolute; z-index: 2; left: 10px; right: 10px; top: 8px; height: 3px; border-radius: 3px; background: rgba(0, 0, 0, .4); overflow: hidden; opacity: 0; transition: opacity .3s; }
+    .uix-prog i { display: block; width: 100%; height: 100%; background: var(--lime); transform: scaleX(0); transform-origin: left; }
+    .uix.is-playing .uix-thumb.is-on .uix-prog { opacity: 1; }
+    .uix.is-playing .uix-thumb.is-on .uix-prog i { animation: uix-prog var(--uix-ms, 6s) linear forwards; }
+    @keyframes uix-prog { to { transform: scaleX(1); } }
+    @media (max-width: 980px) { .uix-main { grid-template-columns: minmax(0, 1fr); } .uix-num b { font-size: 56px; } .uix-name { margin-top: 6px; } }
+    @media (max-width: 620px) { .uix-label span { display: none; } .uix-thumb { width: 148px; } .uix-about { -webkit-line-clamp: 2; } .uix-info-in { gap: 10px; } }
   </style>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -1733,11 +1804,19 @@
           </div>
         </div>
         <p class="demo-note" id="ui-demo" hidden>Sample preview.</p>
-        <div class="hs" id="ui-hs">
-          <div class="hs-sticky">
-            <ul class="ui-grid" id="ui-grid" role="list"></ul>
-            <div class="hs-meta" aria-hidden="true"><span class="hs-count" id="hs-count">01 / 06</span><span class="hs-track"><i id="hs-bar"></i></span><span class="hs-hint">Scroll</span></div>
+        <div class="uix" id="uix" data-reveal>
+          <div class="uix-main">
+            <div class="uix-stage" id="uix-stage"></div>
+            <div class="uix-info" id="uix-info" aria-live="polite"></div>
           </div>
+          <div class="uix-railhead">
+            <p class="uix-label"><b id="uix-total">25</b> projects <span>· tap any to preview</span></p>
+            <div class="uix-arrows">
+              <button class="uix-arrow" type="button" data-uix-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="uix-arrow" type="button" data-uix-step="1" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+            </div>
+          </div>
+          <ul class="uix-rail" id="ui-grid" role="list" aria-label="All UI/UX projects"></ul>
         </div>
         <div class="ui-more" id="ui-more" data-reveal>
           <button class="btn btn-ghost" type="button" id="ui-more-btn" aria-expanded="false" aria-controls="ui-grid" hidden>
@@ -3487,80 +3566,119 @@ void main(){
         return li;
       };
 
-      const io = motion ? new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
-      /* Featured projects scroll sideways on large screens: the row pins while the page scrolls. */
-      const hsWrap = $('#ui-hs'), hsCount = $('#hs-count'), hsBar = $('#hs-bar');
-      const hsMQ = window.matchMedia('(min-width: 1024px) and (min-height: 700px)');
-      const hsState = { on: false, dist: 0, top: 0, n: 0 };
-      const hsMeasure = () => {
-        if (!hsState.on) return;
-        const items = $$('.ui-item', grid);
-        hsState.n = items.length;
-        section.style.setProperty('--hs-x', '0px');
-        const gl = grid.getBoundingClientRect().left;
-        hsState.dist = Math.max(0, gl + grid.scrollWidth - window.innerWidth + gl);
-        section.style.setProperty('--hs-h', (hsState.dist + window.innerHeight) + 'px');
-        hsState.top = hsWrap.getBoundingClientRect().top + window.scrollY;
-        hsScroll();
-      };
-      const hsScroll = () => {
-        if (!hsState.on) return;
-        const p = hsState.dist ? Math.min(1, Math.max(0, (window.scrollY - hsState.top) / hsState.dist)) : 0;
-        section.style.setProperty('--hs-x', (-p * hsState.dist).toFixed(1) + 'px');
-        const idx = Math.round(p * (hsState.n - 1));
-        $$('.ui-item', grid).forEach((li, k) => li.classList.toggle('is-active', k === idx));
-        if (hsCount) hsCount.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(hsState.n).padStart(2, '0');
-        if (hsBar) hsBar.style.setProperty('--hs-p', Math.max(8, p * 100) + '%');
-      };
-      const hsRefresh = () => {
-        const want = !!(motion && hsMQ.matches && hsWrap && active === 'all' && !expanded && $$('.ui-item', grid).length > 2);
-        hsState.on = want;
-        section.classList.toggle('is-hs', want);
-        if (!want) { section.style.removeProperty('--hs-h'); section.style.removeProperty('--hs-x'); $$('.ui-item', grid).forEach((li) => li.classList.remove('is-active')); return; }
-        $$('.ui-item', grid).forEach((li) => li.classList.add('is-in'));
-        requestAnimationFrame(hsMeasure);
-      };
-      window.addEventListener('scroll', raf(hsScroll), { passive: true });
-      window.addEventListener('resize', raf(() => { hsRefresh(); }));
-      hsMQ.addEventListener?.('change', hsRefresh);
-      document.fonts?.ready.then(() => hsState.on && hsMeasure());
-      window.addEventListener('load', () => hsState.on && hsMeasure());
-      grid.addEventListener('focusin', (e) => {
-        if (!hsState.on) return;
-        const li = e.target.closest('.ui-item'); if (!li) return;
-        const k = $$('.ui-item', grid).indexOf(li);
-        const y = hsState.top + (hsState.n > 1 ? k / (hsState.n - 1) : 0) * hsState.dist;
-        window.scrollTo({ top: y, behavior: 'auto' });
-      });
-      let active = 'all', token = 0, expanded = false;
-      // Six strongest projects first (folder order), the rest behind "Show all".
-      const FEATURED = window.matchMedia('(max-width: 700px)').matches ? 4 : 6;
+      /* Spotlight showcase: a big live preview of one project plus a rail with every project,
+         so all of them are visible at first glance (no "Show all" step). Auto-advances while in view. */
+      const uix = $('#uix'), sWrap = $('#uix-stage'), info = $('#uix-info'), totalEl = $('#uix-total');
+      const AUTO_MS = 6000;
+      let active = 'all', token = 0, expanded = false, list = projects, sel = 0, timer = 0, auto = !!motion, inView = false, hover = false, swiped = false;
+      const pad = (n) => String(n).padStart(2, '0');
+      const colorOf = (p) => p.color || PALETTE[projects.indexOf(p) % PALETTE.length];
+      const openP = (p, el) => { if (swiped) return; opener = el; location.hash = '#ui/' + p.slug; };
       const moreWrap = $('#ui-more'), moreBtn = $('#ui-more-btn');
-      const render = (now) => {
-        const full = projects.filter((p) => active === 'all' || p.tslug === active);
-        const list = expanded || full.length <= FEATURED + 1 ? full : full.slice(0, FEATURED);
-        const wideFirst = list.length >= 3 && list.length % 2 === 1;
-        grid.textContent = '';
-        if (moreWrap) {
-          moreBtn.hidden = full.length <= FEATURED + 1;
-          moreBtn.setAttribute('aria-expanded', String(expanded));
-          $('span', moreBtn).innerHTML = expanded ? 'Show fewer' : 'Show all ' + full.length + ' projects';
-        }
-        list.forEach((p, i) => {
-          const li = card(p, i, wideFirst && i === 0);
-          grid.appendChild(li);
-          if (now || !io) li.classList.add('is-in'); else io.observe(li);
-        });
-        hsRefresh();
+      if (moreBtn) moreBtn.hidden = true;
+      uix.style.setProperty('--uix-ms', AUTO_MS + 'ms');
+
+      const thumbArt = (p) => {
+        const t = mk('span', 'uix-thumb-art');
+        t.style.setProperty('--pc', colorOf(p));
+        const web = webOf(p), mob = mobileOf(p);
+        if (p.cover) { t.classList.add('is-cover'); t.appendChild(pic(p.cover, 640, altOf(p))); }
+        else if (web.length) { t.classList.add('is-web'); t.appendChild(pic(web[0], 640, altOf(p, web[0]))); }
+        else { t.classList.add('is-mob'); mob.slice(0, 3).forEach((s) => t.appendChild(phone(s, 640, altOf(p, s)))); }
+        return t;
       };
-      render(false);
-      moreBtn?.addEventListener('click', () => {
-        const wasExpanded = expanded;
-        expanded = !expanded;
-        render(true);
-        if (wasExpanded) section.scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'start' });
-        else { const nth = $$('.ui-item', grid)[FEATURED]; nth?.querySelector('button')?.focus({ preventScroll: true }); }
+      const restart = () => {
+        clearTimeout(timer);
+        uix.classList.remove('is-playing');
+        if (!auto || !inView || hover || document.hidden || list.length < 2) return;
+        void uix.offsetWidth;
+        uix.classList.add('is-playing');
+        timer = setTimeout(() => show(sel + 1, 'auto'), AUTO_MS);
+      };
+      const show = (i, how) => {
+        if (!list.length) return;
+        sel = (i + list.length) % list.length;
+        const p = list[sel];
+        const item = mk('div', 'ui-item is-wide is-in uix-item');
+        const art = mk('article', 'ui-card uix-card');
+        const st = stage(p, true);
+        st.style.setProperty('--pc', colorOf(p));
+        const hit = mk('button', 'uix-hit');
+        hit.type = 'button';
+        hit.setAttribute('aria-label', 'Open all ' + p.name + ' screens');
+        hit.addEventListener('click', () => openP(p, hit));
+        art.append(st, hit);
+        item.appendChild(art);
+        $$('.uix-item', sWrap).forEach((o) => { o.classList.add('is-out'); setTimeout(() => o.remove(), motion ? 600 : 0); });
+        sWrap.appendChild(item);
+        scrollPreview(art);
+
+        info.textContent = '';
+        const inner = mk('div', 'uix-info-in');
+        const num = mk('p', 'uix-num');
+        num.append(mk('b', '', pad(sel + 1)), mk('span', '', '/ ' + pad(list.length)));
+        const go = mk('button', 'btn btn-lime uix-go');
+        go.type = 'button';
+        go.innerHTML = (p.screens.length === 1 ? 'View project ' : 'View all ' + p.screens.length + ' screens ') + ARROW;
+        go.addEventListener('click', () => openP(p, go));
+        inner.append(num, mk('span', 'ui-type', p.type), mk('h3', 'uix-name', p.name));
+        if (p.about) inner.appendChild(mk('p', 'uix-about', p.about));
+        inner.append(mk('p', 'ui-meta', metaOf(p)), go);
+        info.appendChild(inner);
+
+        const thumbs = $$('.uix-thumb', grid);
+        thumbs.forEach((b, k) => { const on = k === sel; b.classList.toggle('is-on', on); b.setAttribute('aria-current', on ? 'true' : 'false'); });
+        const cur = thumbs[sel];
+        if (cur) {
+          const li = cur.parentElement, x = li.offsetLeft - (how === 'init' ? 0 : (grid.clientWidth - li.offsetWidth) / 2);
+          // Only move the rail itself, never the page.
+          grid.scrollTo({ left: Math.max(0, x), behavior: motion && how !== 'init' ? 'smooth' : 'auto' });
+        }
+        restart();
+      };
+      const render = () => {
+        list = projects.filter((p) => active === 'all' || p.tslug === active);
+        grid.textContent = '';
+        if (totalEl) totalEl.textContent = String(list.length);
+        list.forEach((p, i) => {
+          const li = mk('li');
+          const b = mk('button', 'uix-thumb');
+          b.type = 'button';
+          b.setAttribute('aria-label', p.name + ', ' + p.type + ': preview');
+          const cap = mk('span', 'uix-cap');
+          cap.append(mk('small', '', pad(i + 1)), mk('b', '', p.name));
+          const prog = mk('span', 'uix-prog'); prog.appendChild(mk('i'));
+          b.append(thumbArt(p), cap, prog);
+          b.addEventListener('click', () => { auto = false; if (i === sel) openP(p, b); else show(i); });
+          li.appendChild(b);
+          grid.appendChild(li);
+        });
+        show(0, 'init');
+        edge();
+      };
+      const edge = () => grid.classList.toggle('at-end', grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4);
+      grid.addEventListener('scroll', raf(edge), { passive: true });
+      $$('[data-uix-step]', uix).forEach((b) => b.addEventListener('click', () => { auto = false; show(sel + Number(b.dataset.uixStep)); }));
+      grid.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault(); auto = false;
+        show(sel + (e.key === 'ArrowRight' ? 1 : -1));
+        $$('.uix-thumb', grid)[sel]?.focus({ preventScroll: true });
       });
+      // Swipe the big preview on touch screens.
+      let sx = null;
+      sWrap.addEventListener('pointerdown', (e) => { sx = e.clientX; swiped = false; });
+      sWrap.addEventListener('pointerup', (e) => {
+        if (sx !== null && Math.abs(e.clientX - sx) > 50) { swiped = true; auto = false; show(sel + (e.clientX < sx ? 1 : -1)); setTimeout(() => { swiped = false; }, 50); }
+        sx = null;
+      });
+      uix.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; restart(); } });
+      uix.addEventListener('pointerleave', () => { if (hover) { hover = false; restart(); } });
+      uix.addEventListener('focusin', () => { hover = true; restart(); });
+      uix.addEventListener('focusout', (e) => { if (!uix.contains(e.relatedTarget)) { hover = false; restart(); } });
+      document.addEventListener('visibilitychange', restart);
+      new IntersectionObserver(([e]) => { inView = e.isIntersecting; restart(); }, { threshold: 0.4 }).observe(uix);
+      render();
 
       /* Type filter, only when there is more than one type */
       const types = data.types || [];
