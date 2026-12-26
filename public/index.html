@@ -1734,6 +1734,34 @@
     .section-title.mask { position: relative; }
     html.motion .section-title.mask.is-in::after { content: ""; position: absolute; left: -2%; right: -2%; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--lime), transparent); box-shadow: 0 0 18px var(--lime); pointer-events: none; animation: title-scan 1.15s var(--ease) .15s both; }
     @keyframes title-scan { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+    /* ===== 2030 layer v2: kinetic type band, 3D tilt cards, glitch word, scramble nav, marquee warp ===== */
+    .kband { position: relative; padding: clamp(40px, 6vw, 80px) 0; overflow: hidden; border-block: 1px solid var(--border); background: radial-gradient(60% 120% at 50% 50%, var(--lime-06), transparent 70%); }
+    .kband::before, .kband::after { content: ""; position: absolute; top: 0; bottom: 0; width: 14vw; z-index: 2; pointer-events: none; }
+    .kband::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+    .kband::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+    .kb-row { display: flex; gap: .5em; width: max-content; font: 600 clamp(54px, 9vw, 150px)/1.02 var(--font-display); letter-spacing: -.045em; white-space: nowrap; transform: translate3d(var(--kx, 0), 0, 0) skewX(var(--sk, 0deg)); will-change: transform; }
+    .kb-row + .kb-row { margin-top: .08em; }
+    .kb-row span { display: inline-flex; align-items: center; gap: .5em; color: transparent; -webkit-text-stroke: 1.2px color-mix(in srgb, var(--ink) 22%, transparent); transition: color .5s, -webkit-text-stroke-color .5s, text-shadow .5s; }
+    .kb-row span::after { content: ""; width: .18em; height: .18em; border-radius: 50%; background: var(--lime); box-shadow: 0 0 20px var(--lime); }
+    .kb-row span.is-hot { color: var(--lime); -webkit-text-stroke-color: var(--lime); text-shadow: 0 0 40px rgba(200, 255, 0, .35); }
+    :root[data-theme="light"] .kb-row span.is-hot { color: #6f9600; -webkit-text-stroke-color: #6f9600; text-shadow: none; }
+    .kb-row[data-kb="-1"] span { font-weight: 300; font-style: italic; }
+
+    /* 3D tilt + glare on project cards */
+    .tilt { transform-style: preserve-3d; transition: transform .6s var(--ease); }
+    .tilt.is-tilting { transition: transform .12s linear; }
+    .tilt-glare { position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(500px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .14), transparent 45%); mix-blend-mode: overlay; }
+    .tilt.is-tilting .tilt-glare { opacity: 1; }
+
+    /* Rotating hero word: RGB-split glitch on every change */
+    html.motion .rot-w.is-glitch { animation: glitch .5s steps(2) both; }
+    @keyframes glitch {
+      0% { text-shadow: -4px 0 #ff2d6f, 4px 0 #2de2ff; clip-path: inset(10% 0 55% 0); transform: translateX(-3px); }
+      25% { text-shadow: 4px 0 #ff2d6f, -4px 0 #2de2ff; clip-path: inset(50% 0 10% 0); transform: translateX(3px); }
+      50% { text-shadow: -2px 0 #ff2d6f, 2px 0 #2de2ff; clip-path: inset(25% 0 30% 0); transform: none; }
+      100% { text-shadow: none; clip-path: inset(0); transform: none; }
+    }
+    .dock-nav a.is-scr { font-variant-numeric: tabular-nums; }
   </style>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -1751,12 +1779,10 @@
       <div class="boot-logo"><svg><use href="#logo"/></svg>bappy360</div>
       <div class="boot-line"><span>Loading portfolio</span><b class="boot-pct"></b></div>
       <div class="boot-bar"><i></i></div>
-      <div class="boot-line"><span>UI/UX · Brand · Motion</span><span>Dhaka · 2030</span></div>
     </div>
   </div>
   <div class="hud" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>
     <span class="h-tl"><em class="blink"></em>SH.Bappy <b id="hud-sec">Home</b></span>
-    <span class="h-tr">23.81°N 90.41°E <b>Dhaka</b></span>
     <span class="h-bl">Scroll <b id="hud-pct">000</b>%</span>
   </div>
   <div class="grain" aria-hidden="true"></div>
@@ -1912,7 +1938,7 @@
             <h2 class="section-title mask" id="about-title" data-reveal-mask><span>Designing with structure, delivering with purpose</span></h2>
           </div>
         </div>
-        <p class="about-stmt" id="about-stmt">I'm Sahkil Hossen, a graphics and motion designer who turns brand ideas into <span class="st-hl">scroll-stopping social</span>, clear interfaces and <span class="st-hl">type-led identities</span>. <span class="st-hl">7+ years</span>, <span class="st-hl">500+ projects</span> and <span class="st-hl">1,000+ social designs</span> for e-commerce, media, healthcare and tech brands.</p>
+        <p class="about-stmt" id="about-stmt">I'm Sahkil Hossen, a UI/UX, visual and brand designer who turns brand ideas into <span class="st-hl">scroll-stopping social</span>, clear interfaces and <span class="st-hl">type-led identities</span>. <span class="st-hl">7+ years</span>, <span class="st-hl">500+ projects</span> and <span class="st-hl">1,000+ social designs</span> for e-commerce, media, healthcare and tech brands.</p>
 
         <div class="about-grid">
           <div class="about-text" data-reveal>
@@ -2056,6 +2082,12 @@
         <ul class="cs-grid" id="cs-grid" role="list"></ul>
         <div class="cs-more"><button class="btn btn-ghost" type="button" id="cs-more" hidden><span>Show all case studies</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
       </div>
+    </section>
+
+    <!-- Kinetic type band: two rows of giant outline words that slide with the scroll -->
+    <section class="kband" aria-label="What I design">
+      <div class="kb-row" data-kb="1"><span>UI/UX</span><span>Brand identity</span><span>Shopify</span><span>App interfaces</span><span>Motion</span><span>Typography</span><span>UI/UX</span><span>Brand identity</span><span>Shopify</span></div>
+      <div class="kb-row" data-kb="-1"><span>Clarity</span><span>Systems</span><span>Conversion</span><span>Story</span><span>Detail</span><span>Future</span><span>Clarity</span><span>Systems</span><span>Conversion</span></div>
     </section>
 
     <!-- ================= MOTION ================= -->
@@ -4864,6 +4896,83 @@ void main(){
       addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; au.classList.add('is-on'); if (!run) { run = true; requestAnimationFrame(loop); } }, { passive: true });
       document.addEventListener('pointerleave', () => au.classList.remove('is-on'));
     }
+  })();
+  </script>
+  <script>
+  /* ===== 2030 layer v2: kinetic band, marquee warp, 3D tilt, glitch word, nav scramble ===== */
+  (() => {
+    const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+    const motion = document.documentElement.classList.contains('motion');
+    if (!motion) return;
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    /* Kinetic band + marquee: rows move with scroll; fast scrolling skews them (velocity warp) */
+    const band = document.querySelector('.kband'), rows = $$('.kb-row'), mq = document.querySelector('.marquee-track');
+    let lastY = scrollY, vel = 0, inB = false, ticking = false;
+    if (band) new IntersectionObserver(([e]) => { inB = e.isIntersecting; }, { rootMargin: '200px 0px' }).observe(band);
+    const frame = () => {
+      ticking = false;
+      const y = scrollY, d = y - lastY; lastY = y;
+      vel += (d - vel) * 0.2;
+      const sk = Math.max(-10, Math.min(10, vel * 0.25));
+      if (inB && band) {
+        const r = band.getBoundingClientRect(), p = (innerHeight - r.top) / (innerHeight + r.height);
+        rows.forEach((row) => {
+          const dir = Number(row.dataset.kb), w = row.scrollWidth - innerWidth;
+          row.style.setProperty('--kx', (dir > 0 ? -p * w * 0.55 : -(1 - p) * w * 0.55) + 'px');
+          row.style.setProperty('--sk', (-sk * dir) + 'deg');
+          const cx = innerWidth / 2;
+          let best = null, bd = 1e9;
+          row.querySelectorAll('span').forEach((s) => { const b = s.getBoundingClientRect(), dd = Math.abs(b.left + b.width / 2 - cx); if (dd < bd) { bd = dd; best = s; } });
+          row.querySelectorAll('span').forEach((s) => s.classList.toggle('is-hot', s === best));
+        });
+      }
+      if (mq) mq.style.transform = Math.abs(sk) > 0.3 ? 'skewX(' + (-sk * 0.6) + 'deg)' : '';
+      if (Math.abs(vel) > 0.3) { ticking = true; requestAnimationFrame(frame); }
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+    frame();
+
+    /* Glitch the rotating hero word every time it changes */
+    $$('.rot-w').forEach((w) => new MutationObserver(() => {
+      if (w.classList.contains('is-on') && !w.classList.contains('is-glitch')) { w.classList.add('is-glitch'); setTimeout(() => w.classList.remove('is-glitch'), 520); }
+    }).observe(w, { attributes: true, attributeFilter: ['class'] }));
+
+    if (!fine) return;
+    /* Scramble dock links on hover */
+    const G = '!<>-_\\/[]{}=+*^?#';
+    $$('.dock-nav a').forEach((a) => {
+      const txt = a.textContent; let t = 0;
+      a.addEventListener('pointerenter', () => {
+        let f = 0; clearInterval(t); a.classList.add('is-scr');
+        t = setInterval(() => {
+          f++;
+          a.textContent = txt.split('').map((c, i) => (i < f / 1.6 ? c : G[(Math.random() * G.length) | 0])).join('');
+          if (f / 1.6 >= txt.length) { clearInterval(t); a.textContent = txt; a.classList.remove('is-scr'); }
+        }, 30);
+      });
+      a.addEventListener('pointerleave', () => { clearInterval(t); a.textContent = txt; a.classList.remove('is-scr'); });
+    });
+
+    /* 3D tilt with glare on project cards */
+    const SEL = '.cs-card, .mw-card, .uix-thumb-art';
+    const prep = (el) => { if (el.classList.contains('tilt')) return; el.classList.add('tilt'); const g = document.createElement('span'); g.className = 'tilt-glare'; g.setAttribute('aria-hidden', 'true'); el.appendChild(g); };
+    const scan = () => $$(SEL).forEach(prep);
+    scan(); setTimeout(scan, 1500); setTimeout(scan, 4000);
+    new MutationObserver(() => { clearTimeout(scan.t); scan.t = setTimeout(scan, 250); }).observe(document.body, { childList: true, subtree: true });
+    let cur = null;
+    addEventListener('pointermove', (e) => {
+      const el = e.target.closest && e.target.closest('.tilt');
+      if (cur && cur !== el) { cur.classList.remove('is-tilting'); cur.style.transform = ''; cur = null; }
+      if (!el) return;
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      const max = el.classList.contains('uix-thumb-art') ? 10 : 6;
+      el.classList.add('is-tilting');
+      el.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * max).toFixed(2) + 'deg) rotateY(' + ((x - 0.5) * max).toFixed(2) + 'deg) translateZ(0)';
+      el.style.setProperty('--gx', (x * 100) + '%'); el.style.setProperty('--gy', (y * 100) + '%');
+      cur = el;
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { if (cur) { cur.classList.remove('is-tilting'); cur.style.transform = ''; cur = null; } });
   })();
   </script>
 </body>
