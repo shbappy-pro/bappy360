@@ -1761,7 +1761,11 @@
       50% { text-shadow: -2px 0 #ff2d6f, 2px 0 #2de2ff; clip-path: inset(25% 0 30% 0); transform: none; }
       100% { text-shadow: none; clip-path: inset(0); transform: none; }
     }
-    .dock-nav a.is-scr { font-variant-numeric: tabular-nums; }
+    .dn-roll { display: inline-grid; overflow: hidden; vertical-align: top; line-height: 1.25; }
+    .dn-roll > span { grid-area: 1 / 1; transition: transform .45s cubic-bezier(.65, 0, .25, 1), opacity .45s; }
+    .dn-b { transform: translateY(105%); opacity: 0; color: var(--accent-text); }
+    .dock-nav a:hover .dn-a, .dock-nav a:focus-visible .dn-a { transform: translateY(-105%); opacity: 0; }
+    .dock-nav a:hover .dn-b, .dock-nav a:focus-visible .dn-b { transform: none; opacity: 1; }
   </style>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -4939,19 +4943,15 @@ void main(){
     }).observe(w, { attributes: true, attributeFilter: ['class'] }));
 
     if (!fine) return;
-    /* Scramble dock links on hover */
-    const G = '!<>-_\\/[]{}=+*^?#';
+    /* Dock links: the label rolls up and a lime copy rolls in (width never changes) */
     $$('.dock-nav a').forEach((a) => {
-      const txt = a.textContent; let t = 0;
-      a.addEventListener('pointerenter', () => {
-        let f = 0; clearInterval(t); a.classList.add('is-scr');
-        t = setInterval(() => {
-          f++;
-          a.textContent = txt.split('').map((c, i) => (i < f / 1.6 ? c : G[(Math.random() * G.length) | 0])).join('');
-          if (f / 1.6 >= txt.length) { clearInterval(t); a.textContent = txt; a.classList.remove('is-scr'); }
-        }, 30);
-      });
-      a.addEventListener('pointerleave', () => { clearInterval(t); a.textContent = txt; a.classList.remove('is-scr'); });
+      if (a.querySelector('.dn-roll')) return;
+      const t = a.textContent.trim();
+      a.textContent = '';
+      const r = document.createElement('span'); r.className = 'dn-roll';
+      const x = document.createElement('span'); x.className = 'dn-a'; x.textContent = t;
+      const y = document.createElement('span'); y.className = 'dn-b'; y.textContent = t; y.setAttribute('aria-hidden', 'true');
+      r.append(x, y); a.appendChild(r);
     });
 
     /* 3D tilt with glare on project cards */
