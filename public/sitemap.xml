@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bappy-alpha.vercel.app/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Campaign/The-ETC/top-01-The-ETC-campaign.webp</image:loc><image:title>The ETC campaign</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Carousel/MVPfy/top-01-MVPfy-carousel-26437.webp</image:loc><image:title>MVPfy carousel</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Entertainment/Cine-Cult/top-01-Cine-Cult-Batman-news-post.webp</image:loc><image:title>Cine Cult Batman news post</image:title></image:image>
@@ -29,9 +29,11 @@
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Branding/The-ETC/top-18-The-ETC-brand-guidelines-01.webp</image:loc><image:title>The ETC brand guidelines</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Healthcare/CMH/top-19-CMH-hospital-post-04.webp</image:loc><image:title>CMH hospital post</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Typography/Bhari-Kotha/top-20-Bhari-Kotha-quote-post-02.webp</image:loc><image:title>Bhari Kotha quote post</image:title></image:image>
+    <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Agency/Noundesign/top-21-Noundesign-square-post-02.webp</image:loc><image:title>Noundesign square post</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Sports/SideNote/top-SideNote-Germany-football-records.webp</image:loc><image:title>SideNote Germany football records</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Ecommerce/800%20Image%2068_result.webp</image:loc><image:title>Social media design</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Tech-and-AI/AI-agency-post-92316.webp</image:loc><image:title>AI agency post</image:title></image:image>
+    <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Agency/Noundesign/Noundesign-carousel-post-01.webp</image:loc><image:title>Noundesign carousel post</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Branding/The-ETC/The-ETC-brand-guidelines-02.webp</image:loc><image:title>The ETC brand guidelines</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Healthcare/CMH/CMH-hospital-post-01.webp</image:loc><image:title>CMH hospital post</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Promotional/Freelance/Promotional-ad-01.webp</image:loc><image:title>Promotional ad</image:title></image:image>
@@ -40,6 +42,7 @@
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Carousel/MVPfy/MVPfy-carousel-11272.webp</image:loc><image:title>MVPfy carousel</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Web-Banners/Web-banner-01.webp</image:loc><image:title>Web banner</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Email-Signature/Email-signature-template-01.webp</image:loc><image:title>Email signature template</image:title></image:image>
+    <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Web-Templates/Business-web-app-UI.webp</image:loc><image:title>Business web app UI</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Reels-and-Story/story-74953.webp</image:loc><image:title>Story</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Entertainment/Cine-Cult/03-Cine-Cult-Misir-Ali-news-post.webp</image:loc><image:title>Cine Cult Misir Ali news post</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Retail/Walton-Plaza/Walton-Plaza-ad-02.webp</image:loc><image:title>Walton Plaza ad</image:title></image:image>
@@ -47,9 +50,9 @@
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Typography/Bhari-Kotha/Bhari-Kotha-quote-post-01.webp</image:loc><image:title>Bhari Kotha quote post</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Fintech/ForexPixel/choose-your-trading-account.webp</image:loc><image:title>Choose your trading account</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Pop-Culture/Dopamine-Disk/Dopamine-Disk-pop-culture-post-01.webp</image:loc><image:title>Dopamine Disk pop culture post</image:title></image:image>
-    <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Web-Templates/Ecommerce-landing-page-template-01.webp</image:loc><image:title>Ecommerce landing page template</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Ecommerce/800%20Image%2072_result.webp</image:loc><image:title>Social media design</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Tech-and-AI/AI-agency-post-92586.webp</image:loc><image:title>AI agency post</image:title></image:image>
+    <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Agency/Noundesign/Noundesign-carousel-post-02.webp</image:loc><image:title>Noundesign carousel post</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Branding/The-ETC/The-ETC-brand-guidelines-03.webp</image:loc><image:title>The ETC brand guidelines</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Healthcare/CMH/CMH-hospital-post-02.webp</image:loc><image:title>CMH hospital post</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Promotional/Freelance/Promotional-ad-02.webp</image:loc><image:title>Promotional ad</image:title></image:image>
@@ -58,11 +61,8 @@
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Carousel/MVPfy/MVPfy-carousel-18732.webp</image:loc><image:title>MVPfy carousel</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Web-Banners/Web-banner-02.webp</image:loc><image:title>Web banner</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Email-Signature/Email-signature-template-02.webp</image:loc><image:title>Email signature template</image:title></image:image>
+    <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Web-Templates/Clean-business-website-designs.webp</image:loc><image:title>Clean business website designs</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Reels-and-Story/story-76340.webp</image:loc><image:title>Story</image:title></image:image>
-    <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Entertainment/Cine-Cult/04-Cine-Cult-Jurassic-Park-news-post.webp</image:loc><image:title>Cine Cult Jurassic Park news post</image:title></image:image>
-    <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Retail/Walton-Plaza/Walton-Plaza-ad-03.webp</image:loc><image:title>Walton Plaza ad</image:title></image:image>
-    <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Sports/SideNote/SideNote-Ronaldo-World-Cup.webp</image:loc><image:title>SideNote Ronaldo World Cup</image:title></image:image>
-    <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Typography/Bhari-Kotha/Bhari-Kotha-quote-post-03.webp</image:loc><image:title>Bhari Kotha quote post</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Motion/Bio-Care-toothbrush-promo.webp</image:loc><image:title>Bio Care toothbrush promo (reel)</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Motion/Drone-i1-PRO-Mini.webp</image:loc><image:title>Drone i1 PRO Mini (reel)</image:title></image:image>
     <image:image><image:loc>https://bappy-alpha.vercel.app/work/social/Motion/FLH-GT-40-Pro-drone.webp</image:loc><image:title>FLH GT 40 Pro drone (reel)</image:title></image:image>
@@ -99,6 +99,6 @@
   </url>
   <url>
     <loc>https://bappy-alpha.vercel.app/resume.pdf</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>
