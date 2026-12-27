@@ -1893,7 +1893,7 @@
     @media (max-width: 760px) { .logo3d { right: 6%; bottom: 4%; width: 60px; } }
 
     /* Performance: skip rendering far-away sections until they come near */
-    #resume, #process, #faq, #reviews, #pricing, .site-footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+    #cases, #stories, #motion, #social, .kband, #resume, #process, #faq, #reviews, #pricing, #contact, .site-footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
   
     /* ===== Language toggle (English / Bangla) ===== */
     .lang-btn span { font: 600 13px/1 var(--font-display); letter-spacing: 0; }
@@ -2214,7 +2214,7 @@
               <button class="uix-arrow uix-play" id="uix-play" type="button" aria-label="Pause slideshow" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.8l-10-6.4c-.7-.4-1.6.1-1.6.9z"/></svg></button>
               <button class="uix-arrow uix-step" type="button" data-uix-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
               <button class="uix-arrow uix-step" type="button" data-uix-step="1" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-              <button class="uix-all" id="uix-all" type="button" aria-expanded="false" aria-controls="ui-grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>Show all</span></button>
+              <button class="uix-all" id="uix-all" type="button" aria-label="Show all UI/UX projects" aria-expanded="false" aria-controls="ui-grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>Show all</span></button>
             </div>
           </div>
           <ul class="uix-rail" id="ui-grid" role="list" aria-label="All UI/UX projects"></ul>
@@ -3052,6 +3052,10 @@
   </dialog>
 
   <script>
+  /* Decorative canvas/WebGL loops wait for the first interaction (or 10 s), so the first load stays light */
+  window.fxWhen = (() => { let ready = false; const q = []; const go = () => { if (ready) return; ready = true; q.splice(0).forEach((f) => f()); };
+    ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown', 'wheel'].forEach((ev) => addEventListener(ev, go, { once: true, passive: true }));
+    setTimeout(go, 10000); return (f) => (ready ? f() : q.push(f)); })();
   (() => {
     'use strict';
     const html = document.documentElement;
@@ -3470,7 +3474,7 @@ void main(){ vec3 c = texture(uT, vUv).rgb; c = 1.0 - exp(-c * gain); float a = 
         step(dt); show();
         requestAnimationFrame(loop);
       };
-      const start = () => { if (!running && inView && !document.hidden) { running = true; last = 0; requestAnimationFrame(loop); } };
+      const start = () => fxWhen(() => { if (!running && inView && !document.hidden) { running = true; last = 0; requestAnimationFrame(loop); } });
       const stop = () => { running = false; };
       try { size(); } catch (err) { console.warn('hero fluid', err); return; }
       cv.dataset.fluid = '1';
@@ -3602,7 +3606,7 @@ void main(){
         }
         requestAnimationFrame(loop);
       };
-      const start = () => { if (motion && !running && inView && !document.hidden) { running = true; prevNow = 0; requestAnimationFrame(loop); } };
+      const start = () => fxWhen(() => { if (motion && !running && inView && !document.hidden) { running = true; prevNow = 0; requestAnimationFrame(loop); } });
       const stop = () => { running = false; };
       size();
       window.addEventListener('resize', raf(() => { size(); if (!running) { lens.a = 1; fade = 1; frame(performance.now() + 4000); } }));
@@ -3689,7 +3693,7 @@ void main(){
       };
       // ~30 fps is plenty for slow motion and keeps laptops cool
       const loop = (now) => { if (!running) return; if (now - last > 32) { last = now; draw(now); } requestAnimationFrame(loop); };
-      const start = () => { if (motion && !running && inView && !document.hidden) { running = true; requestAnimationFrame(loop); } };
+      const start = () => fxWhen(() => { if (motion && !running && inView && !document.hidden) { running = true; requestAnimationFrame(loop); } });
       const stop = () => { running = false; };
       build();
       window.addEventListener('resize', raf(build));
@@ -3776,7 +3780,7 @@ void main(){
         }
         ctx.fillStyle = `rgba(${c},.4)`; ctx.fill(dots);
       };
-      const sync = () => { const want = !heroOn && !document.hidden; cv.classList.toggle('is-on', want); if (want && !run) { run = true; requestAnimationFrame(frame); } if (!want) setTimeout(() => { if (!cv.classList.contains('is-on')) run = false; }, 1300); };
+      const sync = () => { const want = !heroOn && !document.hidden; cv.classList.toggle('is-on', want); if (want && !run) { run = true; fxWhen(() => requestAnimationFrame(frame)); } if (!want) setTimeout(() => { if (!cv.classList.contains('is-on')) run = false; }, 1300); };
       size();
       window.addEventListener('resize', raf(size));
       if (heroEl) new IntersectionObserver((en) => { heroOn = en[0].intersectionRatio > 0.35; sync(); }, { threshold: [0, 0.35, 0.6] }).observe(heroEl); else heroOn = false;
@@ -5352,7 +5356,7 @@ void main(){
     const tr = document.getElementById('rv-track'), dots = document.getElementById('rv-dots');
     if (tr && dots) {
       const cards = Array.from(tr.children);
-      cards.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.addEventListener('click', () => tr.scrollTo({ left: c.offsetLeft - tr.offsetLeft, behavior: motion ? 'smooth' : 'auto' })); dots.appendChild(b); });
+      cards.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.setAttribute('aria-label', 'Show review ' + (i + 1)); b.addEventListener('click', () => tr.scrollTo({ left: c.offsetLeft - tr.offsetLeft, behavior: motion ? 'smooth' : 'auto' })); dots.appendChild(b); });
       const upd = () => { const x = tr.scrollLeft, w = tr.scrollWidth - tr.clientWidth; let k = 0; cards.forEach((c, i) => { if (c.offsetLeft - tr.offsetLeft <= x + 40) k = i; }); if (x >= w - 4) k = cards.length - 1; Array.from(dots.children).forEach((d, i) => d.classList.toggle('is-on', i === k)); };
       tr.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); upd();
     }
@@ -5378,7 +5382,7 @@ void main(){
       if (motion && inView) requestAnimationFrame(loop); else run = false;
     };
     let inView = true;
-    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView && !run && motion) { run = true; requestAnimationFrame(loop); } }).observe(box);
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView && !run && motion) { run = true; fxWhen(() => requestAnimationFrame(loop)); } }).observe(box);
     if (!motion) { spin.style.setProperty('--ry', '20deg'); return; }
     box.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, rx: tx, ry: ty }; box.setPointerCapture(e.pointerId); vy = 0; });
     box.addEventListener('pointermove', (e) => { if (!drag) return; ty = drag.ry + (e.clientX - drag.x) * 0.8; tx = Math.max(-60, Math.min(60, drag.rx - (e.clientY - drag.y) * 0.6)); });
@@ -5389,6 +5393,16 @@ void main(){
   })();
   </script>
 <script>
+  /* Sections below the fold render lazily (content-visibility), so a jump to #section can land short:
+     once the scroll settles, correct it to the section's real position */
+  (() => {
+    let tgt = null, until = 0;
+    const fix = () => { if (!tgt || performance.now() > until) return; const m = parseFloat(getComputedStyle(tgt).scrollMarginTop) || 0; const off = tgt.getBoundingClientRect().top - m; if (Math.abs(off) > 24) { scrollBy({ top: off, behavior: 'auto' }); } };
+    const arm = (id) => { const el = id && document.getElementById(id); if (!el || el.closest('dialog')) return; tgt = el; until = performance.now() + 4000; [500, 1100, 1800, 2600].forEach((t) => setTimeout(fix, t)); };
+    document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) arm(a.getAttribute('href').slice(1)); }, true);
+    addEventListener('hashchange', () => arm(location.hash.slice(1)));
+    if ('onscrollend' in window) addEventListener('scrollend', fix);
+  })();
   /* Pause looping animations in sections that are off screen: less work for phones */
   (() => {
     if (!('IntersectionObserver' in window)) return;
