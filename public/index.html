@@ -908,30 +908,34 @@
 
 
     /* =========================================================
-       Page transitions: each section arrives like a new page
-       (scroll-driven, compositor-friendly, off for reduced motion)
+       Page transitions: sections stack like pages. Each one scrolls
+       normally, pins when its end is reached, and the next page slides
+       over it while it sinks back and dims.
        ========================================================= */
-    .pg-line { display: none; }
+    .pg { position: sticky; top: var(--stick, 0px); z-index: var(--z, 1); background-color: var(--bg); }
+    .pg.section-alt, .pg.stats-band { background-color: var(--bg-2); }
+    .pg + .pg { border-radius: clamp(22px, 3vw, 40px) clamp(22px, 3vw, 40px) 0 0; box-shadow: 0 -24px 60px -18px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .06); }
+    :root[data-theme="light"] .pg + .pg { box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .9); }
+    .site-footer { z-index: 60; }
+    .pg-dim, .pg-line, .pg-tag { display: none; }
     @supports (animation-timeline: view()) {
       @media (prefers-reduced-motion: no-preference) {
-        .pg { view-timeline-name: --pg; transform-origin: 50% 0; animation: pg-in linear backwards, pg-out linear both; animation-timeline: view(), view(); animation-range: entry 0% entry 75%, exit 30% exit 100%; }
-        .pg.pg-clip { animation-name: pg-in-clip, pg-out; }
-        .hero.pg-hero { transform-origin: 50% 100%; animation: pg-out linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-        .pg-line { display: block; position: absolute; left: 0; right: 0; top: 0; z-index: 5; height: 1px; pointer-events: none; transform-origin: 50% 50%;
+        .pg-sink { transform-origin: 50% 100%; animation: pg-sink linear both; animation-timeline: var(--next); animation-range: entry 0% entry 100%; }
+        .pg-dim { display: block; position: absolute; inset: 0; z-index: 50; border-radius: inherit; background: #000; opacity: 0; pointer-events: none; animation: pg-dim linear both; animation-timeline: var(--next); animation-range: entry 0% entry 100%; }
+        :root[data-theme="light"] .pg-dim { background: #d9d9d0; }
+        .pg-line { display: block; position: absolute; left: 8%; right: 8%; top: 0; z-index: 51; height: 1px; pointer-events: none;
           background: linear-gradient(90deg, transparent, rgba(200, 255, 0, .9) 35%, #fff 50%, rgba(200, 255, 0, .9) 65%, transparent);
-          box-shadow: 0 0 18px 2px rgba(200, 255, 0, .35); animation: pg-scan linear both; animation-timeline: --pg; animation-range: entry 10% entry 90%; }
+          box-shadow: 0 0 18px 2px rgba(200, 255, 0, .35); animation: pg-scan linear both; animation-timeline: var(--self); animation-range: entry 5% entry 95%; }
         :root[data-theme="light"] .pg-line { background: linear-gradient(90deg, transparent, rgba(74, 102, 0, .8) 40%, rgba(74, 102, 0, .8) 60%, transparent); box-shadow: none; }
-        .pg-tag { position: absolute; top: 14px; right: clamp(16px, 4vw, 48px); z-index: 5; font: 500 10.5px/1 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); pointer-events: none; animation: pg-tag linear both; animation-timeline: --pg; animation-range: entry 20% cover 45%; }
+        .pg-tag { display: block; position: absolute; top: 18px; right: clamp(18px, 4vw, 48px); z-index: 51; font: 500 10.5px/1 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); pointer-events: none; animation: pg-tag linear both; animation-timeline: var(--self); animation-range: entry 15% cover 40%; }
       }
     }
-    .pg-tag { display: none; }
-    @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .pg-tag { display: block; } } }
-    @keyframes pg-in { from { opacity: .15; transform: translateY(9vh) scale(.965); } to { opacity: 1; transform: none; } }
-    @keyframes pg-in-clip { from { opacity: .2; transform: translateY(8vh) scale(.97); clip-path: inset(clamp(40px, 7vh, 80px) 4.5vw 0 4.5vw round 40px); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 0); } }
-    @keyframes pg-out { to { opacity: .45; transform: scale(.965) translateY(-2vh); } }
-    @keyframes pg-scan { 0% { opacity: 0; transform: scaleX(0); } 35% { opacity: 1; } 75% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
-    @keyframes pg-tag { 0% { opacity: 0; transform: translateY(8px); letter-spacing: .5em; } 30%, 75% { opacity: .85; transform: none; letter-spacing: .2em; } 100% { opacity: 0; } }
-    @media (max-width: 760px) { .pg.pg-clip { animation-name: pg-in, pg-out; } .pg-tag { top: 10px; } }
+    @keyframes pg-sink { to { transform: scale(.9); } }
+    @keyframes pg-dim { to { opacity: .72; } }
+    @keyframes pg-scan { 0% { opacity: 0; transform: scaleX(0); } 30% { opacity: 1; } 70% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
+    @keyframes pg-tag { 0% { opacity: 0; transform: translateY(10px); letter-spacing: .6em; } 30%, 80% { opacity: .9; transform: none; letter-spacing: .2em; } 100% { opacity: 0; } }
+    @media (max-width: 760px) { @keyframes pg-sink { to { transform: scale(.93); } } .pg-tag { top: 12px; } }
+    @media (prefers-reduced-motion: reduce) { .pg { position: relative; top: auto; } }
     /* =========================================================
        Footer
        ========================================================= */
@@ -5466,7 +5470,7 @@ void main(){
      once the scroll settles, correct it to the section's real position */
   (() => {
     let tgt = null, until = 0;
-    const fix = () => { if (!tgt || performance.now() > until) return; const m = parseFloat(getComputedStyle(tgt).scrollMarginTop) || 0; const off = tgt.getBoundingClientRect().top - m; if (Math.abs(off) > 24) { scrollBy({ top: off, behavior: 'auto' }); } };
+    const fix = () => { if (!tgt || performance.now() > until) return; const m = parseFloat(getComputedStyle(tgt).scrollMarginTop) || 0; const ps = tgt.style.position; tgt.style.position = 'relative'; const off = tgt.getBoundingClientRect().top - m; tgt.style.position = ps; if (Math.abs(off) > 24) { scrollBy({ top: off, behavior: 'auto' }); } };
     const arm = (id) => { const el = id && document.getElementById(id); if (!el || el.closest('dialog')) return; tgt = el; until = performance.now() + 4000; [500, 1100, 1800, 2600].forEach((t) => setTimeout(fix, t)); };
     document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) arm(a.getAttribute('href').slice(1)); }, true);
     addEventListener('hashchange', () => arm(location.hash.slice(1)));
@@ -5504,24 +5508,38 @@ void main(){
     if (want) (document.readyState === 'complete' ? apply(true) : addEventListener('load', () => apply(true), { once: true }));
   })();
   
-    /* ---------- Page transitions: tag sections, add scan line + page number ---------- */
+    /* ---------- Page transitions: stack sections like pages ---------- */
     (() => {
-      if (!CSS.supports('animation-timeline: view()')) return;
-      const secs = [...document.querySelectorAll('main > section, body > section')].filter((s, i, a) => a.indexOf(s) === i);
-      let n = 1;
-      secs.forEach((s) => {
-        if (s.classList.contains('hero')) { s.classList.add('pg-hero'); return; }
-        s.classList.add('pg');
-        if (s.classList.contains('section') && s.id !== 'work') s.classList.add('pg-clip');
-        if (getComputedStyle(s).position === 'static') s.style.position = 'relative';
-        const line = document.createElement('span'); line.className = 'pg-line'; line.setAttribute('aria-hidden', 'true'); s.appendChild(line);
-        if (s.id && s.classList.contains('section')) {
-          n += 1; const h = s.querySelector('h2');
-          const tag = document.createElement('span'); tag.className = 'pg-tag'; tag.setAttribute('aria-hidden', 'true');
-          tag.textContent = String(n).padStart(2, '0') + ' / ' + (s.querySelector('.eyebrow, .kicker')?.textContent.trim() || s.id).slice(0, 24);
-          s.appendChild(tag);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const main = document.getElementById('main'); if (!main) return;
+      const secs = [...main.children].filter((el) => el.tagName === 'SECTION');
+      const anim = CSS.supports('animation-timeline: view()');
+      const names = [];
+      secs.forEach((s, i) => {
+        s.classList.add('pg'); s.style.setProperty('--z', String(i + 1));
+        if (getComputedStyle(s).position === 'static') s.style.position = 'sticky';
+        if (!anim) return;
+        const nm = '--pg' + i; names.push(nm);
+        s.style.viewTimelineName = nm; s.style.setProperty('--self', nm);
+        if (i > 0) {
+          const line = document.createElement('span'); line.className = 'pg-line'; line.setAttribute('aria-hidden', 'true'); s.appendChild(line);
+          if (s.id && s.classList.contains('section')) {
+            const tag = document.createElement('span'); tag.className = 'pg-tag'; tag.setAttribute('aria-hidden', 'true');
+            const lab = (s.querySelector('.eyebrow, .kicker')?.textContent.trim() || s.id).slice(0, 24);
+            tag.textContent = String(secs.slice(0, i + 1).filter((x) => x.id && x.classList.contains('section')).length + 1).padStart(2, '0') + ' / ' + lab;
+            s.appendChild(tag);
+          }
+        }
+        if (i < secs.length - 1) {
+          s.classList.add('pg-sink'); s.style.setProperty('--next', '--pg' + (i + 1));
+          const dim = document.createElement('span'); dim.className = 'pg-dim'; dim.setAttribute('aria-hidden', 'true'); s.appendChild(dim);
         }
       });
+      if (anim) main.style.timelineScope = names.join(', ');
+      /* each page pins once its end reaches the bottom of the screen */
+      const fit = () => { const vh = innerHeight; secs.forEach((s) => s.style.setProperty('--stick', Math.min(0, vh - s.offsetHeight) + 'px')); };
+      fit(); addEventListener('resize', fit, { passive: true });
+      if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => { cancelAnimationFrame(fit.r); fit.r = requestAnimationFrame(fit); }); secs.forEach((s) => ro.observe(s)); }
     })();
 </script>
 </body>
