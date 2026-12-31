@@ -921,6 +921,10 @@
     @supports (animation-timeline: view()) {
       @media (prefers-reduced-motion: no-preference) {
         .pg-sink { transform-origin: 50% 100%; animation: pg-sink linear both; animation-timeline: var(--next); animation-range: entry 0% entry 100%; }
+        .pg-in { animation: pg-rise linear backwards; animation-timeline: var(--self); animation-range: entry 0% entry 85%; }
+        .pg-in > .wrap { animation: pg-content linear backwards; animation-timeline: var(--self); animation-range: entry 0% entry 90%; }
+        .pg-in .section-head h2, .pg-in h2.cos-title { animation: pg-head linear backwards; animation-timeline: var(--self); animation-range: entry 25% entry 80%; }
+        .pg-in.pg-sink { animation: pg-rise linear backwards, pg-sink linear both; animation-timeline: var(--self), var(--next); animation-range: entry 0% entry 85%, entry 0% entry 100%; }
         .pg-dim { display: block; position: absolute; inset: 0; z-index: 50; border-radius: inherit; background: #000; opacity: 0; pointer-events: none; animation: pg-dim linear both; animation-timeline: var(--next); animation-range: entry 0% entry 100%; }
         :root[data-theme="light"] .pg-dim { background: #d9d9d0; }
         .pg-line { display: block; position: absolute; left: 8%; right: 8%; top: 0; z-index: 51; height: 1px; pointer-events: none;
@@ -930,11 +934,14 @@
         .pg-tag { display: block; position: absolute; top: 18px; right: clamp(18px, 4vw, 48px); z-index: 51; font: 500 10.5px/1 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); pointer-events: none; animation: pg-tag linear both; animation-timeline: var(--self); animation-range: entry 15% cover 40%; }
       }
     }
-    @keyframes pg-sink { to { transform: scale(.9); } }
-    @keyframes pg-dim { to { opacity: .72; } }
+    @keyframes pg-sink { to { transform: perspective(1600px) rotateX(9deg) scale(.86) translateY(-2%); } }
+    @keyframes pg-rise { from { clip-path: inset(7vh 7vw 0 7vw round 56px 56px 0 0); } to { clip-path: inset(0 0 0 0 round clamp(22px, 3vw, 40px) clamp(22px, 3vw, 40px) 0 0); } }
+    @keyframes pg-content { from { transform: translateY(14vh) scale(.96); opacity: .25; } to { transform: none; opacity: 1; } }
+    @keyframes pg-head { from { clip-path: inset(0 0 100% 0); transform: translateY(45%) skewY(4deg); } to { clip-path: inset(-10% -5% -25% -5%); transform: none; } }
+    @keyframes pg-dim { to { opacity: .78; } }
     @keyframes pg-scan { 0% { opacity: 0; transform: scaleX(0); } 30% { opacity: 1; } 70% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
     @keyframes pg-tag { 0% { opacity: 0; transform: translateY(10px); letter-spacing: .6em; } 30%, 80% { opacity: .9; transform: none; letter-spacing: .2em; } 100% { opacity: 0; } }
-    @media (max-width: 760px) { @keyframes pg-sink { to { transform: scale(.93); } } .pg-tag { top: 12px; } }
+    @media (max-width: 760px) { @keyframes pg-sink { to { transform: scale(.92) translateY(-2%); } } @keyframes pg-rise { from { clip-path: inset(5vh 4vw 0 4vw round 32px 32px 0 0); } to { clip-path: inset(0 0 0 0 round 22px 22px 0 0); } } .pg-tag { top: 12px; } }
     @media (prefers-reduced-motion: reduce) { .pg { position: relative; top: auto; } }
     /* =========================================================
        Footer
@@ -5471,7 +5478,7 @@ void main(){
   (() => {
     let tgt = null, until = 0;
     const fix = () => { if (!tgt || performance.now() > until) return; const m = parseFloat(getComputedStyle(tgt).scrollMarginTop) || 0; const ps = tgt.style.position; tgt.style.position = 'relative'; const off = tgt.getBoundingClientRect().top - m; tgt.style.position = ps; if (Math.abs(off) > 24) { scrollBy({ top: off, behavior: 'auto' }); } };
-    const arm = (id) => { const el = id && document.getElementById(id); if (!el || el.closest('dialog')) return; tgt = el; until = performance.now() + 4000; [500, 1100, 1800, 2600].forEach((t) => setTimeout(fix, t)); };
+    const arm = (id) => { const el = id && document.getElementById(id); if (!el || el.closest('dialog')) return; tgt = el; until = performance.now() + 6000; [500, 1100, 1800, 2600, 3600, 5000].forEach((t) => setTimeout(fix, t)); };
     document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) arm(a.getAttribute('href').slice(1)); }, true);
     addEventListener('hashchange', () => arm(location.hash.slice(1)));
     if ('onscrollend' in window) addEventListener('scrollend', fix);
@@ -5508,6 +5515,57 @@ void main(){
     if (want) (document.readyState === 'complete' ? apply(true) : addEventListener('load', () => apply(true), { once: true }));
   })();
   
+
+    /* ---------- Smooth inertia scroll for mouse wheels (desktop only) ---------- */
+    (() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      const root = document.documentElement;
+      let target = scrollY, cur = scrollY, raf = 0, mine = false;
+      const max = () => root.scrollHeight - innerHeight;
+      const canScroll = (el, dy) => {
+        for (; el && el !== document.body && el !== root; el = el.parentElement) {
+          if (el.matches('dialog, .kp, .lb, .gal, [data-native-scroll]')) return true;
+          const cs = getComputedStyle(el);
+          if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1) {
+            if ((dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) || (dy < 0 && el.scrollTop > 0)) return true;
+          }
+        }
+        return false;
+      };
+      let last = 0, aim = null, aimEnd = 0;
+      const layoutTop = (el) => { const ps = el.style.position; el.style.position = 'relative'; const t = el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0); el.style.position = ps; return t; };
+      const loop = (now) => {
+        const dt = Math.min(110, last ? now - last : 16); last = now;
+        if (aim) { target = Math.max(0, Math.min(max(), layoutTop(aim))); if (now > aimEnd || (Math.abs(target - cur) < 1 && ++aim.__ok > 8)) { cur = target; aim = null; } else if (Math.abs(target - cur) >= 1) aim.__ok = 0; }
+        cur += (target - cur) * (1 - Math.exp(-dt * (aim ? 0.0075 : 0.0095)));
+        if (Math.abs(target - cur) < 0.5 && !aim) cur = target;
+        mine = true; scrollTo({ top: cur, behavior: 'instant' });
+        if (cur === target) { raf = 0; last = 0; } else raf = requestAnimationFrame(loop);
+      };
+      /* in-page links glide to their section and land exactly on it */
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey) return;
+        const id = a.getAttribute('href').slice(1); if (!id || id.includes('/')) return;
+        const el = document.getElementById(id); if (!el || el.closest('dialog')) return;
+        e.preventDefault(); history.pushState(null, '', '#' + id);
+        aim = el; el.__ok = 0; aimEnd = performance.now() + 6000; cur = scrollY;
+        if (!raf) { last = 0; raf = requestAnimationFrame(loop); }
+      });
+      addEventListener('wheel', (e) => {
+        if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || document.querySelector('dialog[open]') || canScroll(e.target, e.deltaY)) return;
+        e.preventDefault();
+        const d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+        if (!raf) { cur = scrollY; target = scrollY; }
+        target = Math.max(0, Math.min(max(), target + d));
+        aim = null;
+        if (!raf) { last = 0; raf = requestAnimationFrame(loop); }
+      }, { passive: false });
+      addEventListener('scroll', () => { if (mine) { mine = false; return; } if (!raf) { cur = target = scrollY; } }, { passive: true });
+      /* a click on a link, a key press or a drag of the scrollbar hands control back to the browser */
+      const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } aim = null; last = 0; cur = target = scrollY; };
+      addEventListener('keydown', stop); addEventListener('mousedown', (e) => { if (e.target === root || e.clientX >= root.clientWidth) stop(); });
+      window.__ss = () => ({ target, cur, raf });
+    })();
     /* ---------- Page transitions: stack sections like pages ---------- */
     (() => {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -5522,6 +5580,7 @@ void main(){
         const nm = '--pg' + i; names.push(nm);
         s.style.viewTimelineName = nm; s.style.setProperty('--self', nm);
         if (i > 0) {
+          s.classList.add('pg-in');
           const line = document.createElement('span'); line.className = 'pg-line'; line.setAttribute('aria-hidden', 'true'); s.appendChild(line);
           if (s.id && s.classList.contains('section')) {
             const tag = document.createElement('span'); tag.className = 'pg-tag'; tag.setAttribute('aria-hidden', 'true');
