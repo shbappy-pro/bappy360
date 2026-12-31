@@ -906,43 +906,22 @@
     .faq-a p { margin: 0; padding: 0 64px 24px 76px; max-width: calc(62ch + 140px); font-size: 15.5px; line-height: 1.75; color: var(--muted-fg); }
     @media (max-width: 560px) { .faq-item summary { grid-template-columns: 1fr auto; padding: 18px; gap: 6px 12px; } .faq-n { grid-column: 1 / -1; } .faq-q { font-size: 16.5px; } .faq-a p { padding: 0 18px 20px; } }
 
-
     /* =========================================================
-       Page transitions: sections stack like pages. Each one scrolls
-       normally, pins when its end is reached, and the next page slides
-       over it while it sinks back and dims.
+       Section entrances: light, one-shot, no scroll-linked work.
+       A section fades up once when it first reaches the screen,
+       with a lime scan line and a page number. Then nothing runs.
        ========================================================= */
-    .pg { position: sticky; top: var(--stick, 0px); z-index: var(--z, 1); background-color: var(--bg); }
-    .pg.section-alt, .pg.stats-band { background-color: var(--bg-2); }
-    .pg + .pg { border-radius: clamp(22px, 3vw, 40px) clamp(22px, 3vw, 40px) 0 0; box-shadow: 0 -24px 60px -18px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .06); }
-    :root[data-theme="light"] .pg + .pg { box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .9); }
-    .site-footer { z-index: 60; }
-    .pg-dim, .pg-line, .pg-tag { display: none; }
-    @supports (animation-timeline: view()) {
-      @media (prefers-reduced-motion: no-preference) {
-        .pg-sink { transform-origin: 50% 100%; animation: pg-sink linear both; animation-timeline: var(--next); animation-range: entry 0% entry 100%; }
-        .pg-in { animation: pg-rise linear backwards; animation-timeline: var(--self); animation-range: entry 0% entry 85%; }
-        .pg-in > .wrap { animation: pg-content linear backwards; animation-timeline: var(--self); animation-range: entry 0% entry 90%; }
-        .pg-in .section-head h2, .pg-in h2.cos-title { animation: pg-head linear backwards; animation-timeline: var(--self); animation-range: entry 25% entry 80%; }
-        .pg-in.pg-sink { animation: pg-rise linear backwards, pg-sink linear both; animation-timeline: var(--self), var(--next); animation-range: entry 0% entry 85%, entry 0% entry 100%; }
-        .pg-dim { display: block; position: absolute; inset: 0; z-index: 50; border-radius: inherit; background: #000; opacity: 0; pointer-events: none; animation: pg-dim linear both; animation-timeline: var(--next); animation-range: entry 0% entry 100%; }
-        :root[data-theme="light"] .pg-dim { background: #d9d9d0; }
-        .pg-line { display: block; position: absolute; left: 8%; right: 8%; top: 0; z-index: 51; height: 1px; pointer-events: none;
-          background: linear-gradient(90deg, transparent, rgba(200, 255, 0, .9) 35%, #fff 50%, rgba(200, 255, 0, .9) 65%, transparent);
-          box-shadow: 0 0 18px 2px rgba(200, 255, 0, .35); animation: pg-scan linear both; animation-timeline: var(--self); animation-range: entry 5% entry 95%; }
-        :root[data-theme="light"] .pg-line { background: linear-gradient(90deg, transparent, rgba(74, 102, 0, .8) 40%, rgba(74, 102, 0, .8) 60%, transparent); box-shadow: none; }
-        .pg-tag { display: block; position: absolute; top: 18px; right: clamp(18px, 4vw, 48px); z-index: 51; font: 500 10.5px/1 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); pointer-events: none; animation: pg-tag linear both; animation-timeline: var(--self); animation-range: entry 15% cover 40%; }
-      }
-    }
-    @keyframes pg-sink { to { transform: perspective(1600px) rotateX(9deg) scale(.86) translateY(-2%); } }
-    @keyframes pg-rise { from { clip-path: inset(7vh 7vw 0 7vw round 56px 56px 0 0); } to { clip-path: inset(0 0 0 0 round clamp(22px, 3vw, 40px) clamp(22px, 3vw, 40px) 0 0); } }
-    @keyframes pg-content { from { transform: translateY(14vh) scale(.96); opacity: .25; } to { transform: none; opacity: 1; } }
-    @keyframes pg-head { from { clip-path: inset(0 0 100% 0); transform: translateY(45%) skewY(4deg); } to { clip-path: inset(-10% -5% -25% -5%); transform: none; } }
-    @keyframes pg-dim { to { opacity: .78; } }
-    @keyframes pg-scan { 0% { opacity: 0; transform: scaleX(0); } 30% { opacity: 1; } 70% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
-    @keyframes pg-tag { 0% { opacity: 0; transform: translateY(10px); letter-spacing: .6em; } 30%, 80% { opacity: .9; transform: none; letter-spacing: .2em; } 100% { opacity: 0; } }
-    @media (max-width: 760px) { @keyframes pg-sink { to { transform: scale(.92) translateY(-2%); } } @keyframes pg-rise { from { clip-path: inset(5vh 4vw 0 4vw round 32px 32px 0 0); } to { clip-path: inset(0 0 0 0 round 22px 22px 0 0); } } .pg-tag { top: 12px; } }
-    @media (prefers-reduced-motion: reduce) { .pg { position: relative; top: auto; } }
+    .pg-wait > .wrap { opacity: 0; transform: translateY(36px); transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+    .pg-wait.pg-show > .wrap { opacity: 1; transform: none; }
+    .pg-line { position: absolute; left: 6%; right: 6%; top: 0; height: 1px; pointer-events: none; opacity: 0; transform: scaleX(0);
+      background: linear-gradient(90deg, transparent, rgba(200, 255, 0, .85) 35%, #fff 50%, rgba(200, 255, 0, .85) 65%, transparent); }
+    :root[data-theme="light"] .pg-line { background: linear-gradient(90deg, transparent, rgba(74, 102, 0, .7) 40%, rgba(74, 102, 0, .7) 60%, transparent); }
+    .pg-show > .pg-line { animation: pg-scan 1.4s cubic-bezier(.2, .7, .2, 1) both; }
+    .pg-tag { position: absolute; top: 18px; right: clamp(18px, 4vw, 48px); font: 500 10.5px/1 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); pointer-events: none; opacity: 0; }
+    .pg-show > .pg-tag { animation: pg-tag 2.6s ease both .2s; }
+    @keyframes pg-scan { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; } 65% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
+    @keyframes pg-tag { 0% { opacity: 0; transform: translateY(8px); } 20%, 70% { opacity: .9; transform: none; } 100% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .pg-wait > .wrap { opacity: 1; transform: none; transition: none; } .pg-line, .pg-tag { display: none; } }
     /* =========================================================
        Footer
        ========================================================= */
@@ -5477,8 +5456,8 @@ void main(){
      once the scroll settles, correct it to the section's real position */
   (() => {
     let tgt = null, until = 0;
-    const fix = () => { if (!tgt || performance.now() > until) return; const m = parseFloat(getComputedStyle(tgt).scrollMarginTop) || 0; const ps = tgt.style.position; tgt.style.position = 'relative'; const off = tgt.getBoundingClientRect().top - m; tgt.style.position = ps; if (Math.abs(off) > 24) { scrollBy({ top: off, behavior: 'auto' }); } };
-    const arm = (id) => { const el = id && document.getElementById(id); if (!el || el.closest('dialog')) return; tgt = el; until = performance.now() + 6000; [500, 1100, 1800, 2600, 3600, 5000].forEach((t) => setTimeout(fix, t)); };
+    const fix = () => { if (!tgt || performance.now() > until) return; const m = parseFloat(getComputedStyle(tgt).scrollMarginTop) || 0; const off = tgt.getBoundingClientRect().top - m; if (Math.abs(off) > 24) { scrollBy({ top: off, behavior: 'auto' }); } };
+    const arm = (id) => { const el = id && document.getElementById(id); if (!el || el.closest('dialog')) return; tgt = el; until = performance.now() + 4000; [500, 1100, 1800, 2600].forEach((t) => setTimeout(fix, t)); };
     document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) arm(a.getAttribute('href').slice(1)); }, true);
     addEventListener('hashchange', () => arm(location.hash.slice(1)));
     if ('onscrollend' in window) addEventListener('scrollend', fix);
@@ -5515,90 +5494,29 @@ void main(){
     if (want) (document.readyState === 'complete' ? apply(true) : addEventListener('load', () => apply(true), { once: true }));
   })();
   
-
-    /* ---------- Smooth inertia scroll for mouse wheels (desktop only) ---------- */
+    /* ---------- Section entrances (one IntersectionObserver, runs once per section) ---------- */
     (() => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-      const root = document.documentElement;
-      let target = scrollY, cur = scrollY, raf = 0, mine = false;
-      const max = () => root.scrollHeight - innerHeight;
-      const canScroll = (el, dy) => {
-        for (; el && el !== document.body && el !== root; el = el.parentElement) {
-          if (el.matches('dialog, .kp, .lb, .gal, [data-native-scroll]')) return true;
-          const cs = getComputedStyle(el);
-          if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1) {
-            if ((dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) || (dy < 0 && el.scrollTop > 0)) return true;
-          }
-        }
-        return false;
-      };
-      let last = 0, aim = null, aimEnd = 0;
-      const layoutTop = (el) => { const ps = el.style.position; el.style.position = 'relative'; const t = el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0); el.style.position = ps; return t; };
-      const loop = (now) => {
-        const dt = Math.min(110, last ? now - last : 16); last = now;
-        if (aim) { target = Math.max(0, Math.min(max(), layoutTop(aim))); if (now > aimEnd || (Math.abs(target - cur) < 1 && ++aim.__ok > 8)) { cur = target; aim = null; } else if (Math.abs(target - cur) >= 1) aim.__ok = 0; }
-        cur += (target - cur) * (1 - Math.exp(-dt * (aim ? 0.0075 : 0.0095)));
-        if (Math.abs(target - cur) < 0.5 && !aim) cur = target;
-        mine = true; scrollTo({ top: cur, behavior: 'instant' });
-        if (cur === target) { raf = 0; last = 0; } else raf = requestAnimationFrame(loop);
-      };
-      /* in-page links glide to their section and land exactly on it */
-      document.addEventListener('click', (e) => {
-        const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey) return;
-        const id = a.getAttribute('href').slice(1); if (!id || id.includes('/')) return;
-        const el = document.getElementById(id); if (!el || el.closest('dialog')) return;
-        e.preventDefault(); history.pushState(null, '', '#' + id);
-        aim = el; el.__ok = 0; aimEnd = performance.now() + 6000; cur = scrollY;
-        if (!raf) { last = 0; raf = requestAnimationFrame(loop); }
-      });
-      addEventListener('wheel', (e) => {
-        if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || document.querySelector('dialog[open]') || canScroll(e.target, e.deltaY)) return;
-        e.preventDefault();
-        const d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
-        if (!raf) { cur = scrollY; target = scrollY; }
-        target = Math.max(0, Math.min(max(), target + d));
-        aim = null;
-        if (!raf) { last = 0; raf = requestAnimationFrame(loop); }
-      }, { passive: false });
-      addEventListener('scroll', () => { if (mine) { mine = false; return; } if (!raf) { cur = target = scrollY; } }, { passive: true });
-      /* a click on a link, a key press or a drag of the scrollbar hands control back to the browser */
-      const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } aim = null; last = 0; cur = target = scrollY; };
-      addEventListener('keydown', stop); addEventListener('mousedown', (e) => { if (e.target === root || e.clientX >= root.clientWidth) stop(); });
-      window.__ss = () => ({ target, cur, raf });
-    })();
-    /* ---------- Page transitions: stack sections like pages ---------- */
-    (() => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const main = document.getElementById('main'); if (!main) return;
-      const secs = [...main.children].filter((el) => el.tagName === 'SECTION');
-      const anim = CSS.supports('animation-timeline: view()');
-      const names = [];
-      secs.forEach((s, i) => {
-        s.classList.add('pg'); s.style.setProperty('--z', String(i + 1));
-        if (getComputedStyle(s).position === 'static') s.style.position = 'sticky';
-        if (!anim) return;
-        const nm = '--pg' + i; names.push(nm);
-        s.style.viewTimelineName = nm; s.style.setProperty('--self', nm);
-        if (i > 0) {
-          s.classList.add('pg-in');
-          const line = document.createElement('span'); line.className = 'pg-line'; line.setAttribute('aria-hidden', 'true'); s.appendChild(line);
-          if (s.id && s.classList.contains('section')) {
-            const tag = document.createElement('span'); tag.className = 'pg-tag'; tag.setAttribute('aria-hidden', 'true');
-            const lab = (s.querySelector('.eyebrow, .kicker')?.textContent.trim() || s.id).slice(0, 24);
-            tag.textContent = String(secs.slice(0, i + 1).filter((x) => x.id && x.classList.contains('section')).length + 1).padStart(2, '0') + ' / ' + lab;
-            s.appendChild(tag);
-          }
+      const secs = [...main.children].filter((el) => el.tagName === 'SECTION' && !el.classList.contains('hero'));
+      let n = 1;
+      const io = new IntersectionObserver((en) => {
+        en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('pg-show'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
+      secs.forEach((s) => {
+        const r = s.getBoundingClientRect();
+        if (r.top < innerHeight) return; /* already on screen: leave it alone */
+        if (getComputedStyle(s).position === 'static') s.style.position = 'relative';
+        if (s.querySelector(':scope > .wrap')) s.classList.add('pg-wait');
+        const line = document.createElement('span'); line.className = 'pg-line'; line.setAttribute('aria-hidden', 'true'); s.appendChild(line);
+        if (s.id && s.classList.contains('section')) {
+          n += 1;
+          const tag = document.createElement('span'); tag.className = 'pg-tag'; tag.setAttribute('aria-hidden', 'true');
+          tag.textContent = String(n).padStart(2, '0') + ' / ' + (s.querySelector('.eyebrow')?.textContent.trim() || s.id).slice(0, 24);
+          s.appendChild(tag);
         }
-        if (i < secs.length - 1) {
-          s.classList.add('pg-sink'); s.style.setProperty('--next', '--pg' + (i + 1));
-          const dim = document.createElement('span'); dim.className = 'pg-dim'; dim.setAttribute('aria-hidden', 'true'); s.appendChild(dim);
-        }
+        io.observe(s);
       });
-      if (anim) main.style.timelineScope = names.join(', ');
-      /* each page pins once its end reaches the bottom of the screen */
-      const fit = () => { const vh = innerHeight; secs.forEach((s) => s.style.setProperty('--stick', Math.min(0, vh - s.offsetHeight) + 'px')); };
-      fit(); addEventListener('resize', fit, { passive: true });
-      if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => { cancelAnimationFrame(fit.r); fit.r = requestAnimationFrame(fit); }); secs.forEach((s) => ro.observe(s)); }
     })();
 </script>
 </body>
