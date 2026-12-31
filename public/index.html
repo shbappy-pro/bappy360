@@ -939,13 +939,34 @@
     .ft-col a:hover svg { opacity: 1; transform: translate(2px, -2px); }
     .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 19px; text-decoration: none; }
     .footer-brand svg { width: 28px; height: 28px; }
-    .footer-big {
-      display: block; margin: 0 0 28px; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.04em; line-height: .9;
-      font-size: clamp(64px, 15vw, 220px); text-decoration: none; color: transparent; -webkit-text-stroke: 1px var(--border-2);
-      background: var(--grad); -webkit-background-clip: text; background-clip: text; background-size: 0% 100%; background-repeat: no-repeat;
-      transition: background-size 1s var(--ease), -webkit-text-stroke-color .6s;
+    @property --mx { syntax: '<length-percentage>'; inherits: true; initial-value: 50%; }
+    @property --my { syntax: '<length-percentage>'; inherits: true; initial-value: 35%; }
+    .ft-mark { position: relative; height: min(15vw, 280px); margin: clamp(36px, 5vw, 64px) 0 calc(-28px - var(--dock-space)); overflow: hidden; user-select: none; -webkit-user-select: none; }
+    .ft-mark::before { content: ""; position: absolute; left: 50%; bottom: -40%; width: 70%; height: 90%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(200, 255, 0, .07), transparent); pointer-events: none; }
+    .ft-mark-w {
+      --tone: 255, 255, 255; --lit: 200, 255, 0;
+      position: absolute; left: 50%; top: 2%; transform: translate(-50%, 28%); opacity: 0;
+      font-family: var(--font-display); font-weight: 700; font-size: min(19.4vw, 360px); line-height: .8; letter-spacing: -0.065em; white-space: nowrap;
+      background:
+        radial-gradient(circle clamp(120px, 18vw, 300px) at var(--mx) var(--my), rgba(var(--lit), .55), rgba(var(--lit), .12) 45%, transparent 72%),
+        linear-gradient(180deg, rgba(var(--tone), .10) 0%, rgba(var(--tone), .035) 70%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 98%); mask-image: linear-gradient(180deg, #000 45%, transparent 98%);
+      transition: transform 1.4s var(--ease), opacity 1.2s ease;
     }
-    .footer-big:hover, .footer-big.is-lit { background-size: 100% 100%; -webkit-text-stroke-color: transparent; }
+    :root[data-theme="light"] .ft-mark-w { --tone: 20, 20, 10; --lit: 110, 150, 0; }
+    .ft-mark.is-in .ft-mark-w { transform: translate(-50%, 0); opacity: 1; }
+    .ft-mark.is-auto .ft-mark-w { animation: ft-drift 14s ease-in-out infinite alternate; }
+    @keyframes ft-drift { 0% { --mx: 12%; --my: 30%; } 50% { --mx: 60%; --my: 55%; } 100% { --mx: 92%; --my: 25%; } }
+    @media (max-width: 760px) { .ft-mark { height: 17vw; margin-bottom: -12px; } }
+    .ft-o { position: relative; display: inline-block; font-style: normal; }
+    .ft-orb { position: absolute; left: 50%; top: 50%; width: 1.25em; height: 1.25em; margin: -.62em 0 0 -.62em; border-radius: 50%; border: 1px solid rgba(200, 255, 0, .28); transform: rotate(-22deg) scaleY(.32); pointer-events: none; }
+    :root[data-theme="light"] .ft-orb { border-color: rgba(74, 102, 0, .22); }
+    .ft-orb-spin { position: absolute; inset: 0; border-radius: 50%; animation: ft-spin 9s linear infinite; }
+    .ft-moon { position: absolute; left: 50%; top: -.035em; width: .07em; height: .07em; margin-left: -.035em; border-radius: 50%; background: #c8ff00; box-shadow: 0 0 .06em #c8ff00, 0 0 .2em rgba(200, 255, 0, .6); }
+    :root[data-theme="light"] .ft-moon { background: #6e9600; box-shadow: 0 0 .1em rgba(110, 150, 0, .5); }
+    @keyframes ft-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .ft-mark-w { transition: none; transform: translate(-50%, 0); opacity: 1; } .ft-mark.is-auto .ft-mark-w, .ft-orb-spin { animation: none; } }
     .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 22px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted-fg); }
     .ft-top { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--border-2); color: var(--ink); text-decoration: none; transition: border-color .3s, color .3s; }
     .ft-top svg { width: 15px; height: 15px; transition: transform .3s var(--ease); }
@@ -2862,7 +2883,6 @@
         </div>
       </div>
 
-      <a class="footer-big" href="#home" aria-label="bappy360, back to top">bappy360</a>
       <div class="footer-row">
         <span>&copy; <span id="year">2026</span> bappy360. All rights reserved.</span>
         <span>Designed and built by SH Bappy</span>
@@ -2870,6 +2890,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
         </a>
       </div>
+    </div>
+    <!-- Giant soft wordmark: a light follows the cursor, a lime moon circles the 0 -->
+    <div class="ft-mark" aria-hidden="true">
+      <span class="ft-mark-w">bappy36<i class="ft-o">0<b class="ft-orb"><span class="ft-orb-spin"><span class="ft-moon"></span></span></b></i></span>
     </div>
   </footer>
 
@@ -3086,8 +3110,27 @@
         const tick = () => { clock.textContent = fmtT.format(new Date()) + ' local time'; };
         tick(); setInterval(tick, 30000);
       }
-      const big = $('.footer-big');
-      if (big && motion) new IntersectionObserver((en) => { big.classList.toggle('is-lit', en[0].isIntersecting); }, { threshold: 0.6 }).observe(big);
+      const mark = $('.ft-mark');
+      if (mark) {
+        const w = mark.querySelector('.ft-mark-w');
+        new IntersectionObserver((en) => { if (en[0].isIntersecting) mark.classList.add('is-in'); }, { threshold: 0.25 }).observe(mark);
+        const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (!fine) mark.classList.add('is-auto');
+        else {
+          const foot = mark.closest('.site-footer'); let raf = 0, idle;
+          mark.classList.add('is-auto');
+          foot.addEventListener('pointermove', (e) => {
+            mark.classList.remove('is-auto'); clearTimeout(idle);
+            idle = setTimeout(() => mark.classList.add('is-auto'), 2500);
+            if (raf) return;
+            raf = requestAnimationFrame(() => {
+              raf = 0; const r = w.getBoundingClientRect();
+              w.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+              w.style.setProperty('--my', (e.clientY - r.top) + 'px');
+            });
+          }, { passive: true });
+        }
+      }
     })();
 
     /* ---------- Theme (dark by default, the brand's home) ---------- */
