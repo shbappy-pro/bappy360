@@ -906,6 +906,32 @@
     .faq-a p { margin: 0; padding: 0 64px 24px 76px; max-width: calc(62ch + 140px); font-size: 15.5px; line-height: 1.75; color: var(--muted-fg); }
     @media (max-width: 560px) { .faq-item summary { grid-template-columns: 1fr auto; padding: 18px; gap: 6px 12px; } .faq-n { grid-column: 1 / -1; } .faq-q { font-size: 16.5px; } .faq-a p { padding: 0 18px 20px; } }
 
+
+    /* =========================================================
+       Page transitions: each section arrives like a new page
+       (scroll-driven, compositor-friendly, off for reduced motion)
+       ========================================================= */
+    .pg-line { display: none; }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .pg { view-timeline-name: --pg; transform-origin: 50% 0; animation: pg-in linear backwards, pg-out linear both; animation-timeline: view(), view(); animation-range: entry 0% entry 75%, exit 30% exit 100%; }
+        .pg.pg-clip { animation-name: pg-in-clip, pg-out; }
+        .hero.pg-hero { transform-origin: 50% 100%; animation: pg-out linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+        .pg-line { display: block; position: absolute; left: 0; right: 0; top: 0; z-index: 5; height: 1px; pointer-events: none; transform-origin: 50% 50%;
+          background: linear-gradient(90deg, transparent, rgba(200, 255, 0, .9) 35%, #fff 50%, rgba(200, 255, 0, .9) 65%, transparent);
+          box-shadow: 0 0 18px 2px rgba(200, 255, 0, .35); animation: pg-scan linear both; animation-timeline: --pg; animation-range: entry 10% entry 90%; }
+        :root[data-theme="light"] .pg-line { background: linear-gradient(90deg, transparent, rgba(74, 102, 0, .8) 40%, rgba(74, 102, 0, .8) 60%, transparent); box-shadow: none; }
+        .pg-tag { position: absolute; top: 14px; right: clamp(16px, 4vw, 48px); z-index: 5; font: 500 10.5px/1 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); pointer-events: none; animation: pg-tag linear both; animation-timeline: --pg; animation-range: entry 20% cover 45%; }
+      }
+    }
+    .pg-tag { display: none; }
+    @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .pg-tag { display: block; } } }
+    @keyframes pg-in { from { opacity: .15; transform: translateY(9vh) scale(.965); } to { opacity: 1; transform: none; } }
+    @keyframes pg-in-clip { from { opacity: .2; transform: translateY(8vh) scale(.97); clip-path: inset(clamp(40px, 7vh, 80px) 4.5vw 0 4.5vw round 40px); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 0); } }
+    @keyframes pg-out { to { opacity: .45; transform: scale(.965) translateY(-2vh); } }
+    @keyframes pg-scan { 0% { opacity: 0; transform: scaleX(0); } 35% { opacity: 1; } 75% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
+    @keyframes pg-tag { 0% { opacity: 0; transform: translateY(8px); letter-spacing: .5em; } 30%, 75% { opacity: .85; transform: none; letter-spacing: .2em; } 100% { opacity: 0; } }
+    @media (max-width: 760px) { .pg.pg-clip { animation-name: pg-in, pg-out; } .pg-tag { top: 10px; } }
     /* =========================================================
        Footer
        ========================================================= */
@@ -5477,6 +5503,26 @@ void main(){
     const want = saved ? saved === 'bn' : /^bn\b/i.test(new URLSearchParams(location.search).get('lang') || '');
     if (want) (document.readyState === 'complete' ? apply(true) : addEventListener('load', () => apply(true), { once: true }));
   })();
-  </script>
+  
+    /* ---------- Page transitions: tag sections, add scan line + page number ---------- */
+    (() => {
+      if (!CSS.supports('animation-timeline: view()')) return;
+      const secs = [...document.querySelectorAll('main > section, body > section')].filter((s, i, a) => a.indexOf(s) === i);
+      let n = 1;
+      secs.forEach((s) => {
+        if (s.classList.contains('hero')) { s.classList.add('pg-hero'); return; }
+        s.classList.add('pg');
+        if (s.classList.contains('section') && s.id !== 'work') s.classList.add('pg-clip');
+        if (getComputedStyle(s).position === 'static') s.style.position = 'relative';
+        const line = document.createElement('span'); line.className = 'pg-line'; line.setAttribute('aria-hidden', 'true'); s.appendChild(line);
+        if (s.id && s.classList.contains('section')) {
+          n += 1; const h = s.querySelector('h2');
+          const tag = document.createElement('span'); tag.className = 'pg-tag'; tag.setAttribute('aria-hidden', 'true');
+          tag.textContent = String(n).padStart(2, '0') + ' / ' + (s.querySelector('.eyebrow, .kicker')?.textContent.trim() || s.id).slice(0, 24);
+          s.appendChild(tag);
+        }
+      });
+    })();
+</script>
 </body>
 </html>
